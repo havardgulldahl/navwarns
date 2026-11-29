@@ -27,6 +27,30 @@
     },
     {
       "type": "Feature",
+      "id": "BALTIC SEA NAV WARN 033/26",
+      "geometry": null,
+      "properties": {
+        "dtg": "2026-11-28T18:03:00",
+        "raw_dtg": "281803Z NOV 26",
+        "msg_id": "BALTIC SEA NAV WARN 033/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[The Belts] BALTIC SEA NAV WARN 033/26\nLOW SEA LEVEL\nTHE SOUND: FROM EARLY AFTERNOON SUNDAY UNTIL LATE EVENING SUNDAY 50 TO 60 CM BELOW BSCD2000.\nTHE BELTS: FROM EARLY MORNING SUNDAY UNTIL AFTER MIDNIGHT MONDAY 60 TO 70 CM BELOW BSCD2000.",
+        "cancel_date": null,
+        "valid_from": "2026-11-28T18:03:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "summary": null
+      }
+    },
+    {
+      "type": "Feature",
       "id": "ESTONIAN NAV WARN 188/26",
       "geometry": {
         "type": "Polygon",
@@ -71,6 +95,38 @@
         "cancel_date": null,
         "valid_from": "2026-11-15T10:04:00+00:00",
         "valid_until": null,
+        "corrections": [],
+        "summary": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ESTONIAN NAV WARN 193/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.35,
+          59.666666666666664
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T07:00:00",
+        "raw_dtg": "020700Z DEC 26",
+        "msg_id": "ESTONIAN NAV WARN 193/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [
+          "031400 UTC DEC"
+        ],
+        "hazard_type": "hazardous operations",
+        "category": "military",
+        "title": "Hazardous Operations",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Gulf of Finland] ESTONIAN NAV WARN 193/26\nGULF OF FINLAND\n02-03 DEC\n07:00-14:00 UTC DAILY\nFIRING PRACTICE AREA 4C\nCENTRED 59-40N 026-21E\nFIRING EXERCISES IN PROGRESS\nOTHER VESSELS MUST AVOID\nENTRY INTO THE AREA\nSTANDING BY VHF CH 61\nCANCEL 031400 UTC DEC",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T07:00:00+00:00",
+        "valid_until": "2026-12-03T14:00:00+00:00",
         "corrections": [],
         "summary": null
       }
@@ -2191,46 +2247,6 @@
     },
     {
       "type": "Feature",
-      "id": "NAVCO 459/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          4.746833,
-          60.82
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-24T18:20:00",
-        "raw_dtg": "241820Z NOV 26",
-        "msg_id": "NAVCO 459/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "MIKKELSBOEN LIGHT POSITION 60-49.20N 004-44.81E.&nbsp;PUT INTO SERVICE 24 NOV 2026 AND REPLACES VETEGJØGRASKJERET LIGHT. VETEGJØGRASKJERET LIGHT UNLIT&nbsp;AND WILL BE REMOVED.\n\n&nbsp;WILL BE PUBLISHED IN NORWEGIAN NOTICES TO MARINERS.",
-        "cancel_date": null,
-        "valid_from": "2026-11-24T18:20:00+00:00",
-        "valid_until": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 863511,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-11-25T12:24:30.146526+00:00",
-        "source": "kystverket-api",
-        "summary": null,
-        "location": "Mikkelsboen",
-        "norwegianchart": "23",
-        "fdv_objectid": null,
-        "message_no": "MIKKELSBOEN LYKT POSISJON 60-49.20N 004-44.81E. SATT I DRIFT 24 NOV 2026 OG ERSTATTER VETEGJØGRASKJERET LYKT. VETEGJØGRASKJERET LYKT ER SLUKKET OG VIL BLI FJERNET.\n\nBLIR KUNNGJORT I ETTERRETNINGER FOR SJØFARENDE (EFS)"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "NAVCO 460/2026",
       "geometry": {
         "type": "Point",
@@ -2267,46 +2283,6 @@
         "norwegianchart": "76",
         "fdv_objectid": 3665.0,
         "message_no": "NYKVÅG, NEDRE OVERETT LANTERNE 68-46.72N 014-27.88E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 461/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.119538,
-          69.327707
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-26T06:46:00",
-        "raw_dtg": "260646Z NOV 26",
-        "msg_id": "NAVCO 461/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "ANDENES HAMN LIGHT 69-19.66N 016-07.17E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-11-26T06:46:00+00:00",
-        "valid_until": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 863601,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-11-26T08:00:49.034641+00:00",
-        "source": "kystverket-api",
-        "summary": null,
-        "location": "Andenes hamn",
-        "norwegianchart": "81",
-        "fdv_objectid": 3859.0,
-        "message_no": "ANDENES HAMN LYKT 69-19.66N 016-07.17E ER SLUKKET"
       }
     },
     {
@@ -2843,66 +2819,6 @@
         "cancel_date": null,
         "valid_from": "2026-11-16T11:57:00+00:00",
         "valid_until": null,
-        "corrections": [],
-        "summary": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "POLISH NAV WARN 321/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.609833333333334,
-          54.6545
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-22T06:30:00",
-        "raw_dtg": "220630Z NOV 26",
-        "msg_id": "POLISH NAV WARN 321/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Southern Baltic] POLISH NAV WARN 321/26\nSOUTHERN BALTIC. POLISH COAST\nDUE TO MILITARY EXERCISES ZONE IS CLOSED FOR SHIPPING AND FISHERY:\nS-6 CENTERED 54-39.27N 016-36.59E\nFROM 2026-11-23 TO 2026-11-27 DAILY FROM 05:00 TO 13:00 AND FROM 18:00 TO 22:59\n2026-11-28 FROM 05:00 TO 13:00\nTIME IN UTC.\nZONE IS CLOSED\nCANCEL THIS MSG 281300 UTC NOV",
-        "cancel_date": null,
-        "valid_from": "2026-11-22T06:30:00+00:00",
-        "valid_until": "2026-11-28T13:00:00+00:00",
-        "corrections": [],
-        "summary": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "POLISH NAV WARN 326/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.61,
-          54.653333333333336
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-26T15:35:00",
-        "raw_dtg": "261535Z NOV 26",
-        "msg_id": "POLISH NAV WARN 326/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Southern Baltic] POLISH NAV WARN 326/26\nSOUTHERN BALTIC. POLISH COAST\nDUE TO MILITARY EXERCISES ZONE IS CLOSED FOR SHIPPING AND FISHERY:\nS-6 CENTERED 54-39.2N 016-36.6E\n30 NOV - 03 DEC 0500-2259\n04 DEC - 05 DEC 0500-0300\n05 DEC 0500-2259\nTIME IN UTC.\nZONE IS CLOSED\nCANCEL THIS MSG 052259 UTC DEC",
-        "cancel_date": null,
-        "valid_from": "2026-11-26T15:35:00+00:00",
-        "valid_until": "2026-12-05T22:59:00+00:00",
         "corrections": [],
         "summary": null
       }
