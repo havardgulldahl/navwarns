@@ -197,6 +197,33 @@
             font-size: 13px;
         }
 
+        .general-warnings {
+            width: min(320px, 42vw);
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+
+        .general-warnings > p {
+            margin: 4px 0;
+            color: #555;
+            font-size: 11px;
+        }
+
+        .general-warnings details {
+            border-top: 1px solid #ddd;
+            padding: 6px 0;
+        }
+
+        .general-warnings summary {
+            cursor: pointer;
+            overflow-wrap: anywhere;
+        }
+
+        .general-warnings .popup-content {
+            max-width: none;
+            margin-top: 6px;
+        }
+
         .legend .item {
             display: flex;
             align-items: center;
@@ -915,6 +942,64 @@
             } catch { return false; }
         }
 
+        function isGeneralWarning(feature) {
+            if (!hasValidGeometry(feature)) return true;
+            const p = feature.properties || {};
+            const id = String(feature.id || p.msg_id || '');
+            if (p.eventclass !== 'NA19' && !id.startsWith('NAVAREA XIX ')) return false;
+            const geom = feature.geometry;
+            if (geom.type !== 'Polygon' || geom.coordinates.length !== 1) return false;
+            // Kystverket attaches the whole NAVAREA boundary to notices without a specific location.
+            const boundary = [
+                [-5, 65], [-5, 75], [-35, 75], [-35, 90], [30, 90],
+                [30, 71], [31.7167, 70.3667], [31.1033, 69.9744],
+                [30.8211, 69.7947], [30, 65]
+            ];
+            const ring = geom.coordinates[0].slice(0, -1);
+            return ring.length === boundary.length && boundary.every(([lng, lat]) =>
+                ring.some(c => Math.abs(c[0] - lng) < 0.00001 && Math.abs(c[1] - lat) < 0.00001)
+            );
+        }
+
+        const generalWarningsControl = L.control({ position: 'bottomright' });
+        generalWarningsControl.onAdd = function () {
+            const div = L.DomUtil.create('section', 'legend general-warnings');
+            div.id = 'general-warnings';
+            div.setAttribute('aria-label', 'General warnings');
+            L.DomEvent.disableClickPropagation(div);
+            L.DomEvent.disableScrollPropagation(div);
+            return div;
+        };
+        generalWarningsControl.addTo(map);
+
+        function renderGeneralWarnings(features) {
+            const div = document.getElementById('general-warnings');
+            const expanded = new Set(Array.from(div.querySelectorAll('details[open]'))
+                .map(item => item.dataset.warningId));
+            div.innerHTML = `<h4>General warnings (${features.length})</h4>
+                <p>Not plotted: no specific mapped location.</p>`;
+            if (!features.length) {
+                div.insertAdjacentHTML('beforeend', '<p>No general warnings for this date and category selection.</p>');
+            }
+            features.forEach(feature => {
+                const p = feature.properties || {};
+                const id = String(feature.id || p.msg_id || 'NavWarn');
+                const details = document.createElement('details');
+                details.dataset.warningId = id;
+                const summary = document.createElement('summary');
+                summary.textContent = `${id} — ${p.title || 'General warning'}`;
+                const content = document.createElement('div');
+                details.append(summary, content);
+                details.addEventListener('toggle', () => {
+                    if (details.open && !content.hasChildNodes()) {
+                        content.innerHTML = buildPopup(feature);
+                    }
+                });
+                details.open = expanded.has(id);
+                div.appendChild(details);
+            });
+        }
+
         function renderFeatures(features) {
             activeFeatureGroup.clearLayers();
 
@@ -979,10 +1064,12 @@
             renderTimer = setTimeout(() => {
                 try {
                     const allFeatures = getAllLoadedFeatures();
-                    const dateFiltered = allFeatures.filter(f => isInArcticRegion(f) && isFeatureValidAt(f, viewDate));
+                    const dateFiltered = allFeatures.filter(f =>
+                        (isGeneralWarning(f) || isInArcticRegion(f)) && isFeatureValidAt(f, viewDate));
                     lastFiltered = dateFiltered.filter(f => !hiddenCategories.has(f.properties?.category || 'default'));
                     lastFilterDate = viewDate.getTime();
-                    renderFeatures(lastFiltered);
+                    renderFeatures(lastFiltered.filter(f => !isGeneralWarning(f)));
+                    renderGeneralWarnings(lastFiltered.filter(isGeneralWarning));
                     updateLegendCount(lastFiltered.length, dateFiltered.length);
                 } catch (err) {
                     console.warn('[NavWarns] render error:', err);
@@ -1286,24 +1373,7 @@
         }
 
         function downloadCurrentGeoJSON() {
-            const features = [];
-
-            // Extract all features currently rendered in activeFeatureGroup
-            activeFeatureGroup.eachLayer(geoLayer => {
-                if (geoLayer.eachLayer) {
-                    // It's a layer group containing multiple layers
-                    geoLayer.eachLayer(subLayer => {
-                        if (subLayer.feature) {
-                            features.push(subLayer.feature);
-                        }
-                    });
-                } else if (geoLayer.feature) {
-                    // It's a single layer with a feature
-                    features.push(geoLayer.feature);
-                }
-            });
-
-            console.log('Features from map:', features.length);
+            const features = lastFiltered;
 
             // Remove duplicates (in case MultiPoint creates extra references)
             const uniqueFeatures = [];

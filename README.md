@@ -18,6 +18,11 @@ Current data sources:
 
 3. Collect all current Navwarns into a single map to show on https://havardgulldahl.github.io/navwarns
 
+Warnings without a specific mapped location, including whole-NAVAREA XIX notices,
+are listed in the lower-right **General warnings** panel instead of drawn on the
+map. Expand a warning to read its details or download its GeoJSON. The panel
+follows the same date and category filters as the map.
+
 
 ## Run it yourself
 
