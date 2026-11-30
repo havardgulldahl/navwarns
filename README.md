@@ -8,6 +8,12 @@ Current data sources:
 * Coastal warnings for Murmansk, Arkhangelsk 
 * HYDROARC warnings by Norway and Canada 
 
+The three `www.mapm.ru` PRIP feeds use the Russian Trusted Root CA rather
+than a root in Requests' default bundle. Only those URLs use the
+[bundled CA certificate](scripts/mapm-root-ca.pem), obtained from the
+[issuer's distribution site](https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt).
+Certificate and hostname verification remain enabled.
+
 ## Overview
 
 1. Every night, download all active HYDROARC warnings and split into separate NavWarns using simple heuristics.

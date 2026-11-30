@@ -44,6 +44,8 @@ from pathlib import Path
 PRIP_MURMANSK = "https://www.mapm.ru/Prip"
 PRIP_ARKHANGELSK = "https://www.mapm.ru/PripAr"
 PRIP_WEST = "https://www.mapm.ru/PripW"
+PRIP_URLS = (PRIP_MURMANSK, PRIP_ARKHANGELSK, PRIP_WEST)
+MAPM_CA = Path(__file__).with_name("mapm-root-ca.pem")
 
 OUT_DIR = f"history/{datetime.datetime.now().strftime('%Y')}/PRIP"  # output directory for downloaded pages
 CURRENT_DIR = Path("current")
@@ -75,7 +77,12 @@ def fetch(url: str) -> requests.Response:
     """Fetch URL with retries."""
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            resp = session.get(url, timeout=REQUEST_TIMEOUT)
+            if url in PRIP_URLS:
+                resp = session.get(
+                    url, timeout=REQUEST_TIMEOUT, verify=str(MAPM_CA), allow_redirects=False
+                )
+            else:
+                resp = session.get(url, timeout=REQUEST_TIMEOUT)
             if 200 <= resp.status_code < 300:
                 return resp
             else:
@@ -151,9 +158,6 @@ def serialize_message_features(msg: Any) -> List[dict]:
 
 
 def main(parse_files: List = []):
-    # Discover all page URLs via pager numbers
-    page_urls = (PRIP_MURMANSK, PRIP_ARKHANGELSK, PRIP_WEST)
-
     raw_prips: List[Prip] = []
     # Download each page
     if len(parse_files) > 0:
@@ -162,7 +166,7 @@ def main(parse_files: List = []):
             with open(_file, "rb") as f:
                 raw_prips.extend(extract_prips_from_html(f.read()))
     else:
-        for url in page_urls:
+        for url in PRIP_URLS:
             try:
                 resp = fetch(url)
                 save_content(resp.content, filename_from_url(url))
