@@ -298,6 +298,22 @@ class TestFilenames:
 
 
 class TestRunSource:
+    def test_same_day_changed_snapshots_do_not_overwrite_history(
+        self, tmp_path, xix_records
+    ):
+        first = api.save_raw_json(xix_records, api.NAVAREAXIX, tmp_path)
+        first_bytes = first.read_bytes()
+        assert api.save_raw_json(xix_records, api.NAVAREAXIX, tmp_path) == first
+
+        updated = [dict(record) for record in xix_records]
+        updated[0]["message_en"] += " Updated."
+        second = api.save_raw_json(updated, api.NAVAREAXIX, tmp_path)
+
+        assert second != first
+        assert first.read_bytes() == first_bytes
+        assert json.loads(second.read_text(encoding="utf-8")) == updated
+        assert api.save_raw_json(updated, api.NAVAREAXIX, tmp_path) == second
+
     def test_writes_features_raw_snapshot_and_timestamp(self, tmp_path, xix_records):
         current = tmp_path / "current"
         history = tmp_path / "history"

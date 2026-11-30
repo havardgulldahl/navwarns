@@ -147,14 +147,21 @@ def fetch_records(source: SourceConfig) -> List[dict]:
 def save_raw_json(
     records: Sequence[dict], source: SourceConfig, history_dir: Path
 ) -> Path:
-    """Save a timestamped copy of the raw API response to the history directory."""
+    """Save a raw API response without overwriting an earlier snapshot."""
     now = datetime.datetime.now(datetime.timezone.utc)
     out_dir = history_dir / f"{now:%Y}" / source.key
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{source.key}_{now:%Y-%m-%d}.json"
-    path.write_text(
-        json.dumps(list(records), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    stem = f"{source.key}_{now:%Y-%m-%d}"
+    payload = json.dumps(list(records), ensure_ascii=False, indent=2) + "\n"
+    previous = sorted(out_dir.glob(f"{stem}*.json"))
+    if previous and previous[-1].read_text(encoding="utf-8") == payload:
+        logging.info("Raw JSON unchanged from %s", previous[-1])
+        return previous[-1]
+    path = out_dir / (
+        f"{stem}_{now:%H%M%S%f}Z.json" if previous else f"{stem}.json"
     )
+    with path.open("x", encoding="utf-8") as f:
+        f.write(payload)
     logging.info("Saved raw JSON to %s", path)
     return path
 

@@ -690,6 +690,67 @@ class TestBuildManifest:
 class TestDailyPresenceInference:
     """Daily snapshot inference for disappearance-based cancellation."""
 
+    def test_api_snapshots_use_each_sources_last_valid_snapshot(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture
+    ) -> None:
+        year_dir = tmp_path / "2026"
+        navarea = year_dir / "NAVAREAXIX"
+        navco = year_dir / "NAVCO"
+        navarea.mkdir(parents=True)
+        navco.mkdir()
+
+        snapshots = {
+            navarea / "NAVAREAXIX_2026-10-15.json": [
+                {"warningnumber": "123/26"}, {"warningnumber": "124/26"}
+            ],
+            navarea / "NAVAREAXIX_2026-10-16_120000000000Z.json": [
+                {"warningnumber": "124/26"}
+            ],
+            navco / "NAVCO_2026-10-15.json": [{"warningnumber": "339/2026"}],
+            navco / "NAVCO_2026-10-17.json": [{"missing": "warning number"}],
+        }
+        for path, data in snapshots.items():
+            path.write_text(json.dumps(data), encoding="utf-8")
+        before = {path: path.read_bytes() for path in snapshots}
+
+        first_seen, last_seen = _scan_daily_presence(year_dir)
+
+        assert first_seen["NAVAREA XIX 123/26"] == "2026-10-15"
+        assert first_seen["NAVCO 339/2026"] == "2026-10-15"
+        assert last_seen["NAVAREA XIX 123/26"] == "2026-10-15"
+        assert "NAVAREA XIX 124/26" not in last_seen
+        assert "NAVCO 339/2026" not in last_seen
+        assert "NAVCO_2026-10-17.json" in capsys.readouterr().err
+        assert {path: path.read_bytes() for path in snapshots} == before
+
+    def test_api_snapshot_presence_enriches_archive_without_changing_snapshots(
+        self, tmp_path: Path
+    ) -> None:
+        year_dir = tmp_path / "2026"
+        source = year_dir / "NAVCO"
+        navwarns = year_dir / "navwarns"
+        out = tmp_path / "docs"
+        source.mkdir(parents=True)
+        navwarns.mkdir()
+        out.mkdir()
+        first = source / "NAVCO_2026-10-15.json"
+        last = source / "NAVCO_2026-10-16.json"
+        first.write_text('[{"warningnumber":"339/2026"}]', encoding="utf-8")
+        last.write_text("[]", encoding="utf-8")
+        before = (first.read_bytes(), last.read_bytes())
+        (navwarns / "NAVCO_339_2026.json").write_text(json.dumps({
+            "type": "Feature", "id": "NAVCO 339/2026",
+            "geometry": {"type": "Point", "coordinates": [7.199343, 63.003002]},
+            "properties": {"msg_id": "NAVCO 339/2026", "year": 2026,
+                           "valid_from": "2026-10-01T00:00:00+00:00",
+                           "valid_until": None},
+        }), encoding="utf-8")
+
+        assert build_archive(2026, year_dir, out, extra_cancel_dirs=[]) == 1
+        feature = json.loads((out / "archive2026.geojson").read_text())["features"][0]
+        assert feature["properties"]["valid_until"] == "2026-10-15T23:59:59+00:00"
+        assert (first.read_bytes(), last.read_bytes()) == before
+
     def test_navtex_disappearance_detected(self, tmp_path: Path) -> None:
         year_dir = tmp_path / "2026"
         navtex_dir = year_dir / "NAVTEX_SE"

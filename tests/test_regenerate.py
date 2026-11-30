@@ -7,6 +7,7 @@ never subjected to the navwarn handler's deletion logic.
 """
 
 import json
+import logging
 from pathlib import Path
 from typing import List
 from unittest.mock import patch
@@ -20,6 +21,8 @@ from scripts.regenerate import (
     regenerate_navwarn_file,
     regenerate_prip_file,
 )
+from scripts import scraper_navareaxix_api as api
+from scripts.scraper_andoya import OlexRoute, route_to_geojson_feature
 
 # -- helpers -----------------------------------------------------------
 
@@ -83,6 +86,113 @@ def _minimal_navwarn_feature(
 def _write_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False))
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_regeneration_leaves_olex_features_intact(tmp_path, legacy):
+    feature = route_to_geojson_feature(OlexRoute(
+        area_name="DEFINE INNER",
+        description_en="Danger area active during the launch window.",
+        coordinates=[(69.35, 15.85), (69.28, 15.97), (69.30, 16.07)],
+    ))
+    if legacy:
+        del feature["properties"]["source"]
+    path = tmp_path / "ANDOYA_DEFINE_INNER.json"
+    _write_json(path, feature)
+    original = path.read_bytes()
+
+    assert regenerate_navwarn_file(path, tmp_path) == []
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize(
+    ("source", "record"),
+    [
+        (api.NAVAREAXIX, {
+            "warningnumber": "139/26", "eventid": 863536, "eventclass": "NA19",
+            "status": "active", "dtg_timestamp": "2026-11-25T18:30:00",
+            "updated_at": "2026-11-25T18:31:00",
+            "message_en": (
+                "NAVAREA XIX 139/26. Rocket launch.\n"
+                "A. 69-00N 016-00E 69-10N 016-10E\n"
+                "B. 70-00N 017-00E 70-10N 017-10E"
+            ),
+            "position": "MULTIPOLYGON(((16 69,17 69,17 70,16 69)))",
+        }),
+        (api.NAVCO, {
+            "warningnumber": "339/2026", "eventid": 859314, "eventclass": "NAVCO",
+            "status": "withdrawn", "dtg_timestamp": "2026-09-11T20:41:12",
+            "updated_at": "2026-09-20T14:00:00",
+            "message_en": "KUSUNDET LIGHT 63-00.18N 007-11.96E IS UNLIT.",
+            "message_no": "Norsk tekst", "location": "Kusundet",
+            "position": "POINT(7.199343 63.003002)",
+        }),
+    ],
+)
+def test_regeneration_preserves_api_geometry_and_metadata(tmp_path, source, record):
+    original = api.record_to_feature(record, source)
+    original["properties"]["custom_source_field"] = "preserve me"
+    original["properties"]["corrections"] = [{"reason": "source correction"}]
+    original["bbox"] = [0, 0, 1, 1]
+    path = tmp_path / f"{api.safe_filename(original['id'])}.json"
+    _write_json(path, original)
+
+    written = regenerate_navwarn_file(path, tmp_path)
+
+    assert written == [path]
+    regenerated = json.loads(path.read_text(encoding="utf-8"))
+    assert regenerated["geometry"] == original["geometry"]
+    assert regenerated["bbox"] == original["bbox"]
+    for key in (
+        "eventid", "status", "eventclass", "updated_at", "source",
+        "geometry_source", "geometry_kind", "radius_nm", "dtg",
+        "valid_from", "valid_until", "custom_source_field", "corrections",
+    ):
+        assert regenerated["properties"][key] == original["properties"][key]
+    if source is api.NAVCO:
+        assert regenerated["properties"]["message_no"] == "Norsk tekst"
+        assert regenerated["properties"]["location"] == "Kusundet"
+
+
+def test_api_parsed_text_geometry_can_be_improved(tmp_path):
+    record = {
+        "warningnumber": "1/26",
+        "eventid": 123,
+        "status": "active",
+        "dtg_timestamp": "2026-10-01T10:00:00",
+        "position": "POINT EMPTY",
+        "message_en": "Cable laying between positions: 60-5.40n 019-49.3e "
+                      "60-1.89n 018-51.1e",
+    }
+    original = api.record_to_feature(record, api.NAVAREAXIX)
+    original["geometry"] = None
+    path = tmp_path / "NAVAREA_XIX_1_26.json"
+    _write_json(path, original)
+
+    regenerate_navwarn_file(path, tmp_path)
+
+    result = json.loads(path.read_text(encoding="utf-8"))
+    assert result["geometry"]["type"] == "LineString"
+    assert result["properties"]["body"] == record["message_en"]
+    assert result["properties"]["geometry_source"] == "parsed-text"
+    assert result["properties"]["eventid"] == 123
+
+
+def test_api_parsed_text_does_not_discard_previously_mapped_geometry(tmp_path, caplog):
+    original = api.record_to_feature({
+        "warningnumber": "1/26", "eventid": 123, "status": "active",
+        "dtg_timestamp": "2026-10-01T10:00:00", "position": "POINT EMPTY",
+        "message_en": "WARNING WITH NO COORDINATES",
+    }, api.NAVAREAXIX)
+    original["geometry"] = {"type": "Point", "coordinates": [15, 70]}
+    path = tmp_path / "NAVAREA_XIX_1_26.json"
+    _write_json(path, original)
+
+    regenerate_navwarn_file(path, tmp_path)
+
+    result = json.loads(path.read_text(encoding="utf-8"))
+    assert result["geometry"] == original["geometry"]
+    assert "Preserving existing geometry" in caplog.text
 
 
 # ------------------------------------------------------------------
@@ -202,6 +312,47 @@ class TestRegenerateHistoryRouting:
         mock_prip.assert_called_once()
         mock_nw.assert_called_once()
         assert stats["history_written"] == 2
+
+    def test_raw_snapshots_are_skipped_and_features_regenerated(
+        self, tmp_path: Path, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        caplog.set_level(logging.INFO)
+        snapshot = tmp_path / "2026" / "NAVAREAXIX" / "NAVAREAXIX_2026-10-25.json"
+        snapshot.parent.mkdir(parents=True)
+        snapshot.write_text('[{"message": "raw API data"}]', encoding="utf-8")
+        original_snapshot = snapshot.read_bytes()
+        feature = tmp_path / "2025" / "navwarns" / "NAVAREA_XX_1_25.json"
+        _write_json(feature, _minimal_navwarn_feature())
+
+        with patch("scripts.regenerate.HISTORY_DIR", tmp_path):
+            stats = regenerate_history()
+
+        assert snapshot.read_bytes() == original_snapshot
+        assert stats == {
+            "history_processed": 1,
+            "history_written": 1,
+            "history_skipped": 1,
+        }
+        regenerated = json.loads(feature.read_text(encoding="utf-8"))
+        assert regenerated["type"] == "Feature"
+        assert regenerated["geometry"] is None
+        assert str(snapshot) in caplog.text
+
+    def test_non_feature_and_invalid_properties_are_reported(
+        self, tmp_path: Path, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        other = tmp_path / "2026" / "navwarns" / "other.json"
+        invalid = tmp_path / "2026" / "navwarns" / "invalid.json"
+        _write_json(other, {"message": "not a feature"})
+        _write_json(invalid, {"type": "Feature", "properties": []})
+
+        with patch("scripts.regenerate.HISTORY_DIR", tmp_path):
+            stats = regenerate_history()
+
+        assert stats["history_processed"] == 0
+        assert stats["history_skipped"] == 2
+        assert str(other) in caplog.text
+        assert str(invalid) in caplog.text
 
 
 # ------------------------------------------------------------------

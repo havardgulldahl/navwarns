@@ -66,13 +66,20 @@ CURRENT_GEOJSON_PATH = CURRENT_DIR / "navwarns.geojson"
 
 
 def _load_feature(path: Path) -> Optional[dict]:
-    """Load a GeoJSON Feature from a JSON file."""
+    """Load a JSON object containing a GeoJSON feature or collection."""
     try:
         with path.open("r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except (json.JSONDecodeError, OSError) as exc:
         logging.warning("Could not load %s: %s", path, exc)
         return None
+    if not isinstance(data, dict):
+        if isinstance(data, list) and path.parent.name in ("NAVAREAXIX", "NAVCO"):
+            logging.info("Skipping raw API snapshot %s", path)
+        else:
+            logging.warning("Skipping %s: expected a GeoJSON object", path)
+        return None
+    return data
 
 
 def _feature_filename(feat_id: str) -> str:
@@ -165,6 +172,13 @@ def regenerate_navwarn_file(
         return []
 
     props = feat.get("properties", {})
+    # OLEX route vertices aren't in the warning body. Older records lack a source tag.
+    feature_id = feat.get("id")
+    if props.get("source") == "BarentsWatch/Andoya" or (
+        isinstance(feature_id, str) and feature_id.startswith("ANDOYA_")
+    ):
+        logging.info("Preserving OLEX-derived feature %s; skipping text regeneration", path)
+        return []
     body: str = props.get("body", "")
     raw_dtg: str = props.get("raw_dtg", "")
     original_dtg_iso: Optional[str] = props.get("dtg")
@@ -175,7 +189,8 @@ def regenerate_navwarn_file(
         return []
 
     # Re-parse with the current parser
-    msg = navparser.NavwarnMessage.from_text(raw_dtg, body)
+    parse_body = body.upper() if props.get("source") == "kystverket-api" else body
+    msg = navparser.NavwarnMessage.from_text(raw_dtg, parse_body)
 
     # Always prefer the original stored msg_id over whatever the parser
     # extracted from the body text.  The body often lacks the message's own
@@ -220,9 +235,34 @@ def regenerate_navwarn_file(
     if not msg.cancel_date and props.get("cancel_date"):
         msg.cancel_date = props["cancel_date"]
 
-    # Generate features (may be multi-group)
+    # API features have one authoritative WKT geometry, not text-derived groups.
     new_feats: List[dict]
-    if hasattr(msg, "to_geojson_features"):
+    if props.get("source") == "kystverket-api":
+        new_feat = {**feat, **msg.to_geojson_feature()}
+        new_feat["id"] = feat.get("id")
+        generated_props = new_feat["properties"]
+        new_feat["properties"] = {**props, **generated_props}
+        corrections = list(props.get("corrections") or [])
+        for correction in generated_props.get("corrections") or []:
+            if correction not in corrections:
+                corrections.append(correction)
+        new_feat["properties"]["corrections"] = corrections
+        for key in ("dtg", "raw_dtg", "valid_from", "valid_until", "body"):
+            if props.get(key) is not None:
+                new_feat["properties"][key] = props[key]
+        if props.get("geometry_source") == "api-wkt" or (
+            new_feat["geometry"] is None and feat.get("geometry") is not None
+        ):
+            if props.get("geometry_source") != "api-wkt":
+                logging.warning(
+                    "Preserving existing geometry for %s: re-parsing found none", path
+                )
+            new_feat["geometry"] = feat.get("geometry")
+            for key in ("geometry_kind", "radius_nm"):
+                if key in props:
+                    new_feat["properties"][key] = props[key]
+        new_feats = [new_feat]
+    elif hasattr(msg, "to_geojson_features"):
         new_feats = msg.to_geojson_features()
     else:
         new_feats = [msg.to_geojson_feature()]
@@ -414,7 +454,8 @@ def regenerate_history(
     """Re-parse all historical JSON files under history/<year>/.
 
     Walks history/<year>/<area>/*.json and re-parses each feature
-    using the current parser, updating geometry and metadata.
+    using the current parser, updating geometry and metadata. Raw API
+    snapshots and other non-feature JSON files are skipped.
 
     Returns a dict with counts of processed / written / skipped.
     """
@@ -438,7 +479,13 @@ def regenerate_history(
                 stats["history_skipped"] += 1
                 continue
 
-            props = feat.get("properties", {})
+            props = feat.get("properties")
+            if feat.get("type") != "Feature" or not isinstance(props, dict):
+                logging.warning(
+                    "Skipping %s: expected a GeoJSON Feature with properties", json_path
+                )
+                stats["history_skipped"] += 1
+                continue
             parent_id = props.get("parent_id")
             if parent_id and parent_id in processed_parents:
                 continue

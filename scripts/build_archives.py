@@ -730,7 +730,7 @@ def _scan_daily_presence(
     - last_seen_cancelled: msg_id -> last date seen, only for messages that
       disappeared before the final scrape date (i.e. confirmed cancelled)
         Works for NAVAREAXX (navwarns_raw.txt + ROSATOM HTML), PRIP (HTML),
-        NAVTEX_SE (HTML), and ANDOYA (OLX).
+        NAVTEX_SE (HTML), ANDOYA (OLX), and Kystverket JSON arrays.
     """
     RU_MAP = {
         "АРХАНГЕЛЬСК": "ARKHANGELSK",
@@ -826,15 +826,50 @@ def _scan_daily_presence(
                 if safe_name:
                     mark_seen(f"ANDOYA_{safe_name}", date_str)
 
-    if not all_dates:
-        return {}, {}
-
     # Only use last_seen as valid_until when the message disappeared
     # *before* the final scrape date (otherwise it may still be active)
-    final_date = max(all_dates)
+    final_date = max(all_dates) if all_dates else None
     last_seen_cancelled = {
-        mid: date for mid, date in last_seen.items() if date < final_date
+        mid: date for mid, date in last_seen.items()
+        if final_date is not None and date < final_date
     }
+
+    # Each API endpoint has its own scrape schedule; another source's latest
+    # date cannot establish that a warning disappeared from this endpoint.
+    for source, prefix in (("NAVAREAXIX", "NAVAREA XIX"), ("NAVCO", "NAVCO")):
+        source_dates: List[str] = []
+        source_last: Dict[str, str] = {}
+        for path in sorted((year_dir / source).glob(f"{source}_*.json")):
+            match = re.match(rf"{source}_(\d{{4}}-\d{{2}}-\d{{2}})", path.name)
+            if not match:
+                continue
+            try:
+                with path.open(encoding="utf-8") as f:
+                    records = json.load(f)
+            except (json.JSONDecodeError, OSError) as exc:
+                print(f"  SKIP (bad API snapshot): {path}: {exc}", file=sys.stderr)
+                continue
+            if not isinstance(records, list) or any(
+                not isinstance(record, dict)
+                or not isinstance(record.get("warningnumber"), str)
+                or not re.fullmatch(r"\d+/\d{2,4}", record["warningnumber"].strip())
+                for record in records
+            ):
+                print(f"  SKIP (invalid API snapshot): {path}", file=sys.stderr)
+                continue
+            date = match.group(1)
+            source_dates.append(date)
+            for record in records:
+                mid = f"{prefix} {record['warningnumber'].strip()}"
+                if mid not in first_seen or date < first_seen[mid]:
+                    first_seen[mid] = date
+                if mid not in source_last or date > source_last[mid]:
+                    source_last[mid] = date
+        if source_dates:
+            final_date = max(source_dates)
+            last_seen_cancelled.update(
+                (mid, date) for mid, date in source_last.items() if date < final_date
+            )
     return first_seen, last_seen_cancelled
 
 
