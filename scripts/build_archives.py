@@ -28,6 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from parser import FROM_TO_PERIOD_PATTERN  # noqa: E402
+from status_bulletins import audit_bulletins, published_features  # noqa: E402
 from scraper_andoya import (
     parse_active_period as parse_andoya_active_period,
 )  # noqa: E402
@@ -1186,6 +1187,8 @@ def build_archive(
     if n:
         print(f"  {year}: cross-cancel resolved valid_until for {n} features")
 
+    audit_bulletins(features + extra_cancellers, year, output_dir)
+    features = published_features(features)
     collection = {
         "type": "FeatureCollection",
         "features": features,

@@ -383,11 +383,13 @@
             padding: 10px 40px 10px 16px;
             border-radius: 6px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-family: system-ui, sans-serif;
             font-size: 14px;
             font-weight: bold;
         }
 
         #stale-banner button {
+            font-family: inherit;
             position: absolute;
             top: 6px;
             right: 10px;
@@ -906,19 +908,15 @@
         }
 
         function isLayerHit(layer, clickPoint) {
+            if (layer instanceof L.LayerGroup) {
+                return layer.getLayers().some(child => isLayerHit(child, clickPoint));
+            }
             if (layer instanceof L.CircleMarker) {
                 const layerPoint = map.latLngToLayerPoint(layer.getLatLng());
                 return clickPoint.distanceTo(layerPoint) <= (layer.getRadius() + 4);
             }
-            if (layer.getBounds) {
-                try {
-                    const bounds = layer.getBounds();
-                    return bounds.isValid() && bounds.contains(map.layerPointToLatLng(clickPoint));
-                } catch (e) {
-                    return false;
-                }
-            }
-            return false;
+            // Use Leaflet's projected path hit test for line strokes and polygon interiors.
+            return layer instanceof L.Polyline && layer._containsPoint(clickPoint);
         }
 
         // ============ Rendering ============
@@ -971,6 +969,12 @@
             return div;
         };
         generalWarningsControl.addTo(map);
+        const countryZoom = 5;
+        function updateGeneralWarningsVisibility() {
+            generalWarningsControl.getContainer().hidden = map.getZoom() >= countryZoom;
+        }
+        map.on('zoomend', updateGeneralWarningsVisibility);
+        updateGeneralWarningsVisibility();
 
         function renderGeneralWarnings(features) {
             const div = document.getElementById('general-warnings');
@@ -1043,6 +1047,7 @@
                             .filter(ll => Number.isFinite(ll.lat) && Number.isFinite(ll.lng));
                         if (latlngs.length >= 2) {
                             L.polyline(latlngs, {
+                                interactive: false,
                                 color: getCategoryColor(feature.properties?.category),
                                 weight: 2,
                                 opacity: 0.6,

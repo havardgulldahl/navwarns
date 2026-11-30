@@ -21,7 +21,14 @@ Current data sources:
 Warnings without a specific mapped location, including whole-NAVAREA XIX notices,
 are listed in the lower-right **General warnings** panel instead of drawn on the
 map. Expand a warning to read its details or download its GeoJSON. The panel
-follows the same date and category filters as the map.
+follows the same date and category filters as the map. It hides at country-level
+zoom (level 5 and closer) and reappears when you zoom back out.
+
+Recognized in-force lists and cancellation-only bulletins are kept in the source
+history but omitted from current and archived map GeoJSON. Before omitting them,
+the Python archive builder checks their explicit references against inferred warning
+dates and logs conflicts and missing records. An omission from a list does not change
+a warning's expiry.
 
 Kystverket NAVAREA XIX and NAVCO responses are kept as raw JSON snapshots in
 `history/<year>/NAVAREAXIX/` and `history/<year>/NAVCO/`. A changed response on

@@ -62,7 +62,7 @@ jobs:
                 )
               ))
             | { "type": "FeatureCollection", "features": . }
-          ' "${files[@]}" > current/navwarns.geojson.tmp
+          ' "${files[@]}" | python scripts/status_bulletins.py > current/navwarns.geojson.tmp
           mv current/navwarns.geojson.tmp current/navwarns.geojson
 
       - name: Rebuild current-year archive

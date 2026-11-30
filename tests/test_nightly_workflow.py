@@ -30,9 +30,12 @@ def test_merge_skips_unsupported_json_shapes(tmp_path: Path) -> None:
     navwarns = tmp_path / "current/navwarns"
     navwarns.mkdir(parents=True)
     (tmp_path / "current/prips").mkdir()
+    (tmp_path / "scripts").symlink_to(Path(__file__).parents[1] / "scripts")
     valid = {"type": "Feature", "id": "valid", "properties": {}}
     payloads = [
         valid,
+        {"type": "Feature", "id": "NAVAREA XIX 12/26",
+         "properties": {"body": "CANCEL NAVAREA XIX 10/26."}},
         None,
         123,
         {"type": "FeatureCollection", "features": 123},

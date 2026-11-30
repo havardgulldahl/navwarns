@@ -32,9 +32,11 @@ from typing import Any, Dict, List, Optional, Set
 try:
     from . import parser as navparser  # type: ignore
     from . import build_archives  # type: ignore
+    from .status_bulletins import published_features
 except ImportError:  # running as a script
     import importlib.util
     import pathlib
+    from status_bulletins import published_features
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -128,6 +130,7 @@ def rebuild_current_geojson(*, dry_run: bool = False) -> int:
             nested = feat.get("features") or []
             features.extend([f for f in nested if isinstance(f, dict)])
 
+    features = published_features(features)
     collection = {
         "type": "FeatureCollection",
         "features": features,
