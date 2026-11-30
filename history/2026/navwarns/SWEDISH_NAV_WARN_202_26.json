@@ -1,7 +1,19 @@
 {
   "type": "Feature",
   "id": "SWEDISH NAV WARN 202/26",
-  "geometry": null,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        19.821666666666665,
+        60.09
+      ],
+      [
+        18.851666666666667,
+        60.0315
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2026-11-25T13:56:00",
     "raw_dtg": "251356Z NOV 26",
@@ -12,7 +24,7 @@
     "hazard_type": "cable",
     "category": "cable",
     "title": "Underwater Cable",
-    "geometry_kind": "point",
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": "[Sea of Åland and Archipelago Sea] SWEDISH NAV WARN 202/26\nSEA OF ÅLAND CABLELAYING\n\nCABLELAYING BETWEEN POSITIONS:\n60-5.40N 019-49.3E\n60-1.89N 018-51.1E\n\nWORK FROM VESSEL TELEPAATI CALLSIGN: OF 3100\n\nWIDE BERTH REQUESTED. MINIMUM CPA 0,5M\nSEE NTM 20469 FOR FURTHER INFO.",
     "cancel_date": null,

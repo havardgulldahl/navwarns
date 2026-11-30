@@ -8,6 +8,7 @@ from scripts.parser import (
     parse_msg_id,
     parse_coordinates,
     parse_coordinates_with_metadata,
+    parse_coordinate_groups,
     parse_cancellations,
     classify_hazard,
     classify_category,
@@ -342,6 +343,49 @@ def test_german_navwarn_in_the_area_of_is_closed_polygon():
     assert len(ring) == 5
     assert ring[0][0] == pytest.approx(ring[-1][0], abs=1e-6)
     assert ring[0][1] == pytest.approx(ring[-1][1], abs=1e-6)
+
+
+def test_swedish_navwarn_unpadded_minutes_between_positions_is_linestring():
+    body = (
+        "[Sea of Åland and Archipelago Sea] SWEDISH NAV WARN 202/26\n"
+        "SEA OF ÅLAND CABLELAYING\n"
+        "\n"
+        "CABLELAYING BETWEEN POSITIONS:\n"
+        "60-5.40N 019-49.3E\n"
+        "60-1.89N 018-51.1E\n"
+        "\n"
+        "WORK FROM VESSEL TELEPAATI CALLSIGN: OF 3100\n"
+        "\n"
+        "WIDE BERTH REQUESTED. MINIMUM CPA 0,5M\n"
+        "SEE NTM 20469 FOR FURTHER INFO."
+    )
+
+    msg = NavwarnMessage.from_text("251356Z NOV 26", body)
+    features = msg.to_geojson_features()
+
+    assert msg.parse_issues == []
+    assert len(features) == 1
+    assert features[0]["geometry"]["type"] == "LineString"
+    line = features[0]["geometry"]["coordinates"]
+    assert line[0] == pytest.approx([19 + 49.3 / 60, 60 + 5.40 / 60])
+    assert line[1] == pytest.approx([18 + 51.1 / 60, 60 + 1.89 / 60])
+
+
+def test_unpadded_minutes_do_not_match_inside_malformed_tokens():
+    # 47.35-5N and 71-11-3N are typos; their tails (35-5N, 11-3N) are not positions.
+    body = (
+        "CABLE OPERATIONS ALONG TRACKLINES:\n"
+        "A. BETWEEN\n"
+        "   46-51.9N 018-03.5W AND 47-00.5N 017-28.2W.\n"
+        "B. JOINING\n"
+        "   47-16.8N 016-53.6W, 47-23.4N 016-39.8W,\n"
+        "   47.35-5N 016-27.9W.\n"
+        "C. 71-11-3N 072-18.7E."
+    )
+
+    assert len(parse_coordinates(body)) == 4
+    groups = parse_coordinate_groups(body)
+    assert [len(group) for group in groups] == [2, 2]
 
 
 def test_prip_buoy_outage_five_points_is_multipoint():

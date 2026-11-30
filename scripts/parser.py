@@ -33,8 +33,18 @@ MSG_ID_PATTERN = re.compile(
     r"|НАВАРЕА \d+ \d+/\d+)"
 )
 # Coordinate pair pattern supporting both DM (DD-MM.mm) and DMS (DD-MM-SS.ss) forms.
-_LAT_PART = r"\d{2,3}-(?:\d{2}(?:[\.,]\d+)?|\d{2}-\d{2}(?:[\.,]\d+)?)"
-_LON_PART = r"\d{3}-(?:\d{2}(?:[\.,]\d+)?|\d{2}-\d{2}(?:[\.,]\d+)?)"
+# DM minutes may also lack zero padding (e.g. 60-5.40N in Swedish NAVTEX). That form
+# is only accepted at the start of a token, so it cannot match inside a malformed
+# one such as 71-11-3N or 47.35-5N.
+_TOKEN_START = r"(?<![\d-])(?<!\d[\.,])"
+_LAT_PART = (
+    r"(?:\d{2,3}-(?:\d{2}(?:[\.,]\d+)?|\d{2}-\d{2}(?:[\.,]\d+)?)"
+    rf"|{_TOKEN_START}\d{{2}}-\d(?:[\.,]\d+)?)"
+)
+_LON_PART = (
+    r"(?:\d{3}-(?:\d{2}(?:[\.,]\d+)?|\d{2}-\d{2}(?:[\.,]\d+)?)"
+    rf"|{_TOKEN_START}\d{{3}}-\d(?:[\.,]\d+)?)"
+)
 COORD_PATTERN = re.compile(rf"({_LAT_PART}[NS])\s+({_LON_PART}[EW])")
 COORD_TOKEN_PATTERN = re.compile(r"\d[\d,\.-]*[NSEW]")
 LAT_TOKEN_PATTERN = re.compile(rf"^{_LAT_PART}[NS]$")
@@ -1144,12 +1154,15 @@ def parse_coordinate_groups(body: str) -> List[List[Tuple[float, float]]]:
             continue
         if enum_pattern.match(line):
             marker_match = enum_pattern.match(line)
-            rest = line[marker_match.end() :].strip() if marker_match else ""
+            # Search from an offset rather than a slice so COORD_PATTERN's token-start
+            # lookbehind still sees the marker (e.g. the "47." of a mistyped 47.35-5N).
+            rest_start = marker_match.end() if marker_match else 0
+            rest = line[rest_start:].strip()
             is_alpha_marker = bool(marker_match and marker_match.group(2))
             if in_named_area or (single_area_polygon and is_alpha_marker):
                 # Inside a named AREA block: vertex labels accumulate into the current group
                 if rest:
-                    for lat, lon in COORD_PATTERN.findall(rest):
+                    for lat, lon in COORD_PATTERN.findall(line, rest_start):
                         lat_dec = coord_to_decimal(lat)
                         lon_dec = coord_to_decimal(lon)
                         if lat_dec is not None and lon_dec is not None:
@@ -1160,7 +1173,7 @@ def parse_coordinate_groups(body: str) -> List[List[Tuple[float, float]]]:
                     groups.append(current)
                     current = []
                 if rest:
-                    for lat, lon in COORD_PATTERN.findall(rest):
+                    for lat, lon in COORD_PATTERN.findall(line, rest_start):
                         lat_dec = coord_to_decimal(lat)
                         lon_dec = coord_to_decimal(lon)
                         if lat_dec is not None and lon_dec is not None:
@@ -1492,6 +1505,7 @@ def analyze_geometry(
             "ALONG LINE",
             "JOININGLINE",
             "JOINING LINES",
+            "BETWEEN POSITIONS",
             "ПО ЛИНИИ",
             "ОСЕВАЯ ЛИНИЯ",
             "ПО ОСИ ФАРВАТЕРА",
