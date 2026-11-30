@@ -812,6 +812,9 @@
         function buildPopup(feature) {
             const p = feature.properties || {};
             const body = (p.body || '').trim();
+            const translateUrl = /\p{Script=Cyrillic}/u.test(body)
+                ? `https://translate.google.com/?${new URLSearchParams({ sl: 'auto', tl: 'en', text: body, op: 'translate' })}`
+                : '';
             const hazard = p.hazard_type || 'N/A';
             const category = p.category || 'N/A';
             const title = p.title || p.msg_id || 'NavWarn';
@@ -842,7 +845,10 @@
                     <pre>${escapeHtml(body)}</pre>
                     ${hasIssues ? `<details><summary>Parse issues (${parseIssues.length})</summary><ul>${parseIssues.map(issue => `<li>${escapeHtml(String(issue.message || issue.type || 'Unknown parse issue'))}${issue.token ? ` (${escapeHtml(String(issue.token))})` : ''}</li>`).join('')}</ul></details>` : ''}
                     ${hasCorrections ? `<details><summary>Auto-corrections (${corrections.length})</summary><ul>${corrections.map(c => `<li>${escapeHtml(String(c.before || ''))} → ${escapeHtml(String(c.after || ''))} (${escapeHtml(String(c.reason || c.rule_id || 'rule'))})</li>`).join('')}</ul></details>` : ''}
-                    <div class="popup-actions"><a href="#" onclick="downloadPopupFeature('${featureKey}'); return false;">GeoJSON</a></div>
+                    <div class="popup-actions">
+                        ${translateUrl ? `<a href="${escapeHtml(translateUrl)}" target="_blank" rel="noopener noreferrer">Translate to English</a> · ` : ''}
+                        <a href="#" onclick="downloadPopupFeature('${featureKey}'); return false;">GeoJSON</a>
+                    </div>
         </div>`;
         }
 

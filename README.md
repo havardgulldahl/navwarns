@@ -30,6 +30,10 @@ map. Expand a warning to read its details or download its GeoJSON. The panel
 follows the same date and category filters as the map. It hides at country-level
 zoom (level 5 and closer) and reappears when you zoom back out.
 
+In map popups and the General warnings panel, warnings containing Cyrillic text
+have a **Translate to English** link. It opens the warning in Google Translate
+in a new tab, leaving the original visible.
+
 Recognized in-force lists and cancellation-only bulletins are kept in the source
 history but omitted from current and archived map GeoJSON. Before omitting them,
 the Python archive builder checks their explicit references against inferred warning
