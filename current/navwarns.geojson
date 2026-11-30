@@ -27,30 +27,6 @@
     },
     {
       "type": "Feature",
-      "id": "BALTIC SEA NAV WARN 033/26",
-      "geometry": null,
-      "properties": {
-        "dtg": "2026-11-28T18:03:00",
-        "raw_dtg": "281803Z NOV 26",
-        "msg_id": "BALTIC SEA NAV WARN 033/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[The Belts] BALTIC SEA NAV WARN 033/26\nLOW SEA LEVEL\nTHE SOUND: FROM EARLY AFTERNOON SUNDAY UNTIL LATE EVENING SUNDAY 50 TO 60 CM BELOW BSCD2000.\nTHE BELTS: FROM EARLY MORNING SUNDAY UNTIL AFTER MIDNIGHT MONDAY 60 TO 70 CM BELOW BSCD2000.",
-        "cancel_date": null,
-        "valid_from": "2026-11-28T18:03:00+00:00",
-        "valid_until": null,
-        "corrections": [],
-        "summary": null
-      }
-    },
-    {
-      "type": "Feature",
       "id": "ESTONIAN NAV WARN 188/26",
       "geometry": {
         "type": "Polygon",
@@ -218,36 +194,6 @@
         "body": "[Southern Baltic] GERMAN NAV WARN 606/26\nSOUTHERN BALTIC.  NORTHWEST OF 'BALTIC EAGLE' OFFSHORE WIND FARM.\nGEOTECHNICAL OPERATIONS BY MV 'NG DRILLER', CS 'ICEA'\nAROUND POSITION  54-52,8N 013-46,0E.\nA SAFETY DISTANCE OF 0,5 NM IS REQUIRED.",
         "cancel_date": null,
         "valid_from": "2026-11-01T09:30:00+00:00",
-        "valid_until": null,
-        "corrections": [],
-        "summary": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "GERMAN NAV WARN 642/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          11.425,
-          54.098333333333336
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-28T08:27:00",
-        "raw_dtg": "280827Z NOV 26",
-        "msg_id": "GERMAN NAV WARN 642/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Western Baltic] GERMAN NAV WARN 642/26\nWESTERN BALTIC. WISMAR APPROACH.\n'WISMAR' LIGHTBUOY OFF STATION.\nADRIFT TO 54-05,9N 011-25,5E",
-        "cancel_date": null,
-        "valid_from": "2026-11-28T08:27:00+00:00",
         "valid_until": null,
         "corrections": [],
         "summary": null
@@ -2287,6 +2233,246 @@
     },
     {
       "type": "Feature",
+      "id": "NAVCO 464/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.054829,
+          61.332363
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-29T11:45:00",
+        "raw_dtg": "291145Z NOV 26",
+        "msg_id": "NAVCO 464/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "GRANESUND LIGHT 61-19.94N 005-03.29E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-29T11:45:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863977,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-29T13:00:09.996159+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Granesund",
+        "norwegianchart": "25",
+        "fdv_objectid": 1459.0,
+        "message_no": "GRANESUND LYKT 61-19.94N 005-03.29E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 465/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.462946,
+          64.938654
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-29T18:27:00",
+        "raw_dtg": "291827Z NOV 26",
+        "msg_id": "NAVCO 465/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "STONGNESET LIGHT 64-56.32N 011-27.78E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-29T18:27:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863979,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-29T19:30:10.303893+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Stongneset",
+        "norwegianchart": "48",
+        "fdv_objectid": 22549.0,
+        "message_no": "STONGNESET LANTERNE 64-56.32N 011-27.78E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 466/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.465081,
+          64.939189
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-29T18:28:00",
+        "raw_dtg": "291828Z NOV 26",
+        "msg_id": "NAVCO 466/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "STONGHOLMEN LIGHT 64-56.35N 011-27.90E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-29T18:28:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863981,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-29T19:30:10.303893+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Stongholmen",
+        "norwegianchart": "48",
+        "fdv_objectid": 100000075.0,
+        "message_no": "STONGHOLMEN LANTERNE 64-56.35N 011-27.90E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 467/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.613503,
+          59.12539
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-30T00:20:00",
+        "raw_dtg": "300020Z NOV 26",
+        "msg_id": "NAVCO 467/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "TORSBERG INDRE, Ø LIGHTBUOY 59-07.52N 009-36.81E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-30T00:20:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863983,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-30T01:30:09.718799+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Torsberg indre, Ø",
+        "norwegianchart": "5",
+        "fdv_objectid": 309.0,
+        "message_no": "TORSBERG INDRE, Ø LYSBOEYE 59-07.52N 009-36.81E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 468/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.750329,
+          66.798405
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-30T00:42:00",
+        "raw_dtg": "300042Z NOV 26",
+        "msg_id": "NAVCO 468/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "VALVÆR LIGHTHOUSE 66-47.90N 012-45.02E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-30T00:42:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863985,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-30T01:45:03.854713+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Valvær",
+        "norwegianchart": "63",
+        "fdv_objectid": 3082.0,
+        "message_no": "VALVÆR FYR 66-47.90N 012-45.02E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 469/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.746836,
+          60.820078
+        ]
+      },
+      "properties": {
+        "dtg": "2026-11-30T05:18:00",
+        "raw_dtg": "300518Z NOV 26",
+        "msg_id": "NAVCO 469/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "MIKKELSBOEN LIGHT 60-49.20N 004-44.81E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-11-30T05:18:00+00:00",
+        "valid_until": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 863987,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-11-30T06:30:08.696906+00:00",
+        "source": "kystverket-api",
+        "summary": null,
+        "location": "Mikkelsboen",
+        "norwegianchart": "120",
+        "fdv_objectid": 58714.0,
+        "message_no": "MIKKELSBOEN LYKT 60-49.20N 004-44.81E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
       "id": "PETERSBURG NAV WARN 218/26",
       "geometry": {
         "type": "Polygon",
@@ -3009,30 +3195,6 @@
         "body": "[Northern Baltic] SWEDISH NAV WARN 195/26\nNORTHERN BALTIC.\nDGPS  'NYNÄSHAMN' IS OUT OF ORDER.\nPSN 58-56.7N 017-57.3E.",
         "cancel_date": null,
         "valid_from": "2026-11-17T16:42:00+00:00",
-        "valid_until": null,
-        "corrections": [],
-        "summary": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SWEDISH NAV WARN 202/26",
-      "geometry": null,
-      "properties": {
-        "dtg": "2026-11-25T13:56:00",
-        "raw_dtg": "251356Z NOV 26",
-        "msg_id": "SWEDISH NAV WARN 202/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "cable",
-        "category": "cable",
-        "title": "Underwater Cable",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Sea of Åland and Archipelago Sea] SWEDISH NAV WARN 202/26\nSEA OF ÅLAND CABLELAYING\n\nCABLELAYING BETWEEN POSITIONS:\n60-5.40N 019-49.3E\n60-1.89N 018-51.1E\n\nWORK FROM VESSEL TELEPAATI CALLSIGN: OF 3100\n\nWIDE BERTH REQUESTED. MINIMUM CPA 0,5M\nSEE NTM 20469 FOR FURTHER INFO.",
-        "cancel_date": null,
-        "valid_from": "2026-11-25T13:56:00+00:00",
         "valid_until": null,
         "corrections": [],
         "summary": null
