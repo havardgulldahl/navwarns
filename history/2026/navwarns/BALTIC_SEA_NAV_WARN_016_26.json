@@ -1,12 +1,19 @@
 {
   "type": "Feature",
   "id": "BALTIC SEA NAV WARN 016/26",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      12.649333333333333,
+      56.054
+    ]
+  },
   "properties": {
     "dtg": "2026-02-24T11:28:00",
     "raw_dtg": "241128Z FEB 26",
     "msg_id": "BALTIC SEA NAV WARN 016/26",
     "year": 2026,
+    "inforce_warnings": [],
     "cancellations": [],
     "hazard_type": "general",
     "category": "other",

@@ -1,12 +1,19 @@
 {
   "type": "Feature",
   "id": "HYDROARC 111/20(35,43)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -1.0383333333333333,
+      57.485
+    ]
+  },
   "properties": {
     "dtg": "2020-01-13T15:38:00",
     "raw_dtg": "131538Z JAN 20",
     "msg_id": "HYDROARC 111/20(35,43)",
     "year": 2020,
+    "inforce_warnings": [],
     "cancellations": [
       "HYDROARC 169/20"
     ],

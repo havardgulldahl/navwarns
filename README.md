@@ -23,6 +23,17 @@ are listed in the lower-right **General warnings** panel instead of drawn on the
 map. Expand a warning to read its details or download its GeoJSON. The panel
 follows the same date and category filters as the map.
 
+Kystverket NAVAREA XIX and NAVCO responses are kept as raw JSON snapshots in
+`history/<year>/NAVAREAXIX/` and `history/<year>/NAVCO/`. A changed response on
+the same day is saved separately; existing snapshots are not overwritten.
+Generated features use the API's WKT geometry when available. Archive builds
+use each endpoint's snapshots to infer first and last sightings independently;
+the last-seen date is an estimate, not an official cancellation time.
+`python -m scripts.regenerate --dry-run` previews reparsing generated features;
+regeneration leaves raw API snapshots untouched.
+Andøya danger-area features are also left intact: their polygons come from
+OLEX route vertices, not from coordinates in the warning text.
+
 
 ## Run it yourself
 
