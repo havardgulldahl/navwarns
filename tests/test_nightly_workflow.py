@@ -1,6 +1,7 @@
 """Exercise nightly shell steps without scraping or publishing."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -98,3 +99,44 @@ def test_publish_handles_missing_optional_files(
     assert (tmp_path / "docs/scrape_timestamp_PRIP.txt").read_text() == timestamp
     assert not (tmp_path / "docs/scrape_timestamp_NAVCO.txt").exists()
     assert (tmp_path / "docs/navwarns.geojson").exists() is has_current
+
+
+def test_published_timestamps_are_all_listed_in_legend(tmp_path: Path) -> None:
+    sources = {
+        "HYDROARC": "HYDRO/ARC",
+        "NAVAREAXX": "NAVAREA XX",
+        "NAVAREAXIX": "NAVAREA XIX",
+        "PRIP": "PRIP",
+        "NAVCO": "NAVCO",
+        "NAVTEX_SE": "NAVTEX Sweden",
+        "ANDOYA": "Andøya",
+    }
+    (tmp_path / "current").mkdir()
+    (tmp_path / "history").mkdir()
+    (tmp_path / "docs").mkdir()
+    for source in sources:
+        (tmp_path / f"current/.scrape_timestamp_{source}").write_text(source)
+
+    step = next(step for step in _steps() if step.get("name") == "Commit and push")
+    result = subprocess.run(
+        ["bash", "-e", "-c", "git() { return 0; }\n" + step["run"]],
+        cwd=tmp_path,
+        env={
+            "PATH": "/usr/bin:/bin",
+            "GITHUB_TOKEN": "",
+            "GITHUB_REPOSITORY": "test/test",
+        },
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    for source in sources:
+        assert (tmp_path / f"docs/scrape_timestamp_{source}.txt").read_text() == source
+
+    html = (Path(__file__).parents[1] / "docs/index.html").read_text(encoding="utf-8")
+    entries = re.findall(
+        r"\{\s*file:\s*'scrape_timestamp_([A-Z_]+)\.txt',\s*label:\s*'([^']+)'\s*\}",
+        html,
+    )
+    assert len(entries) == len(sources)
+    assert dict(entries) == sources

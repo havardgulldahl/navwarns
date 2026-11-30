@@ -100,9 +100,7 @@ class TestParseNavareaXIX:
         "area_header",
         ["AREA TEMPORARILY DANGEROUS TO NAVIGATION", "AREA BOUNDED BY:"],
     )
-    def test_single_area_lettered_corners_form_polygon(
-        self, area_header: str
-    ) -> None:
+    def test_single_area_lettered_corners_form_polygon(self, area_header: str) -> None:
         dtg = normalize_dtg("181846 UTC jul 17")
         body = (
             "NAVAREA XIX 76/17\n"

@@ -196,9 +196,7 @@ def test_navarea_xx_182_25_parsing():
     ("body", "area_count"),
     [(SAMPLE_NAVAREA_XX_158, 2), (SAMPLE_NAVAREA_XX_182, 3)],
 )
-def test_lettered_areas_preserve_polygon_coverage(
-    body: str, area_count: int
-) -> None:
+def test_lettered_areas_preserve_polygon_coverage(body: str, area_count: int) -> None:
     """Each lettered area must cover exactly its own four vertices."""
     message = parse_navwarns(body)[0]
     features = message.to_geojson_features()
@@ -206,7 +204,7 @@ def test_lettered_areas_preserve_polygon_coverage(
     for area_index, feature in enumerate(features):
         start = area_index * 4
         expected = Polygon(
-            [(lon, lat) for lat, lon in message.coordinates[start:start + 4]]
+            [(lon, lat) for lat, lon in message.coordinates[start : start + 4]]
         )
         actual = shape(feature["geometry"])
         assert actual.geom_type == "Polygon"

@@ -429,7 +429,12 @@ class NavwarnMessage:
         m = RE_PRIP_BROADCAST_HEADER.search(self.body)
         if not m:
             return None
-        day, month, hh, mm = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+        day, month, hh, mm = (
+            int(m.group(1)),
+            int(m.group(2)),
+            int(m.group(3)),
+            int(m.group(4)),
+        )
         # МСК = UTC+3; subtract 3h when Moscow time is mentioned in the message
         tz_offset_h = 3 if "МСК" in self.body else 0
         try:
@@ -1100,31 +1105,33 @@ def parse_coordinate_groups(body: str) -> List[List[Tuple[float, float]]]:
     # Within such a block, single-letter labels (A., B., C., D.) are polygon vertices,
     # not group separators.
     area_header_pattern = re.compile(r"^\s*AREA\s+\d+\s*$", re.IGNORECASE)
-    lettered_sections = re.split(
-        r"(?m)^\s*[A-Z\u0410-\u042F]\.", normalized_body
-    )[1:]
-    has_lettered_areas = sum(
-        len(COORD_PATTERN.findall(section)) >= 3
-        for section in lettered_sections
-    ) >= 2
-    single_area_polygon = any(
-        keyword in upper_body
-        for keyword in (
-            "AREA TEMPORARILY DANGEROUS",
-            "IN AREA TEMPORARILY DANGEROUS",
-            "THE AREA TEMPORARILY DANGEROUS",
-            "AREA BOUNDED BY",
-            "IN AREA BOUNDED BY",
+    lettered_sections = re.split(r"(?m)^\s*[A-Z\u0410-\u042F]\.", normalized_body)[1:]
+    has_lettered_areas = (
+        sum(len(COORD_PATTERN.findall(section)) >= 3 for section in lettered_sections)
+        >= 2
+    )
+    single_area_polygon = (
+        any(
+            keyword in upper_body
+            for keyword in (
+                "AREA TEMPORARILY DANGEROUS",
+                "IN AREA TEMPORARILY DANGEROUS",
+                "THE AREA TEMPORARILY DANGEROUS",
+                "AREA BOUNDED BY",
+                "IN AREA BOUNDED BY",
+            )
         )
-    ) and not any(
-        keyword in upper_body
-        for keyword in (
-            "AREAS TEMPORARILY DANGEROUS",
-            "AREAS BOUND BY",
-            "IN AREAS BOUND BY",
-            "РАЙОНАХ",
+        and not any(
+            keyword in upper_body
+            for keyword in (
+                "AREAS TEMPORARILY DANGEROUS",
+                "AREAS BOUND BY",
+                "IN AREAS BOUND BY",
+                "РАЙОНАХ",
+            )
         )
-    ) and not has_lettered_areas
+        and not has_lettered_areas
+    )
     in_named_area = False
     for raw in lines:
         line = raw.strip()
@@ -1182,8 +1189,7 @@ def parse_cancellations(body: str) -> List[str]:
     # Primary regex (already excludes the leading 'CANCEL ' via group)
     cancels.extend(CANCEL_PATTERN.findall(body))
     continuation_pattern = re.compile(
-        r"\s*\d+/\d+(?:\s*[,;]\s*(?:AND\s+)?\d+/\d+)*"
-        r"\s*[,;.]?\s*",
+        r"\s*\d+/\d+(?:\s*[,;]\s*(?:AND\s+)?\d+/\d+)*" r"\s*[,;.]?\s*",
         re.IGNORECASE,
     )
     in_cancel_block = False
