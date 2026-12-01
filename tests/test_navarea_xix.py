@@ -202,6 +202,26 @@ class TestParseNavareaXIX:
         assert feat["geometry"]["type"] == "MultiPoint"
         assert len(feat["geometry"]["coordinates"]) == 6
 
+    @pytest.mark.parametrize("heading", ["1.RIGLIST", "RIG LIST", "Rig-List:"])
+    def test_riglist_sites_are_one_multipoint(self, heading):
+        body = f"""{heading}
+NORWEGIAN SEA: NORTH OF 65N, EAST OF 5W.
+A. 72-00N - 019-00E RIG ALPHA
+B. 70-30N - 016-00E RIG BRAVO
+NOTES:
+RIGS ARE PROTECTED BY A 1 NM RADIUS SAFETY ZONE.
+REFERENCE POSITION: 65-10N 005-10E"""
+        msg, = parse_navwarns(body)
+        feature, = msg.to_geojson_features()
+        assert feature["geometry"] == {"type": "MultiPoint", "coordinates": [[19, 72], [16, 70.5]]}
+        assert msg.parse_issues == []
+
+    def test_riglist_one_valid_position_and_incomplete_entries(self):
+        msg, = parse_navwarns("RIGLIST\n72-00N RIG A\n019-00E RIG B\n71-30N 018-00E RIG C")
+        feature, = msg.to_geojson_features()
+        assert feature["geometry"] == {"type": "Point", "coordinates": [18, 71.5]}
+        assert [issue["token"] for issue in msg.parse_issues] == ["72-00N RIG A", "019-00E RIG B"]
+
     def test_cancellations_captured(self):
         body = (
             "NAVAREA XIX 34/26\n"

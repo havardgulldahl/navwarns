@@ -8,6 +8,7 @@ never subjected to the navwarn handler's deletion logic.
 
 import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 from unittest.mock import patch
@@ -193,6 +194,30 @@ def test_api_parsed_text_does_not_discard_previously_mapped_geometry(tmp_path, c
     assert "Preserving existing geometry" in caplog.text
 
 
+def test_prip_collapse_preserves_old_files_on_conflict_or_write_failure(tmp_path):
+    base = _minimal_prip_feature()
+    parent = base["id"]
+    members = []
+    for i in (1, 2):
+        member = {**base, "id": f"{parent}#grp{i}", "properties": {
+            **base["properties"], "parent_id": parent, "group_index": i}}
+        path = tmp_path / f"PRIP_ARKHANGELSK_1_25_grp{i}.json"
+        _write_json(path, member)
+        members.append(path)
+    original = {p: p.read_bytes() for p in members}
+    target = tmp_path / "PRIP_ARKHANGELSK_1_25.json"
+    _write_json(target, _minimal_prip_feature("PRIP WEST 1/25"))
+    assert regenerate_prip_file(members[0], tmp_path) == []
+    assert json.loads(target.read_text())["id"] == "PRIP WEST 1/25"
+    target.unlink()
+    with patch("scripts.regenerate._write_feature", side_effect=OSError("disk full")):
+        with pytest.raises(OSError, match="disk full"):
+            regenerate_prip_file(members[0], tmp_path)
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == original
+    assert regenerate_prip_file(members[0], tmp_path) == [target]
+    assert list(tmp_path.iterdir()) == [target]
+
+
 # ------------------------------------------------------------------
 # regenerate_history routing
 # ------------------------------------------------------------------
@@ -231,6 +256,35 @@ class TestRegenerateHistoryRouting:
 
         mock_prip.assert_called_once()
         mock_nw.assert_not_called()
+
+    def test_shrinking_family_replaces_exactly_its_members(self, tmp_path, monkeypatch):
+        from scripts import regenerate
+
+        parent = "NAVAREA XIX 87/20"
+        fixture_dir = Path(__file__).parents[1] / "history/2020/navwarns"
+        original = json.loads(next(fixture_dir.glob("NAVAREA_XIX_87_20*.json")).read_text())
+        directory = tmp_path / "2020" / "navwarns"
+        for i in range(1, 33):
+            feature = {**original, "id": f"{parent}#grp{i}",
+                       "properties": {**original["properties"], "parent_id": parent, "group_index": i}}
+            _write_json(directory / f"NAVAREA_XIX_87_20_grp{i}.json", feature)
+        other = directory / "NAVAREA_XIX_87_20_grp33.json"
+        _write_json(other, _minimal_navwarn_feature("NAVAREA XIX 870/20"))
+        monkeypatch.setattr(regenerate, "HISTORY_DIR", tmp_path)
+        before = {p: p.read_bytes() for p in directory.iterdir()}
+        # Direct invocation must not treat a filename look-alike as a sibling.
+        first = directory / "NAVAREA_XIX_87_20_grp1.json"
+        regenerate_navwarn_file(first, directory, dry_run=True)
+        assert before == {p: p.read_bytes() for p in directory.iterdir()}
+        written = regenerate_navwarn_file(first, directory)
+        assert len(written) == 5
+        assert set(directory.iterdir()) == {*written, other}
+        assert other.read_bytes() == before[other]
+        # Use the walker's ordinary filename for the unrelated notice on replay.
+        other.rename(directory / "NAVAREA_XIX_870_20.json")
+        expected = {p: p.read_bytes() for p in written}
+        assert regenerate_history()["history_processed"] == 2
+        assert expected == {p: p.read_bytes() for p in written}
 
     def test_prip_prefix_in_navwarns_dir_uses_prip_handler(
         self,
@@ -388,6 +442,33 @@ class TestPripFilesNotDeleted:
 
 class TestRebuildCurrentGeojson:
     """Verify rebuilding of current/navwarns.geojson from source features."""
+
+    def test_live_time_boundaries_and_duplicate_identity(self, tmp_path, monkeypatch):
+        from scripts import regenerate
+
+        nav = tmp_path / "navwarns"
+        out = tmp_path / "navwarns.geojson"
+        monkeypatch.setattr(regenerate, "NAVWARNS_DIR", nav)
+        monkeypatch.setattr(regenerate, "PRIPS_DIR", tmp_path / "prips")
+        monkeypatch.setattr(regenerate, "CURRENT_DIR", tmp_path)
+        monkeypatch.setattr(regenerate, "CURRENT_GEOJSON_PATH", out)
+        now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        features = [
+            {"id": fid, "type": "Feature", "properties": {"body": body, **dates}}
+            for fid, body, dates in [
+                ("recent", "one", {"valid_from": "2026-09-02T00:00:00.000001Z"}),
+                ("recent", "one", {"valid_from": "2026-09-02T00:00:00.000001Z"}),
+                ("recent", "two", {}),
+                ("stale", "", {"valid_from": "2026-09-02T00:00:00Z"}),
+                ("expired", "", {"valid_until": "2026-12-01T01:00:00+01:00"}),
+                ("active", "", {"valid_from": "2025-01-01T00:00:00Z",
+                                "valid_until": "2026-12-01T00:00:00.000001Z"}),
+            ]
+        ]
+        _write_json(nav / "input.json", {"type": "FeatureCollection", "features": features})
+        assert rebuild_current_geojson(now=now) == 3
+        assert {(f["id"], f["properties"]["body"]) for f in json.loads(out.read_text())["features"]} == {
+            ("recent", "one"), ("recent", "two"), ("active", "")}
 
     def test_rebuild_current_geojson_writes_feature_collection(
         self,

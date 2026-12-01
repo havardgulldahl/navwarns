@@ -80,6 +80,7 @@ def test_null_geometry():
     assert g is None
     f = m.to_geojson_feature()
     assert f["geometry"] is None
+    assert "invalid_geometries" not in f["properties"]
 
 
 def test_invalid_polygon_is_made_valid():
@@ -90,6 +91,8 @@ def test_invalid_polygon_is_made_valid():
     assert g is not None
     geom = shape(g)
     assert geom.is_valid
+    reason, = m.to_geojson_feature()["properties"]["invalid_geometries"]
+    assert "invalid Polygon before repair" in reason and "Self-intersection" in reason
 
 
 def test_swedish_serializer_polygon_closure():

@@ -40,6 +40,13 @@ the Python archive builder checks their explicit references against inferred war
 dates and logs conflicts and missing records. An omission from a list does not change
 a warning's expiry.
 
+The daily pull and regeneration use the same live-map builder. It deduplicates
+by warning ID and body and excludes warnings whose expiry has passed. Without
+an expiry, a warning stays on the live map if its start is less than 90 days
+old or unknown. ISO timestamps may include fractional seconds. This cutoff
+does not remove records from history. To rebuild just the live map, run
+`python -m scripts.regenerate --live-map-only`.
+
 The GeoJSON property `cancelled_by` identifies what ended the warning: `"self"`
 for an explicit self-expiry, or the ID of the bulletin that cancelled it. An
 earlier external cancellation takes precedence over a later scheduled expiry.
@@ -55,6 +62,10 @@ use each endpoint's snapshots to infer first and last sightings independently;
 the last-seen date is an estimate, not an official cancellation time.
 `python -m scripts.regenerate --dry-run` previews reparsing generated features;
 regeneration leaves raw API snapshots untouched.
+Regeneration replaces the complete set of features for each warning in its
+own directory. When a boundary changes from many groups to fewer, it removes
+obsolete members only after writing the replacements. A dry run lists those
+removals without changing the files.
 Andøya danger-area features are also left intact: their polygons come from
 OLEX route vertices, not from coordinates in the warning text.
 
@@ -81,6 +92,13 @@ NAVAREA XIX 21/23 uses hemisphere prefixes (`N72-04.1 E014-25.4`) rather
 than suffixes. The parser accepts these pairs and closes the VORTEX OUTER
 hazard-area boundary without altering the source text.
 Spaced prefix pairs such as `N69 01,80 E015 29,70` are also accepted.
+Mixed degree/minute separators, two-digit prefixed longitudes, and a longitude
+immediately followed by the next vertex label are normalized for both coordinate
+extraction and grouping. Explicit buoy relocations retain both positions.
+Where a notice lists anchored ships after a closed danger boundary, the ship
+positions remain points separate from the polygon. Repeated dated `IN AREA
+BETWEEN` entries giving two latitudes and two longitudes each are separate
+rectangles, not a track connecting dates.
 Numbered vertices under `FOLLOWING DANGER AREA:` form one boundary, not
 separate point features.
 Numbered HOTEL and LIMA headings following a hazard-areas announcement each

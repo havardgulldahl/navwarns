@@ -2,7 +2,8 @@
 
 import json
 import re
-import shutil
+import os
+import sys
 import subprocess
 from pathlib import Path
 
@@ -25,13 +26,12 @@ def test_scrapers_are_best_effort() -> None:
     assert all(step.get("continue-on-error") is True for step in scrapers)
 
 
-@pytest.mark.skipif(shutil.which("jq") is None, reason="jq is unavailable")
 def test_merge_skips_unsupported_json_shapes(tmp_path: Path) -> None:
     navwarns = tmp_path / "current/navwarns"
     navwarns.mkdir(parents=True)
     (tmp_path / "current/prips").mkdir()
     (tmp_path / "scripts").symlink_to(Path(__file__).parents[1] / "scripts")
-    valid = {"type": "Feature", "id": "valid", "properties": {}}
+    valid = {"type": "Feature", "id": "valid", "properties": {"cancelled_by": None}}
     payloads = [
         valid,
         {"type": "Feature", "id": "NAVAREA XIX 12/26",
@@ -63,6 +63,7 @@ def test_merge_skips_unsupported_json_shapes(tmp_path: Path) -> None:
     result = subprocess.run(
         ["bash", "-e", "-c", step["run"]],
         cwd=tmp_path,
+        env={**os.environ, "PATH": f"{Path(sys.executable).parent}:{os.environ['PATH']}"},
         capture_output=True,
         text=True,
     )

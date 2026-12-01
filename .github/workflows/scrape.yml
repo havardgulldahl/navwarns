@@ -36,37 +36,7 @@ jobs:
         run: python scripts/cleanup.py --stale 90
 
       - name: Merge individual features into navwarns.geojson
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t files < <(find current/navwarns current/prips -type f -name "*.json" 2>/dev/null || true)
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No feature files found; skipping merge."
-            exit 0
-          fi
-          jq -s '
-            def parse_dt: try (gsub("[+][0-9]{2}:[0-9]{2}$"; "Z") | fromdateiso8601) catch -1;
-            map(if type == "object" and .type == "FeatureCollection" then
-                  (if (.features | type) == "array" then .features else [] end)
-                else . end)
-            | flatten
-            | map(select(type == "object" and .type == "Feature"
-                and (.properties == null or (.properties | type) == "object")))
-            | unique_by([.id, .properties.body])
-            | map(select(
-                (.properties.valid_until != null
-                  and ((.properties.valid_until | parse_dt) > now))
-                or
-                (.properties.valid_until == null
-                  and (
-                    .properties.valid_from == null
-                    or ((.properties.valid_from | parse_dt) > (now - 90 * 86400))
-                  )
-                )
-              ))
-            | { "type": "FeatureCollection", "features": . }
-          ' "${files[@]}" | python scripts/status_bulletins.py > current/navwarns.geojson.tmp
-          mv current/navwarns.geojson.tmp current/navwarns.geojson
+        run: python -m scripts.regenerate --live-map-only
 
       - name: Rebuild current-year archive
         run: python scripts/build_archives.py $(date -u +%Y)

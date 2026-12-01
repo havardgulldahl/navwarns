@@ -28,6 +28,58 @@ DNC 28.
 3. CANCEL THIS MSG 222359Z AUG 25.
 """
 
+
+def test_survey_with_mixed_minute_separators():
+    msg = NavwarnMessage.from_text("", "SURVEY POSITIONS:\n66-26,0N 008 10,0E\n"
+                                   "66 15,0N 008 41,0E\n66 00,0N 008 15,0E\n66 07,0N 007 53,0E")
+    geometry = msg.to_geojson_feature()["geometry"]
+    assert geometry["type"] == "LineString"
+    assert geometry["coordinates"] == [[8+10/60, 66+26/60], [8+41/60, 66.25],
+                                      [8.25, 66], [7+53/60, 66+7/60]]
+
+
+def test_anchorage_points_are_not_area_vertices():
+    body = ("DANGER AREA:\nA. N69-00 E015-00\nB. N69-30E015-00\nC. N69-30 E015-30\n"
+            "D. N69-00 E015-00\nSHIPS ANCHORED ON THE FOLLOWING POSITIONS:\n"
+            "A. N68-15 E15°30\nB. N68-30 E15°45")
+    msg = NavwarnMessage.from_text("", body)
+    parts = [f["geometry"] for f in msg.to_geojson_features()]
+    assert parts == msg.to_geojson_feature()["geometry"]["geometries"]
+    assert parts == [{"type": "Polygon", "coordinates": [[[15,69],[15,69.5],[15.5,69.5],[15,69]]]},
+                     {"type": "Point", "coordinates": [15.5,68.25]},
+                     {"type": "Point", "coordinates": [15.75,68.5]}]
+
+
+def test_numbered_sector_and_numbered_perimeter():
+    msg = NavwarnMessage.from_text("", "DANGER AREA 1:\nA SECTOR WITH ORIGO IN COORDINATE: N69-00 E16-00\n"
+                                   "HEADING 315-340 DEGREES. SECTOR LENGTH 6.1NM\nDANGER AREA 2:\n"
+                                   "1.N70-00 E015-00\n2.N70-00 E015-30\n3.N70-30 E015-30")
+    sector, boundary = [f["geometry"]["coordinates"][0] for f in msg.to_geojson_features()]
+    assert sector[0] == sector[-1] == [16, 69]
+    assert len(sector) > 4
+    assert boundary == [[15,70],[15.5,70],[15.5,70.5],[15,70]]
+
+
+def test_dated_lat_lon_ranges_describe_separate_rectangles():
+    body = ("A. 02 FEB IN AREA BETWEEN\n10-55S 11-00S AND 036-15W 036-25W.\n"
+            "B. 03 FEB IN AREA BETWEEN\n10-30S 10-40S AND 034-50w 035-00W.")
+    parts = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert len(parts) == 2
+    for part, ys, xs in zip(parts, [{-10-55/60,-11},{-10.5,-10-40/60}],
+                            [{-36.25,-36-25/60},{-34-50/60,-35}]):
+        assert part["geometry"]["type"] == "Polygon"
+        assert set(map(tuple, part["geometry"]["coordinates"][0])) == {(x,y) for x in xs for y in ys}
+
+
+def test_incomplete_prefixed_perimeter_remains_open_and_flagged():
+    msg = NavwarnMessage.from_text("", "STAY OUTSIDE THE FOLLOWING COORDINATES:\n"
+                                   "A. N69-00 E015-00\nB. N69-20 E015-30\n"
+                                   "C. N69-40 E016-00\nD. N70-XX E016-10")
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"]["type"] == "LineString"
+    assert len(feature["geometry"]["coordinates"]) == 3
+    assert "D. N70-XX" in feature["properties"]["invalid_geometries"][0]
+
 MULTI_MESSAGE_TEXT = """
 192359Z AUG 25
 HYDROARC 136/25(15).

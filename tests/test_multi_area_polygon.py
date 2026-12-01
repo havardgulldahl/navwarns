@@ -12,12 +12,579 @@ import math
 import pathlib
 
 import pytest
+from shapely.geometry import shape
 
-from scripts.parser import NavwarnMessage, parse_coordinate_groups
+from scripts.parser import NavwarnMessage, parse_coordinate_groups, parse_navwarns
 
 DATA_DIR = pathlib.Path(__file__).parent / "test_data"
 MESSAGE_FILE = DATA_DIR / "test_message_XIX_rocket_debris.txt"
 EXPECTED_FILE = DATA_DIR / "test_message_XIX_rocket_debris_expected.geojson"
+
+
+def test_navarea_xix_155_22_lettered_points_form_one_hazard_area():
+    msg, = parse_navwarns("""NAVAREA XIX 155/22
+MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF AND AVOID FOLLOWING HAZARD AREA
+
+A.70-40.10N 015-04.80E
+B.70-04.70N 016-30.70E
+C.69-13.20N 013-52.90E
+D.69-53.40N 012-23.03E
+E.70-40.10N 015-04.80E""")
+    feature, = msg.to_geojson_features()
+    ring = [[lon, lat] for lat, lon in msg.coordinates]
+    assert len(set(map(tuple, ring))) == 4 and ring[0] == ring[-1]
+    assert feature["geometry"] == {"type": "Polygon", "coordinates": [ring]}
+    assert shape(feature["geometry"]).is_valid
+
+
+def test_navarea_xix_41_15_numbered_spaced_prefix_vertices():
+    archive = pathlib.Path(__file__).resolve().parents[1] / "history/2015/navwarns/NAVAREA_XIX_41_15.json"
+    msg, = parse_navwarns(json.loads(archive.read_text())["properties"]["body"])
+    feature, = msg.to_geojson_features()
+    ring = [[15 + 29.7 / 60, 69 + 1.8 / 60], [14 + 32 / 60, 69 + 3.5 / 60],
+            [14 + 32 / 60, 69 + 29 / 60], [15 + 45.5 / 60, 69 + 29 / 60],
+            [15 + 49.6 / 60, 69 + 11.6 / 60]]
+    assert feature["geometry"] == {"type": "Polygon", "coordinates": [[*ring, ring[0]]]}
+    assert shape(feature["geometry"]).is_valid
+    assert "invalid_geometries" not in feature["properties"]
+
+
+@pytest.mark.parametrize(("warning", "lengths"), [
+    ("49_23", [9, 12, 6, 5, 5, 5]), ("2_19", [7, 5]), ("132_19", [9]),
+    ("129_14", [16, 73, 73, 73]), ("133_14", [16, 73, 73, 73]),
+    ("136_14", [16, 73]), ("111_15", [7, 73, 73]),
+])
+def test_archived_explicit_area_shapes(warning, lengths):
+    msg = NavwarnMessage.from_text("", (DATA_DIR / f"navarea_xix_{warning}.txt").read_text(encoding="utf-8"))
+    shapes = [shape(f["geometry"]) for f in msg.to_geojson_features()]
+    assert all(g.geom_type == "Polygon" and g.is_valid for g in shapes)
+    assert [len(g.exterior.coords) for g in shapes] == lengths
+
+
+def test_two_endpoint_coastlines_do_not_become_degenerate_polygons():
+    archive = pathlib.Path(__file__).resolve().parents[1] / "history/2022/navwarns/NAVAREA_XIX_12_22_grp1.json"
+    msg = NavwarnMessage.from_text("", json.loads(archive.read_text())["properties"]["body"])
+    first, *others = msg.to_geojson_features()
+    assert first["geometry"]["type"] == "Polygon" and shape(first["geometry"]).is_valid
+    assert "Area A: coastal edges approximated" in first["properties"]["geometry_inference"]
+    assert len(others) == 5
+    for label, feat in zip("BCDEF", others):
+        assert feat["geometry"]["type"] == "LineString"
+        assert len(feat["geometry"]["coordinates"]) == 2
+        assert f"Area {label}: two endpoints only" in feat["properties"]["geometry_inference"]
+
+
+def test_avoidance_radius_applies_to_each_named_site():
+    body = """AVOID TRAWLING TO PROTECT FISHING EQUIPMENT AND CABLE EQUIPMENT WITHIN 500M OF THE FOLLOWING:
+RAET: 58-23,18N 009-4,52E
+LARVIKFJORD: 58-46,81N 010-3,85E
+WHALER DEPTH: 58-59,59N 010-39,87E"""
+    msg = NavwarnMessage.from_text("", body)
+    parts = msg.to_geojson_features()
+    assert len(parts) == len(msg.coordinates) == 3
+    for f, (lat, lon) in zip(parts, msg.coordinates):
+        assert f["geometry"]["type"] == "Polygon"
+        for x, y in f["geometry"]["coordinates"][0]:
+            delta = math.hypot((x - lon) * math.cos(math.radians(lat)), y - lat)
+            assert math.radians(delta) * 6371008.8 == pytest.approx(500, abs=1)
+    assert NavwarnMessage.from_text("", body.replace("AVOID TRAWLING", "CABLE RUN")).geometry != "geometrycollection"
+
+
+@pytest.mark.parametrize("as_supplied", [False, True])
+def test_navarea_xix_128_26_approximate_coastal_edge(as_supplied):
+    archive = pathlib.Path(__file__).resolve().parents[1] / "history/2026/navwarns/NAVAREA_XIX_128_26.json"
+    body = json.loads(archive.read_text())["properties"]["body"]
+    if as_supplied:
+        body = body.upper().replace("WITHIN.", "WITH IN.")
+    msg, = parse_navwarns(body)
+    feature, = msg.to_geojson_features()
+    assert len(msg.coordinates) == 13
+    assert feature["geometry"] == {
+        "type": "Polygon",
+        "coordinates": [[[lon, lat] for lat, lon in [*msg.coordinates, msg.coordinates[0]]]],
+    }
+    assert shape(feature["geometry"]).is_valid
+    note = feature["properties"]["geometry_approximation"].upper()
+    assert "69-38.8N 033-06.0E TO 69-44.5N 033-05.0E" in note
+    assert "STRAIGHT SEGMENT" in note
+    assert "invalid_geometries" not in feature["properties"]
+
+
+def test_navarea_xix_100_19_spaced_longitude_and_repeated_labels():
+    archive = pathlib.Path(__file__).resolve().parents[1] / "history/2019/navwarns/NAVAREA_XIX_100_19.json"
+    msg, = parse_navwarns(json.loads(archive.read_text())["properties"]["body"])
+    feature, = msg.to_geojson_features()
+    expected = [
+        [16 + 1.2 / 60, 69 + 17.7 / 60], [15 + 43 / 60, 69 + 21 / 60],
+        [15 + 25 / 60, 69 + 59 / 60], [14 + 38 / 60, 69 + 57 / 60],
+        [14 + 13 / 60, 70 + 33 / 60], [16 + 28 / 60, 70 + 42 / 60],
+        [16 + 38 / 60, 70 + 4 / 60], [15 + 54 / 60, 70], [16 + 15 / 60, 69 + 23 / 60],
+    ]
+    assert feature["geometry"] == {"type": "Polygon", "coordinates": [[*expected, expected[0]]]}
+    assert shape(feature["geometry"]).is_valid
+    assert "invalid_geometries" not in feature["properties"]
+
+
+def test_navarea_xix_38_23_hotel_lima_boundaries():
+    msg, = parse_navwarns((DATA_DIR / "navarea_xix_38_23.txt").read_text(encoding="utf-8"))
+    features = msg.to_geojson_features()
+    assert len(features) == 4 and len(msg.coordinates) == 21
+    for feat, (start, end) in zip(features, [(0, 5), (5, 11), (11, 15), (15, 21)]):
+        vertices = msg.coordinates[start:end]
+        assert feat["geometry"] == {
+            "type": "Polygon", "coordinates": [[[lon, lat] for lat, lon in [*vertices, vertices[0]]]],
+        }
+        assert shape(feat["geometry"]).is_valid
+        assert "invalid_geometries" not in feat["properties"]
+    assert msg.geojson_geometry() == {"type": "GeometryCollection", "geometries": [f["geometry"] for f in features]}
+
+
+def test_navarea_xix_58_26_period_after_first_named_area():
+    msg, = parse_navwarns("""NAVAREA XIX 58/26
+MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING DANGER AREAS
+DANGER AREA SEA NOVEMBER.
+A. 69-01.00N 015-30.00E
+B. 69-06.00N 014-54.00E
+C. 68-59.00N 014-15.00E
+D. 69-12.05N 013-22.51E
+E. 70-07.00N 013-35.00E
+F. 70-23.00N 014-04.00E
+G. 70-02.00N 016-42.00E
+H. 69-41.00N 015-54.00E
+I. 69-25.00N 015-28.00E
+J. 69-11.00N 015-51.00E
+DANGER AREA SEA ECHO
+A. 69-39.03N 013-28.80E
+B. 70-07.00N 013-35.00E
+C. 70-23.00N 014-04.00E
+D. 70-02.00N 016-42.00E
+E. 69-41.00N 015-54.00E
+F. 69-25.00N 015-28.00E
+DANGER AREA SEA TANGO-SIERRA
+A. 69-09.00N 016-45.10E
+B. 69-09.00N 016-15.10E
+C. 69-33.20N 016-15.10E
+D. 69-35.00N 016-04.00E
+E. 69-55.00N 016-43.00E
+F. 69-44.00N 017-28.00E
+G. 69-25.80N 016-49.00E
+H. 69-17.00N 016-51.00E""")
+    features = msg.to_geojson_features()
+    assert len(features) == 3
+    for feat, vertices in zip(features, (msg.coordinates[:10], msg.coordinates[10:16], msg.coordinates[16:])):
+        assert feat["geometry"] == {
+            "type": "Polygon", "coordinates": [[[lon, lat] for lat, lon in [*vertices, vertices[0]]]],
+        }
+        assert shape(feat["geometry"]).is_valid
+        assert "invalid_geometries" not in feat["properties"]
+
+
+def test_navarea_xix_21_23_vortex_outer_prefix_coordinates():
+    msg, = parse_navwarns("""NAVAREA XIX 21/23
+
+ ANDOYA SPACE WILL CONDUCT LAUNCH OPERATIONS DAILY IN PERIOND 1600 TO 2300 UTC FROM 17 TO 26 MAR
+ MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF AND AVOID FOLLOWING HAZARD AREA
+
+ VORTEX OUTER
+ N72-04.1 E014-25.4
+ N71-48.5 E015-05.4
+ N71-01.8 E015-36.5
+ N70-03.6 E015-28.5
+ N69-50.0 E014-35.1
+ N70-23.9 E010-29.1
+ N71-20.7 E009-37.5
+ N71-41.7 E009-43.7
+ N71-57.5 E010-40.7
+ N72-09.9 E013-21.0""")
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    ring, = feature["geometry"]["coordinates"]
+    assert len(set(map(tuple, ring))) == 10 and len(ring) == 11
+    assert ring[0] == ring[-1] == [14 + 25.4 / 60, 72 + 4.1 / 60]
+    assert ring[-2] == [13 + 21 / 60, 72 + 9.9 / 60]
+    assert shape(feature["geometry"]).is_valid
+    assert "invalid_geometries" not in feature["properties"]
+    assert "N72-04.1 E014-25.4" in feature["properties"]["body"]
+
+
+def test_tango_sierra_and_november_preserve_source_boundaries():
+    msg, = parse_navwarns("""IN THE PERIOD 4 MAY - 8 MAY 2026 (BETWEEN 20:00-03:00UTC) AND IN THE PERIOD 10 MAY - 14 MAY 2026 (BETWEEN 16:00-03:00UTC) THERE WILL BE MILITARY EXERCISE ACTIVITY/SHARPSHOOTING AROUND ANDOEYA AND SENJA. MARITIME TRAFFIC IS REQUIRED TO BE AWARE OF THE DANGER AREAS DURING THE ABOVE-MENTIONED PERIOD.
+ TANGO-SIERRA
+ 69-55.00N 016-43.00E
+ 69-44.00N 017-28.00E
+ 69-35.00N 016-04.00E
+ 69-33.20N 016-15.10E
+ 69-25.80N 016-49.00E
+ 69-17.00N 016-51.00E
+ 69-09.00N 016-45.10E
+ 69-09.00N 016-15.10E
+ NOVEMBER:
+ 69-01.00N 015-30.00E
+ 69-06.00N 014-54.00E
+ 68-59.00N 014-15.00E
+ 69-12.05N 013-22.51E
+ 70-07.00N 013-35.00E
+ 70-23.00N 014-04.00E
+ 70-02.00N 016-42.00E
+ 69-41.00N 015-54.00E
+ 69-25.00N 015-28.00E
+ 69-11.00N 015-51.00E""")
+    tango, november = msg.to_geojson_features()
+    assert len(msg.coordinates) == 18
+    for feat, vertices in ((tango, msg.coordinates[:8]), (november, msg.coordinates[8:])):
+        assert feat["geometry"] == {
+            "type": "Polygon", "coordinates": [[[lon, lat] for lat, lon in [*vertices, vertices[0]]]],
+        }
+    assert not shape(tango["geometry"]).is_valid
+    reason, = tango["properties"]["invalid_geometries"]
+    assert "TANGO-SIERRA: Self-intersection" in reason
+    assert shape(november["geometry"]).is_valid
+    assert "invalid_geometries" not in november["properties"]
+    combined = msg.to_geojson_feature()
+    assert combined["geometry"]["geometries"] == [tango["geometry"], november["geometry"]]
+    assert combined["properties"]["invalid_geometries"] == [reason]
+
+
+def test_survey_perimeter_not_towed_cable_track():
+    msg = NavwarnMessage.from_text("", """Survey vessel towing a cable in the area
+delimited by the following positions:
+A. 60-10N 005-10E
+B. 60-20N 005-10E
+C. 60-20N 005-20E""")
+    geom, = [f["geometry"] for f in msg.to_geojson_features()]
+    assert geom["type"] == "Polygon"
+    assert geom["coordinates"][0] == [
+        [5 + 10 / 60, 60 + 10 / 60], [5 + 10 / 60, 60 + 20 / 60],
+        [5 + 20 / 60, 60 + 20 / 60], [5 + 10 / 60, 60 + 10 / 60],
+    ]
+
+
+def test_separate_named_perimeters_are_not_joined():
+    body = """Avoid the following hazard areas:
+AREA ONE
+60-00N 005-00E 60-30N 005-00E 60-30N 005-30E
+AREA TWO
+62-00N 007-00E 62-30N 007-00E 62-30N 007-30E"""
+    parts = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert [f["geometry"]["type"] for f in parts] == ["Polygon", "Polygon"]
+    assert [f["geometry"]["coordinates"][0][0] for f in parts] == [[5, 60], [7, 62]]
+
+
+def test_navarea_xix_17_18_numbered_hazard_areas():
+    body = """NAVAREA XIX 17/18
+NORSKEHAVET
+SCIENTIFIC ROCKET LAUNCHING.
+TWO SCIENTIFIC ROCKETS WILL BE LAUNCHED FROM ANDOYA SPACE CENTER IN THE PERIOD FROM MARCH 3RD
+TO MARCH 19TH 2018. THE LAUNCHES WILL BE CONDUCTED BETWEEN 1800 AND 2200 LT. IN THE ANNOUNCED PERIOD
+SEAGOING TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING HAZARD AREAS
+HAZARD AREA 1
+DEFINED BY THE FOLLOWING COORDINATES
+A. 69-17.5N - 016-00.5E
+B. 69-20.0N - 015-48.7E
+C. 69-38.9N - 014-55.1E
+D. 69-52.5N - 014-56.0E
+E. 69-59.2N - 015-57.0E
+F. 69-49.6N - 016-29.8E
+G. 69-22.5N - 016-09.0E
+H. 69-17.9N - 016-02.6E
+I.\u00a0 69-17.5N - 016-00.5E
+HAZARD AREA 2
+DEFINED BY THE FOLLOWING COORDINATES
+A. 73-25.2N - 006-32.0E
+B. 74-20.6N - 016-26.7E
+C. 73-31.0N - 020-25.7E
+D. 72-30.6N - 021-05.1E
+E. 71-36.4N - 019-49.1E
+F. 70-43.0N - 017-22.4E
+G. 70-22.9N - 012-48.1E
+H. 70-37.6N - 009-27.1E
+I.\u00a0 71-20.4N - 006-49.6E
+J.\u00a0 72-12.9N - 005-44.4E
+K. 73-25.2N - 006-32.0E
+PUBLISHED IN NORWEGIAN NOTICE TO MARINERS NO4 2018."""
+    msg = NavwarnMessage.from_text("", body)
+    first, second = [f["geometry"] for f in msg.to_geojson_features()]
+    assert first["type"] == second["type"] == "Polygon"
+    for geom, count, start in (
+        (first, 9, [16 + 0.5 / 60, 69 + 17.5 / 60]),
+        (second, 11, [6 + 32 / 60, 73 + 25.2 / 60]),
+    ):
+        ring, = geom["coordinates"]
+        assert len(ring) == count
+        assert ring[0] == ring[-1] == start
+
+
+@pytest.mark.parametrize("intro", [
+    "Cable laid between positions:",
+    "Separate bridge inspections in the area at positions:",
+    "Farm established within following 4 positions:",  # Only three were parsed.
+])
+def test_routes_sites_and_incomplete_boundaries_are_not_closed(intro):
+    body = intro + " 60-10N 005-10E 60-20N 005-10E 60-20N 005-20E"
+    assert NavwarnMessage.from_text("", body).geojson_geometry()["type"] == "LineString"
+
+
+def test_navarea_xix_152_18_repeated_warning_exports_two_areas():
+    warning = """NAVAREA XIX 152/18
+
+ANDOEYA NORWAY
+ONE SCIENTIFIC ROCKET WILL BE LAUNCHED FROM ANDOEYA SPACE CENTER ON ANDOEYA IN THE PERIOD FROM JANUARY 2ND TO JANUARY 17TH 2019.
+THE LAUNCH WILL BE CONDUCTED BETWEEN 0700-1200 UTC, IN THE ANNOUNCED PERIOD.
+MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING HAZARD AREAS:
+
+AREA 1: AN AREA DEFINED BY THE FOLLOWING COORDINATES
+1. 69-44.00N - 016-10.00E
+2. 69-23.00N - 016-08.00E
+3. 69-18.00N - 016-04.00E
+4. 69-18.00N - 015-58.00E
+5. 69-23.00N - 015-53.00E
+6. 69-44.00N - 015-50.00E
+7. 69-44.00N - 016-10.00E
+
+AREA 2: AN AREA DEFINED BY THE FOLLOWING COORDINATES
+1. 74-18.00N - 016-00.00E
+2. 74-12.00N - 016-54.00E
+3. 73-57.00N - 017-14.00E
+4. 73-42.00N - 016-53.00E
+5. 73-37.00N - 016-10.00E
+6. 73-41.00N - 015-22.00E
+7. 73-57.00N - 015-00.00E
+8. 74-10.00N - 015-16.00E
+9. 74-18.00N - 016-00.00E
+
+SEE WWW.ANDOYASPACE.NO FOR DAILY UPDATES AND MAPS."""
+    msg, = parse_navwarns(f"{warning} {warning}\n PREVIOUS HF WARNINGS ISSUED NAVAREA XIX 146/18")
+    parts = [f["geometry"] for f in msg.to_geojson_features()]
+    assert [part["type"] for part in parts] == ["Polygon", "Polygon"]
+    for part, count, start in zip(parts, (7, 9), ([16 + 10 / 60, 69 + 44 / 60], [16, 74.3])):
+        ring, = part["coordinates"]
+        assert len(ring) == count
+        assert ring[0] == ring[-1] == start
+
+
+def test_navarea_xix_26_23_named_danger_areas():
+    msg, = parse_navwarns(""" NAVAREA XIX 26/23
+ NORWEGIAN SEA
+ ANDOYA SPACE WILL CONDUCT LAUNCH OPERATIONS DAILY IN PERIOND 2045 TO 0400 UTC FROM 17 TO 26 MAR
+ MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF AND AVOID FOLLOWING HAZARD AREAS :
+
+ DANGER AREA VORTEX INNER
+ 69-23.00N 016-03.50E
+ 69-18.20N 016-05.40E
+ 69-17.00N 015-59.40E
+ 69-19.30N 015-48.20E
+ 69-23.90N 015-50.40E
+
+ DANGER AREA VORTEX OUTER\u00a0
+ 72-04.05N 014-25.35E
+ 71-48.45N 015-05.40E
+ 71-01.80N 015-36.45E
+ 70-03.60N 015-28.50E
+ 69-49.95N 014-35.10E
+ 70-23.85N 010-29.10E
+ 71-20.70N 009-37.50E
+ 71-41.70N 009-43.65E
+ 71-57.45N 010-40.65E
+ 72-09.90N 013-21.00E
+
+ FOR STATUS UPDATES OR NEED FOR TRANSIT INSIDE THE AREAS VESSELS ARE REQUESTED TO CONTACT ANDOYA SPACE ON VHF CH 14 OR 16.
+ IF OUTSIDE VHF RANGE OF LAUNCH SITE USE PHONE NO +47 7614 4426
+ ANDOYA SPACE RANGE CONTROL WILL BE MANNED 3 HOURS PRIOR TO START OF ACTIVITIES
+ FOR DAILY UPDATES AND MAPS SEE WWW.ANDOYASPACE.NO AND WWW.BARENTSWACH.NO FISKEINFO.
+
+ 2.CANCEL NAVAREA XIX 21/23""")
+    inner, outer = [f["geometry"] for f in msg.to_geojson_features()]
+    assert inner["type"] == outer["type"] == "Polygon"
+    assert len(msg.coordinates) == 15
+    for geom, vertices in ((inner, msg.coordinates[:5]), (outer, msg.coordinates[5:])):
+        ring, = geom["coordinates"]
+        assert ring == [[lon, lat] for lat, lon in [*vertices, vertices[0]]]
+    assert msg.cancellations == ["NAVAREA XIX 21/23"]
+
+
+def test_colon_labelled_sea_danger_areas():
+    msg, = parse_navwarns("""DANGER AREA SEA UR:
+ A: 68-59.33N 015-28.04E
+ B: 69-13.36N 015-58.52E
+ C: 70-53.82N 014-10.90E
+ D: 70-41.62N 012-51.94E
+ E: 68-59.33N 015-28.04E
+
+ DANGER AREA SEA DR:
+ A: 71-03.42N 015-12.97E
+ B: 74-15.83N 009-52.26E
+ C: 76-50.36N 003-23.81E
+ D: 79-11.76N 006-04.25W
+ E: 79-55.85N 010-21.89W
+ F: 79-41.45N 011-34.90W
+ G: 78-03.47N 004-13.39W
+ H: 76-01.02N 002-00.03E
+ I: 73-32.12N 007-12.24E
+ J: 70-30.12N 011-37.50E
+ K: 71-03.42N 015-12.97E""")
+    ur, dr = [f["geometry"] for f in msg.to_geojson_features()]
+    assert ur["type"] == dr["type"] == "Polygon"
+    assert len(msg.coordinates) == 16
+    for geom, vertices in ((ur, msg.coordinates[:5]), (dr, msg.coordinates[5:])):
+        assert geom["coordinates"] == [[[lon, lat] for lat, lon in vertices]]
+
+
+RECTANGLE_WARNING = """NAVAREA XIX 100/23
+ NORWEGIAN SEA
+ 1. ROCKET FIRING EXERCISES FROM 11 TO 15  AUG  DAILY
+ FROM 0500 TO 1800 UTC IN AREAS\u00a0 DANGEROUS TO NAVIGATION
+ A 75-00N 020-00E
+ B 75-00N 013-25E
+ C 75-45N 013-25E
+ D 75-45N 020-00E
+ E 74-00N 015-00E
+ F 74-00N 021-42E
+ G 73-00N 021-42E
+ H 73-00N 015-00E
+
+ 2. CANCEL THIS WARNINGS 151830 UTC AUG 2023"""
+
+
+def test_navarea_xix_100_23_infers_two_rectangles():
+    msg, = parse_navwarns(RECTANGLE_WARNING)
+    north, south = msg.to_geojson_features()
+    for feat, vertices in ((north, msg.coordinates[:4]), (south, msg.coordinates[4:])):
+        assert feat["geometry"] == {
+            "type": "Polygon", "coordinates": [[[lon, lat] for lat, lon in [*vertices, vertices[0]]]],
+        }
+        assert feat["properties"]["geometry_inference"] == "disjoint_rectangles_from_unmarked_vertex_list"
+        reason, = feat["properties"]["invalid_geometries"]
+        assert "Combined A-H boundary: Self-intersection" in reason
+
+
+@pytest.mark.parametrize("old,new", [
+    ("IN AREAS", "IN AREA"),
+    (" E 74-", " D 74-"),
+    ("B 75-00N", "B 75-01N"),
+    ("74-00N", "75-15N"),  # Rectangles overlap.
+])
+def test_no_rectangle_inference_without_all_evidence(old, new):
+    msg, = parse_navwarns(RECTANGLE_WARNING.replace(old, new))
+    feature, = msg.to_geojson_features()
+    assert "geometry_inference" not in feature["properties"]
+
+
+def test_two_rectangles_with_a_valid_combined_ring_are_not_split():
+    msg, = parse_navwarns("""IN AREAS DANGEROUS TO NAVIGATION
+A 75-00N 013-25E
+B 75-45N 013-25E
+C 75-45N 020-00E
+D 75-00N 020-00E
+E 74-00N 021-42E
+F 73-00N 021-42E
+G 73-00N 015-00E
+H 74-00N 015-00E""")
+    feature, = msg.to_geojson_features()
+    assert "geometry_inference" not in feature["properties"]
+
+
+def test_navarea_xix_25_15_sector_and_boundary_with_invalid_vertex():
+    msg, = parse_navwarns("""NAVAREA XIX 25/15
+NORWEGIAN SEA
+THE FOLLOWING TWO HAZARD AREAS:
+HAZARD AREA 1 (INNER HAZARD AREA):
+A SECTOR WITH ORIGIN IN THE LAUNCHER
+COORDINATES 69-17.6N - 016-01.1E
+TRUE BEARING: 300° – 020°.
+SECTOR LENGTH: 3 NAUTICAL MILES
+
+HAZARD AREA 2 (OUTER HAZARD AREA): AN AREA
+WITHIN THE FOLLOWING COORDINATES:
+1. 70-42.0N - 015-00.0E
+2. 70-36.0N - 009-30.0E
+3. 72-00.0N - 007-00.0E
+4. 73-00.0N - 008-00.0E
+5. 73-42.0N - 015-00.0E
+6. 73-12.0E - 018-00.0E
+7. 71-18.0N - 018-30.0E
+8. 70-42.0N - 015-00.0E
+
+NORWEGIAN NOTICE TO MARINERS 04/15 REEFERS.""")
+    inner, outer = msg.to_geojson_features()
+    assert outer["geometry"] == {"type": "Polygon", "coordinates": [[
+        [15, 70.7], [9.5, 70.6], [7, 72], [8, 73], [15, 73.7], [18.5, 71.3], [15, 70.7],
+    ]]}
+    assert outer["properties"]["parse_issues"][0]["token"] == "6. 73-12.0E - 018-00.0E"
+    reason, = outer["properties"]["invalid_geometries"]
+    assert "HAZARD AREA 2" in reason and "6. 73-12.0E - 018-00.0E" in reason
+    assert "invalid_geometries" not in inner["properties"]
+    assert msg.to_geojson_feature()["properties"]["invalid_geometries"] == [reason]
+    assert inner["geometry"]["type"] == "Polygon"
+    ring, = inner["geometry"]["coordinates"]
+    assert ring[0] == ring[-1] == [16 + 1.1 / 60, 69 + 17.6 / 60]
+    lon, lat = ring[0]
+    bearings = []
+    for x, y in ring[1:-1]:
+        east = (x - lon) * math.cos(math.radians(lat)) * 60
+        north = (y - lat) * 60
+        assert math.hypot(east, north) == pytest.approx(3, abs=0.01)
+        bearings.append(math.degrees(math.atan2(east, north)))
+    assert bearings == sorted(bearings)
+    assert [bearings[0], bearings[-1]] == pytest.approx([-60, 20], abs=0.1)
+
+
+def test_navarea_xix_12_20_lettered_vertices_form_one_area():
+    msg = NavwarnMessage.from_text("", """NAVAREA XIX 12/20
+NORWEGIAN SEA MISSILE FIRINGS
+05 TO 07 FEB DAILY FROM 0300 TO 1700 UTC IN AREA
+
+A. 66-00,0N - 003-00,0E
+B. 66-00,0N - 006-00,0E
+C. 67-00,0N - 006-00,0E
+D. 67-00,0N - 003-00,0E""")
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"] == {
+        "type": "Polygon",
+        "coordinates": [[[3, 66], [6, 66], [6, 67], [3, 67], [3, 66]]],
+    }
+
+
+def test_navarea_xix_79_19_keeps_incomplete_area_open():
+    msg = NavwarnMessage.from_text("", """NAVAREA XIX 79/19
+NORWEGIAN SEA
+MISSILE AND ARTILLERY FIRINGS
+14 TO 17 AUG DAILY FROM 0300 TO 1900 UTC IN AREAS
+
+A.
+67-25.0N - 003-55.0E
+66-48.0N - 005-30.0E
+66-02.0N - 004-10.0E
+66-54.0N - 001-49.0E
+
+B.
+70-32.0N - 013-10.0E
+71-31.0N - 013-42.0E
+70-59.0N - 016-26.0E
+70-16.0N - 014-59.0E
+
+C.
+72-00.0N - 003-00.0E
+72-00.0N - 005-30.0E
+71-30.0N - 005-30.0E
+71-30.0N - 003.0-00E
+
+D.
+73-42.0N - 011-50.0E
+73-55.0N - 013-40.0E
+73-01.0N - 014-59.0E
+72-49.0N - 013-09.0E""")
+    parts = [f["geometry"] for f in msg.to_geojson_features()]
+    assert [g["type"] for g in parts] == ["Polygon", "Polygon", "LineString", "Polygon"]
+    assert parts[2]["coordinates"] == [[3, 72], [5.5, 72], [5.5, 71.5]]
+    for i in (0, 1, 3):
+        ring, = parts[i]["coordinates"]
+        assert len(ring) == 5 and ring[0] == ring[-1]
+    assert msg.geojson_geometry() == {"type": "GeometryCollection", "geometries": parts}
+    assert [issue["token"] for issue in msg.parse_issues] == ["71-30.0N 003.0-00E"]
+    features = msg.to_geojson_features()
+    reason, = features[2]["properties"]["invalid_geometries"]
+    assert reason.startswith("Area C:") and "lon:invalid_format" in reason
+    assert all("invalid_geometries" not in features[i]["properties"] for i in (0, 1, 3))
 
 
 @pytest.fixture(scope="module")

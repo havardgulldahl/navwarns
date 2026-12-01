@@ -88,6 +88,28 @@ class TestWktGeometry:
 
 
 class TestNavareaXixFeatures:
+    @pytest.mark.parametrize(("body", "kind", "vertices"), [
+        ("ODAS BUOY IN POS N58-00 E10-00 MOVED TO POS N58-30 E010-30",
+         "MultiPoint", [[10, 58], [10.5, 58.5]]),
+        ("STAY OUTSIDE TTHE FOLLOWING COORDINATES:\nA. N70-00 E031-00B. N71-00 E031-00"
+         "C. N71-00 E031-30D. N70-00 E031-30", "Polygon",
+         [[[31, 70], [31, 71], [31.5, 71], [31.5, 70], [31, 70]]]),
+    ])
+    def test_text_geometry_without_wkt(self, body, kind, vertices):
+        record = {"warningnumber": "10/2020", "message_en": body}
+        feature = api.record_to_feature(record, api.NAVCO)
+        assert feature["geometry"] == {"type": kind, "coordinates": vertices}
+        assert feature["properties"]["body"] == body
+        assert feature == api.record_to_feature(record, api.NAVCO)
+
+    @pytest.mark.parametrize("radius", [10, 20])
+    def test_radius_before_single_position(self, radius):
+        record = {"message_en": f"WITHIN A RADIUS OF {radius}NM FROM THE FOLLOWING POSITION:\nN70-00 E015-00"}
+        feature = api.record_to_feature(record, api.NAVAREAXIX)
+        assert feature["geometry"]["type"] == "Polygon"
+        assert feature["properties"]["radius_nm"] == radius
+        assert max(y for _, y in feature["geometry"]["coordinates"][0]) == pytest.approx(70 + radius/60)
+
     def test_identity_and_year(self, xix_records):
         feat = api.record_to_feature(_by_number(xix_records, "102/26"), api.NAVAREAXIX)
         assert feat["id"] == "NAVAREA XIX 102/26"
