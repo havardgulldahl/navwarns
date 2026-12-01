@@ -25,9 +25,10 @@ import json
 import logging
 import re
 import sys
-from datetime import datetime
+from tempfile import TemporaryDirectory
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, Iterable, Iterator, List, Optional
 
 try:
     from . import parser as navparser  # type: ignore
@@ -117,7 +118,30 @@ def _preserve_cancellation(feature: dict, original: dict) -> None:
             props.update(cancelled_by=source, valid_until=original["valid_until"])
 
 
-def rebuild_current_geojson(*, dry_run: bool = False) -> int:
+def _live_features(features: List[dict], now: datetime) -> List[dict]:
+    unique = {}
+    for feat in features:
+        props = feat.get("properties") or {}
+        key = (feat.get("id"), props.get("body"))
+        unique.setdefault(key, feat)
+
+    live = []
+    cutoff = now - timedelta(days=90)
+    for feat in unique.values():
+        props = feat.get("properties") or {}
+        field = "valid_until" if props.get("valid_until") is not None else "valid_from"
+        if props.get(field) is not None:
+            stamp = build_archives._parse_iso_datetime(props[field])
+            if stamp is None:
+                logging.warning("Excluding %s from live map: invalid %s", feat.get("id"), field)
+                continue
+            if stamp <= (now if field == "valid_until" else cutoff):
+                continue
+        live.append(feat)
+    return published_features(live)
+
+
+def rebuild_current_geojson(*, dry_run: bool = False, now: Optional[datetime] = None) -> int:
     """Rebuild current/navwarns.geojson from current navwarn + PRIP features.
 
     Returns the number of features written (or that would be written for
@@ -130,19 +154,22 @@ def rebuild_current_geojson(*, dry_run: bool = False) -> int:
     if PRIPS_DIR.is_dir():
         source_paths.extend(sorted(PRIPS_DIR.glob("*.json")))
 
+    if not source_paths:
+        logging.warning("No current feature files; leaving the live map unchanged")
+        return 0
     for path in source_paths:
-        feat = _load_feature(path)
-        if feat is None:
+        # A corrupt source must not replace the published map with a partial one.
+        with path.open(encoding="utf-8") as stream:
+            obj = json.load(stream)
+        if not isinstance(obj, dict):
             continue
-        if feat.get("type") == "Feature":
-            features.append(feat)
-            continue
-        if feat.get("type") == "FeatureCollection":
-            nested = feat.get("features") or []
-            features.extend([f for f in nested if isinstance(f, dict)])
+        items = obj.get("features") if obj.get("type") == "FeatureCollection" else [obj]
+        if isinstance(items, list):
+            features.extend(f for f in items if isinstance(f, dict) and f.get("type") == "Feature"
+                            and (f.get("properties") is None or isinstance(f["properties"], dict)))
 
-    build_archives._resolve_cross_cancellations(features)
-    features = published_features(features)
+    build_archives._resolve_cross_cancellations([f for f in features if isinstance(f.get("properties"), dict)])
+    features = _live_features(features, now if now is not None else datetime.now(timezone.utc))
     collection = {
         "type": "FeatureCollection",
         "features": features,
@@ -156,8 +183,10 @@ def rebuild_current_geojson(*, dry_run: bool = False) -> int:
         )
     else:
         CURRENT_DIR.mkdir(parents=True, exist_ok=True)
-        with CURRENT_GEOJSON_PATH.open("w", encoding="utf-8") as f:
+        tmp = CURRENT_GEOJSON_PATH.with_suffix(".geojson.tmp")
+        with tmp.open("w", encoding="utf-8") as f:
             json.dump(collection, f, ensure_ascii=False, indent=2)
+        tmp.replace(CURRENT_GEOJSON_PATH)
         logging.info(
             "Wrote %s with %d features",
             CURRENT_GEOJSON_PATH,
@@ -170,17 +199,88 @@ def rebuild_current_geojson(*, dry_run: bool = False) -> int:
 # ---- regeneration logic ---------------------------------------------
 
 
+def _family_id(feat: dict) -> Optional[str]:
+    fid = feat.get("id")
+    props = feat.get("properties")
+    if feat.get("type") != "Feature" or not isinstance(fid, str) or not fid or not isinstance(props, dict):
+        return None
+    group = re.fullmatch(r"(.+)#grp\d+", fid)
+    if group:
+        return group[1] if props.get("parent_id") == group[1] else None
+    return fid if not props.get("parent_id") and props.get("msg_id") in (None, fid) else None
+
+
+def _family_batches(paths: Iterable[Path]) -> Iterator[tuple[Path, List[Path]]]:
+    families: Dict[tuple[Path, str], List[Path]] = {}
+    for path in sorted(paths):
+        feat = _load_feature(path)
+        if feat is not None and (parent := _family_id(feat)):
+            families.setdefault((path.parent, parent), []).append(path)
+        else:
+            if feat is not None:
+                logging.warning("Skipping %s: expected a Feature with consistent identity and properties", path)
+            yield path, []
+    for members in families.values():
+        yield members[0], members
+
+
+def _replace_family(path: Path, output_dir: Path, original: dict, features: List[dict],
+                    members: Optional[List[Path]], dry_run: bool) -> List[Path]:
+    parent = _family_id(original)
+    if not parent or not features or any(_family_id(f) != parent for f in features):
+        logging.warning("Not replacing %s: missing or inconsistent warning identity", path)
+        return []
+    outputs = [output_dir / _feature_filename(f["id"]) for f in features]
+    if len(set(outputs)) != len(outputs) or any(p.name == "NOID.json" for p in outputs):
+        logging.warning("Not replacing %s: ambiguous output filename", path)
+        return []
+    if members is None:
+        members = [p for p in output_dir.glob("*.json")
+                   if (feat := _load_feature(p)) is not None and _family_id(feat) == parent]
+    existing = set(members)
+    props = original["properties"]
+    for p in existing:
+        feat = _load_feature(p)
+        if (p.parent != output_dir or p.is_symlink() or feat is None or _family_id(feat) != parent
+                or any(feat["properties"].get(key) != props.get(key) for key in ("body", "source"))):
+            logging.warning("Not replacing %s: conflicting family member %s", path, p)
+            return []
+    if any(p not in existing and (p.exists() or p.is_symlink()) for p in outputs):
+        logging.warning("Not replacing %s: destination belongs to another warning", path)
+        return []
+
+    stale = existing.difference(outputs)
+    if dry_run:
+        for p in outputs:
+            logging.info("[dry-run] would write %s", p)
+        for p in sorted(stale):
+            logging.info("[dry-run] would remove obsolete member %s", p)
+        return outputs
+
+    # Finish serializing every replacement before touching the published family.
+    with TemporaryDirectory(dir=output_dir) as tmp:
+        for f, p in zip(features, outputs):
+            _preserve_cancellation(f, props)
+            _write_feature(f, Path(tmp) / p.name)
+        for p in outputs:
+            (Path(tmp) / p.name).replace(p)
+    for p in sorted(stale):
+        p.unlink()
+        logging.info("Removed obsolete member %s", p)
+    return outputs
+
+
 def regenerate_navwarn_file(
     path: Path,
     output_dir: Path,
     *,
     dry_run: bool = False,
+    members: Optional[List[Path]] = None,
 ) -> List[Path]:
     """Re-parse a single navwarn feature file.
 
     Returns list of paths written (may be >1 for multi-group messages).
-    If the parser now splits a single file into groups, the original
-    non-group file is removed to avoid stale duplicates.
+    Reconcile this warning's previously stored members with the new output.
     """
     feat = _load_feature(path)
     if feat is None:
@@ -281,68 +381,7 @@ def regenerate_navwarn_file(
     else:
         new_feats = [msg.to_geojson_feature()]
 
-    # Safety check: refuse to write if any feature would get a generic
-    # filename (NOID / MSG_grp*) — this means the ID was lost and writing
-    # would silently overwrite unrelated features, causing data loss.
-    written: List[Path] = []
-    new_filenames: Set[str] = set()
-    for nf in new_feats:
-        _preserve_cancellation(nf, props)
-        feat_id = nf.get("id") or msg.msg_id or "NOID"
-        fname = _feature_filename(feat_id)
-        if fname in new_filenames:
-            # Duplicate filename within the same message's outputs — fine
-            pass
-        elif fname == "NOID.json" or (fname.startswith("MSG_grp") and not msg.msg_id):
-            logging.warning(
-                "Skipping %s — re-parse lost msg_id, would write to "
-                "generic filename %s (data loss risk)",
-                path.name,
-                fname,
-            )
-            return []
-        new_filenames.add(fname)
-        out_path = output_dir / fname
-
-        if dry_run:
-            logging.info("[dry-run] would write %s", out_path)
-        else:
-            _write_feature(nf, out_path)
-            logging.debug("Wrote %s", out_path)
-        written.append(out_path)
-
-    # If re-parsing expanded a single file into groups, remove the
-    # original non-group file to avoid stale duplicates.
-    # Safety: only delete if new files were actually written and all share
-    # the same base msg_id (preventing accidental deletion when the parser
-    # extracted a wrong ID).
-    if path.name not in new_filenames and not dry_run and written:
-        # Verify the new files are genuinely derived from this message
-        # by checking they reference the same msg_id as the original.
-        original_base = (original_msg_id or "").split("#")[0]
-        new_ids_match = all(
-            (nf.get("id") or "").split("#")[0] == original_base
-            or (nf.get("properties", {}).get("parent_id") or "") == original_base
-            for nf in new_feats
-        )
-        if new_ids_match and original_base:
-            try:
-                path.unlink()
-                logging.info(
-                    "Removed stale %s (replaced by %d group files)",
-                    path.name,
-                    len(new_filenames),
-                )
-            except OSError:
-                pass
-        else:
-            logging.warning(
-                "NOT removing %s — new feature IDs don't match original %s",
-                path.name,
-                original_base,
-            )
-
-    return written
+    return _replace_family(path, output_dir, feat, new_feats, members, dry_run)
 
 
 def regenerate_prip_file(
@@ -350,12 +389,12 @@ def regenerate_prip_file(
     output_dir: Path,
     *,
     dry_run: bool = False,
+    members: Optional[List[Path]] = None,
 ) -> List[Path]:
     """Re-parse a single PRIP feature file.
 
     Returns list of paths written (may be >1 for multi-group messages).
-    If the parser now splits a single file into groups, the original
-    non-group file is removed to avoid stale duplicates.
+    Reconcile this warning's previously stored members with the new output.
     """
     feat = _load_feature(path)
     if feat is None:
@@ -407,57 +446,7 @@ def regenerate_prip_file(
     else:
         new_feats = [msg.to_geojson_feature()]
 
-    written: List[Path] = []
-    new_filenames: Set[str] = set()
-    for nf in new_feats:
-        _preserve_cancellation(nf, props)
-        feat_id = nf.get("id") or msg.msg_id or "NOID"
-        fname = _feature_filename(feat_id)
-        if fname in new_filenames:
-            pass
-        elif fname == "NOID.json" or (fname.startswith("MSG_grp") and not msg.msg_id):
-            logging.warning(
-                "Skipping %s — re-parse lost msg_id, would write to "
-                "generic filename %s (data loss risk)",
-                path.name,
-                fname,
-            )
-            return []
-        new_filenames.add(fname)
-        out_path = output_dir / fname
-
-        if dry_run:
-            logging.info("[dry-run] would write %s", out_path)
-        else:
-            _write_feature(nf, out_path)
-            logging.debug("Wrote %s", out_path)
-        written.append(out_path)
-
-    if path.name not in new_filenames and not dry_run and written:
-        original_base = (original_msg_id or "").split("#")[0]
-        new_ids_match = all(
-            (nf.get("id") or "").split("#")[0] == original_base
-            or (nf.get("properties", {}).get("parent_id") or "") == original_base
-            for nf in new_feats
-        )
-        if new_ids_match and original_base:
-            try:
-                path.unlink()
-                logging.info(
-                    "Removed stale %s (replaced by %d group files)",
-                    path.name,
-                    len(new_filenames),
-                )
-            except OSError:
-                pass
-        else:
-            logging.warning(
-                "NOT removing %s — new feature IDs don't match original %s",
-                path.name,
-                original_base,
-            )
-
-    return written
+    return _replace_family(path, output_dir, feat, new_feats, members, dry_run)
 
 
 def regenerate_history(
@@ -481,29 +470,13 @@ def regenerate_history(
         logging.info("No history directory found at %s", HISTORY_DIR)
         return stats
 
-    processed_parents: Set[str] = set()
-
     for year_dir in sorted(HISTORY_DIR.iterdir()):
         if not year_dir.is_dir() or not year_dir.name.isdigit():
             continue
-        for json_path in sorted(year_dir.rglob("*.json")):
-            feat = _load_feature(json_path)
-            if feat is None:
+        for json_path, members in _family_batches(year_dir.rglob("*.json")):
+            if not members:
                 stats["history_skipped"] += 1
                 continue
-
-            props = feat.get("properties")
-            if feat.get("type") != "Feature" or not isinstance(props, dict):
-                logging.warning(
-                    "Skipping %s: expected a GeoJSON Feature with properties", json_path
-                )
-                stats["history_skipped"] += 1
-                continue
-            parent_id = props.get("parent_id")
-            if parent_id and parent_id in processed_parents:
-                continue
-            if parent_id:
-                processed_parents.add(parent_id)
 
             stats["history_processed"] += 1
             output_dir = json_path.parent
@@ -513,10 +486,10 @@ def regenerate_history(
                 "PRIP_"
             )
             if is_prip:
-                written = regenerate_prip_file(json_path, output_dir, dry_run=dry_run)
+                written = regenerate_prip_file(json_path, output_dir, dry_run=dry_run, members=members)
             else:
                 written = regenerate_navwarn_file(
-                    json_path, output_dir, dry_run=dry_run
+                    json_path, output_dir, dry_run=dry_run, members=members
                 )
             if written:
                 stats["history_written"] += len(written)
@@ -543,48 +516,21 @@ def regenerate_all(
         "prips_skipped": 0,
     }
 
-    # --- navwarns (all sources) ----------------------------------------
-    if NAVWARNS_DIR.is_dir():
-        # Collect all json files; for grouped features (id contains #grp)
-        # we only need to re-parse once per parent_id.
-        processed_parents: Set[str] = set()
-
-        for json_path in sorted(NAVWARNS_DIR.glob("*.json")):
-            feat = _load_feature(json_path)
-            if feat is None:
-                stats["navwarns_skipped"] += 1
+    for kind, directory, handler in (("navwarns", NAVWARNS_DIR, regenerate_navwarn_file),
+                                     ("prips", PRIPS_DIR, regenerate_prip_file)):
+        if not directory.is_dir():
+            logging.info("No %s directory found at %s", kind, directory)
+            continue
+        for json_path, members in _family_batches(directory.glob("*.json")):
+            if not members:
+                stats[f"{kind}_skipped"] += 1
                 continue
-
-            props = feat.get("properties", {})
-            parent_id = props.get("parent_id")
-
-            # Skip group members already processed via their parent
-            if parent_id and parent_id in processed_parents:
-                continue
-
-            if parent_id:
-                processed_parents.add(parent_id)
-
-            stats["navwarns_processed"] += 1
-            written = regenerate_navwarn_file(json_path, NAVWARNS_DIR, dry_run=dry_run)
+            stats[f"{kind}_processed"] += 1
+            written = handler(json_path, directory, dry_run=dry_run, members=members)
             if written:
-                stats["navwarns_written"] += len(written)
+                stats[f"{kind}_written"] += len(written)
             else:
-                stats["navwarns_skipped"] += 1
-    else:
-        logging.info("No navwarns directory found at %s", NAVWARNS_DIR)
-
-    # --- PRIPs (coastal warnings) ------------------------------------
-    if PRIPS_DIR.is_dir():
-        for json_path in sorted(PRIPS_DIR.glob("*.json")):
-            stats["prips_processed"] += 1
-            written = regenerate_prip_file(json_path, PRIPS_DIR, dry_run=dry_run)
-            if written:
-                stats["prips_written"] += len(written)
-            else:
-                stats["prips_skipped"] += 1
-    else:
-        logging.info("No prips directory found at %s", PRIPS_DIR)
+                stats[f"{kind}_skipped"] += 1
 
     # --- Historical archives (history/<year>/) -------------------------
     history_stats = regenerate_history(dry_run=dry_run)
@@ -652,10 +598,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Enable debug-level logging",
     )
+    ap.add_argument("--live-map-only", action="store_true",
+                    help="Build just the live map from current feature files, without reparsing or archiving")
     args = ap.parse_args(argv)
 
     if args.verbose:
         logging.getLogger().setLevel(logging.DEBUG)
+
+    if args.live_map_only:
+        rebuild_current_geojson(dry_run=args.dry_run)
+        return 0
 
     stats = regenerate_all(dry_run=args.dry_run)
 

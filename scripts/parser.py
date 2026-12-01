@@ -50,6 +50,15 @@ COORD_PATTERN = re.compile(rf"({_LAT_PART}[NS])\s+({_LON_PART}[EW])", re.I)
 _PREFIX_COORD_PAIR = re.compile(
     rf"\b([NS])({_LAT_PART})[^\S\n]+([EW])({_LON_PART})(?!\w|[.,-]\d)", re.I
 )
+_PREFIX_DM = re.compile(
+    r"\b([NS])(\d{2})[-°](\d{2}(?:[.,]\d+)?)[ \t]*"
+    r"([EW])(\d{2,3})[-°](\d{2}(?:[.,]\d+)?)"
+    r"(?:(?=[A-Z]\.[ \t]*[NS]\d)|(?!(?:\w|[.,-]\d)))", re.I
+)
+_SPACED_SUFFIX_DM = re.compile(
+    r"(?<![\w.,-])(\d{2})[ \t]+(\d{2}(?:[.,]\d+)?[NS])[ \t]+"
+    r"(\d{3})[ \t]+(\d{2}(?:[.,]\d+)?[EW])\b", re.I
+)
 _SPACED_PREFIX_PAIR = re.compile(
     r"\b([NS])(\d{2})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)[^\S\r\n]+"
     r"([EW])(\d{3})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)(?!\w|[.,-]\d)", re.I
@@ -1126,6 +1135,13 @@ def _auto_correct_coord_token(
 
 
 def _normalize_coordinate_pairs(body: str) -> str:
+    def prefix_dm(m: re.Match) -> str:
+        return ((" " if body[m.start()-1:m.start()] == "." else "")
+                + f"{m[2]}-{m[3]}{m[1].upper()} {m[5].zfill(3)}-{m[6]}{m[4].upper()}"
+                + (" " if body[m.end():m.end()+1].isalpha() else ""))
+
+    body = _PREFIX_DM.sub(prefix_dm, body)
+    body = _SPACED_SUFFIX_DM.sub(r"\1-\2 \3-\4", body)
     body = _SPACED_PREFIX_PAIR.sub(r"\1\2-\3 \4\5-\6", body)
     body = _PREFIX_COORD_PAIR.sub(lambda m: f"{m[2]}{m[1].upper()} {m[4]}{m[3].upper()}", body)
     if _NUMBERED_SHAPE_HEADER.search(body) and re.search(r"\b(?:STAGE|CIRCLE WITH)\b", body, re.I):
@@ -1219,6 +1235,12 @@ def _parse_coordinate_text(
             "token": match.group(0).strip(), "message": "lat:expected_north_or_south",
         })
     malformed_count = len(issues)
+    if re.search(r"(?im)^[ \t]*(?:[A-Z]|\d+)\.\s*[NS]\d", body):
+        for line in _normalize_coordinate_pairs(body).splitlines():
+            if re.match(r"(?i)^[ \t]*(?:[A-Z]|\d+)\.[ \t]*[NS]\d", line):
+                issues.append({"severity": "warning", "type": "coordinate_parse",
+                               "token": line.strip(), "message": "malformed_prefixed_vertex"})
+                malformed_count += 1
     pairs = _extract_coordinate_pair_tokens(malformed_vertex.sub("", body) if issues else body)
 
     for lat_token, lon_token in pairs:
@@ -1281,6 +1303,7 @@ def parse_coordinates(body: str) -> List[Tuple[float, float]]:
 
 _AREA_INTRO = re.compile(
     r"\b(?:AREA\s+DELIMITED\s+BY\s+(?:THE\s+)?FOLLOWING\s+POSITIONS"
+    r"|AN AREA WITHIN THE FOLLOWING COORDINATES:(?=\s+1\.\s+\d{2}-)"
     r"|(?:ESTABLISHED|AREA)\s+WITHIN\s+(?:THE\s+)?FOLLOWING\s+"
     r"(?:(?P<count>\d+)\s+)?POSITIONS"
     r"|AREA\s+BETWEEN\s+POS(?:ITIONS)?\s*:"
@@ -1448,11 +1471,11 @@ def _named_hazard_groups(body: str) -> List[List[Tuple[float, float]]]:
     return groups
 
 
-_NUMBERED_SHAPE_HEADER = re.compile(r"^[^\S\n]*(?:HAZARD[ \t]+)?AREA[ \t]+(\d+)(?=:|[ \t]+[^\n]*STAGE\b)", re.I | re.M)
+_NUMBERED_SHAPE_HEADER = re.compile(r"^[^\S\n]*(?:(?:HAZARD|DANGER)[ \t]+)?AREA[ \t]+(\d+)(?=:|[ \t]+[^\n]*STAGE\b)", re.I | re.M)
 
 
 def _numbered_shapes(body: str) -> List[List[Tuple[float, float]]]:
-    if not re.search(r"\b(?:HAZARD\s+AREAS?|RANGE\s+CLEARANCE\s+AREA)\b", body, re.I):
+    if not re.search(r"\b(?:(?:HAZARD|DANGER)\s+AREAS?|RANGE\s+CLEARANCE\s+AREA)\b", body, re.I):
         return []
     sections = _NUMBERED_SHAPE_HEADER.split(body)
     if len(sections) < 5:
@@ -1464,14 +1487,17 @@ def _numbered_shapes(body: str) -> List[List[Tuple[float, float]]]:
         source.extend(points)
         if issues or not points:
             return []
-        if len(points) == 1 and re.search(r"\bA SECTOR WITH ORIGIN\b", section, re.I):
+        if len(points) == 1 and re.search(r"\bA SECTOR WITH (?:ORIGIN|ORIGO)\b", section, re.I):
             sector = _SECTOR.search(section)
+            if not sector:
+                sector = re.search(r"\bHEADING\s+(\d{1,3})-(\d{1,3})\s+DEGREES\.\s*"
+                                   r"SECTOR LENGTH:?\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
             ring = _sector_ring(points[0], sector) if sector else []
         elif len(points) == 1 and re.search(r"\bA CIRCLE WITH\b", section, re.I):
             radius = re.search(r"\bRADIUS:\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
             distance = float(radius[1].replace(",", ".")) if radius else 0
             ring = _arc_ring(points[0], distance) if distance else []
-        elif re.search(r"(?im)^\s*A[.:]\s*\d", section) and len(set(points)) >= 3 and Polygon(points).is_valid:
+        elif re.search(r"(?im)^\s*(?:A|1)[.:]\s*\d", section) and len(set(points)) >= 3 and Polygon(points).is_valid:
             ring = _ensure_closed_ring(points)
         else:
             return []
@@ -1557,8 +1583,60 @@ def _coastal_sections(body: str) -> List[Tuple[List[Tuple[float, float]], str]]:
 
 
 def _structured_groups(body: str) -> List[List[Tuple[float, float]]]:
-    return (_avoidance_buffers(body) or _numbered_shapes(body) or _labelled_perimeters(body)
+    return (_anchored_ship_groups(body) or _dated_range_areas(body)
+            or _stated_perimeter(body)
+            or _avoidance_buffers(body) or _numbered_shapes(body) or _labelled_perimeters(body)
             or [points for points, _ in _coastal_sections(body)])
+
+
+def _anchored_ship_groups(body: str) -> List[List[Tuple[float, float]]]:
+    sections = re.split(r"\bSHIPS ANCHORED ON THE FOLLOWING POSITIONS:", body, flags=re.I)
+    if len(sections) != 2 or not re.search(r"\bDANGER AREA\b", sections[0], re.I):
+        return []
+    boundary, issues, _, _ = parse_coordinates_with_metadata(sections[0])
+    sites = parse_coordinates(sections[1])
+    if issues or not sites or len(boundary) < 4 or boundary[0] != boundary[-1]:
+        return []
+    return [boundary, *([site] for site in sites)]
+
+
+def _stated_perimeter(body: str) -> List[List[Tuple[float, float]]]:
+    intro = re.search(r"\b(?:STAY OUTSIDE\s+T?THE FOLLOWING COORDINATES|"
+                      r"THE FOLLOWING COORDINATES SHOWS? THE DANGER AREA)\b", body, re.I)
+    if not intro:
+        return []
+    section = body[intro.end():].split("<", 1)[0]
+    points, issues, _, _ = parse_coordinates_with_metadata(section)
+    labels = re.findall(r"\b([A-Z])\.\s*(?=\d)", section, re.I)
+    if issues and len(points) >= 2 and points == parse_coordinates(body):
+        return [points]
+    if (len(set(points)) < 3 or labels != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:len(points)])
+            or points != parse_coordinates(body) or not Polygon(points).is_valid):
+        return []
+    return [points]
+
+
+def _dated_range_areas(body: str) -> List[List[Tuple[float, float]]]:
+    if "IN AREA BETWEEN" not in body.upper():
+        return []
+    sections = list(re.finditer(
+        r"(?im)^[ \t]*[A-Z]\.[ \t]+\d{1,2} [A-Z]{3} IN AREA BETWEEN\s+"
+        rf"({_LAT_PART}[NS])\s+({_LAT_PART}[NS])\s+AND\s+({_LON_PART}[EW])\s+({_LON_PART}[EW])"
+        r"\.?[ \t]*\r?$", body))
+    if len(sections) < 2 or len(sections) != body.upper().count("IN AREA BETWEEN"):
+        return []
+    if len(COORD_TOKEN_PATTERN.findall(body)) != 4 * len(sections):
+        return []
+    rings = []
+    for section in sections:
+        tokens = section.groups()
+        if any(_validate_coord_token(t, axis) for t, axis in zip(tokens, ("lat", "lat", "lon", "lon"))):
+            return []
+        y1, y2, x1, x2 = map(coord_to_decimal, tokens)
+        if y1 is None or y2 is None or x1 is None or x2 is None or y1 == y2 or not 0 < abs(x2 - x1) < 180:
+            return []
+        rings.append([(y1, x1), (y1, x2), (y2, x2), (y2, x1)])
+    return rings
 
 
 def _inferred_rectangle_groups(body: str) -> List[List[Tuple[float, float]]]:
@@ -2010,11 +2088,18 @@ def analyze_geometry(
     body = _normalize_coordinate_pairs(body)
     text = body.upper()
     if structured := _structured_groups(body):
+        if len(structured) == 1 and _stated_perimeter(body) and parse_coordinates_with_metadata(body)[1]:
+            return "linestring", None
         return ("polygon" if len(structured) == 1 else "geometrycollection"), None
     radius: Optional[float] = None
     circle_pattern = re.search(
         r"(WITHIN\s+)?(\d+(?:\.\d+)?)\s*(NM|NAUTICAL MILES?|MILES?|MILE)\s+RADIUS", text
     )
+    if not circle_pattern and len(coords) == 1:
+        circle_pattern = re.search(r"\b(RADIUS OF)\s+(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL MILES?)"
+                                   r"\s+FROM THE FOLLOWING POSITION\b", text)
+    if len(coords) == 2 and re.search(r"\b(?:MOVED|RELOCATED)\s+TO\s+POS(?:ITION)?\b", text):
+        return "multipoint", None
     geometry: Optional[str] = None
     if circle_pattern and coords:
         try:
