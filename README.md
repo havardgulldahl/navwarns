@@ -58,6 +58,60 @@ regeneration leaves raw API snapshots untouched.
 Andøya danger-area features are also left intact: their polygons come from
 OLEX route vertices, not from coordinates in the warning text.
 
+For text warnings such as NAVAREA XIX 100/23, the parser can infer an unmarked
+area break after D. It requires `IN AREAS DANGEROUS TO NAVIGATION`, exactly
+eight consecutive A-H vertices, an invalid combined ring, and two disjoint
+axis-aligned rectangles traced in source order. Both output features carry
+`geometry_inference: disjoint_rectangles_from_unmarked_vertex_list` so reviewers
+can distinguish this split from one stated in the notice.
+
+Parser GeoJSON features omit `properties.invalid_geometries` when no problem
+was detected. Otherwise it is a list of strings identifying the affected area
+and reason, including source boundaries or coordinates repaired or omitted
+even when the exported geometry is valid. An issue with a combined boundary
+is reported on both resulting features. This property is not a workbook column.
+For notices listing bare danger- or hazard-area names immediately above their
+respective coordinate lists, the names are read as headings, not matched
+against a dictionary. They may include spaces, numbers, punctuation, and
+non-English characters. Singular `DANGER AREA` or `HAZARD AREA` with one such
+heading produces a single Polygon rather than a collection. The
+parser closes each ring in source order without repairing intersections.
+An affected polygon therefore retains both the crossing and its diagnostic.
+NAVAREA XIX 21/23 uses hemisphere prefixes (`N72-04.1 E014-25.4`) rather
+than suffixes. The parser accepts these pairs and closes the VORTEX OUTER
+hazard-area boundary without altering the source text.
+Spaced prefix pairs such as `N69 01,80 E015 29,70` are also accepted.
+Numbered vertices under `FOLLOWING DANGER AREA:` form one boundary, not
+separate point features.
+Numbered HOTEL and LIMA headings following a hazard-areas announcement each
+start a separate polygon, even when two areas share a vertex.
+Within a single hazard-area list, letter labels need not be unique: vertices
+retain their source order. A longitude such as `015 43,0E` after a latitude
+is read as 15 degrees and 43 minutes east.
+For a single danger-area boundary such as NAVAREA XIX 128/26, `THEN COASTAL
+LINE TO` between listed vertices denotes a coastline that was not supplied.
+The parser draws a straight segment and records its endpoints in
+`properties.geometry_approximation`; it does not reconstruct the shoreline.
+In lettered coastal areas with multiple boundaries, `geometry_inference`
+identifies each straight-edge approximation. An area with only two distinct
+endpoints stays a line: the missing shoreline cannot be reconstructed by
+closing it. The workbook row carries the combined inference notes.
+
+An explicit avoidance distance in metres applying to a list of named sites
+produces a separate circular buffer per site, not a corridor or a polygon
+through the sites. Numbered notices may also mix sectors, circles and listed
+perimeters; repeated identical numbered areas are exported once per notice.
+
+An explicit `RIGLIST`, `RIG LIST`, or `RIG-LIST` bulletin exports the reported
+positions as one Point or MultiPoint. Coverage limits and trailing notes do
+not supply rig positions or buffer radii. Entries with unusable positions are
+flagged rather than connected to a neighbouring entry.
+
+When a workbook warning has no directly parsed geometry, two explicit degree
+ranges can define a rectangle: `73 N to 78 N and 018 E to 025 E`, or
+`68° and 70,5° north, and 013° and 019° east`. Distinct rectangles stay
+separate even if they overlap. One-sided, degenerate, pole-touching or
+ambiguous antimeridian bounds are not converted.
 
 ## Run it yourself
 

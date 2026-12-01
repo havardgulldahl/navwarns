@@ -9,6 +9,7 @@ from dateutil import parser as dtparser  # still used as fallback
 from typing import Any, List, Tuple, Optional, Dict
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, mapping
 from shapely.ops import unary_union
+from shapely.validation import explain_validity
 
 try:
     from shapely import make_valid as _make_valid
@@ -45,8 +46,18 @@ _LON_PART = (
     r"(?:\d{3}-(?:\d{2}(?:[\.,]\d+)?|\d{2}-\d{2}(?:[\.,]\d+)?)"
     rf"|{_TOKEN_START}\d{{3}}-\d(?:[\.,]\d+)?)"
 )
-COORD_PATTERN = re.compile(rf"({_LAT_PART}[NS])\s+({_LON_PART}[EW])")
-COORD_TOKEN_PATTERN = re.compile(r"\d[\d,\.-]*[NSEW]")
+COORD_PATTERN = re.compile(rf"({_LAT_PART}[NS])\s+({_LON_PART}[EW])", re.I)
+_PREFIX_COORD_PAIR = re.compile(
+    rf"\b([NS])({_LAT_PART})[^\S\n]+([EW])({_LON_PART})(?!\w|[.,-]\d)", re.I
+)
+_SPACED_PREFIX_PAIR = re.compile(
+    r"\b([NS])(\d{2})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)[^\S\r\n]+"
+    r"([EW])(\d{3})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)(?!\w|[.,-]\d)", re.I
+)
+_SPACED_LON_PAIR = re.compile(
+    rf"(?<![\w.,-])({_LAT_PART}[NS][ \t]+)(\d{{3}})[ \t]+(\d{{2}}(?:[.,]\d+)?[EW])\b", re.I
+)
+COORD_TOKEN_PATTERN = re.compile(r"\d[\d,\.-]*[NSEW]", re.I)
 LAT_TOKEN_PATTERN = re.compile(rf"^{_LAT_PART}[NS]$")
 LON_TOKEN_PATTERN = re.compile(rf"^{_LON_PART}[EW]$")
 # Expanded cancellation recognition:
@@ -234,10 +245,16 @@ def _circle_ring(
     return ring
 
 
-def _normalize_geom(geom):
+def _normalize_geom(geom, invalid: Optional[List[str]] = None, label: str = "Source geometry", *, retain_ring: bool = False):
     if geom is None or geom.is_empty:
         return None
     if not geom.is_valid:
+        if retain_ring:
+            if invalid is not None:
+                invalid.append(f"{label}: {explain_validity(geom)}; source ring retained")
+            return geom
+        if invalid is not None:
+            invalid.append(f"{label}: invalid {geom.geom_type} before repair: {explain_validity(geom)}")
         if _make_valid is not None:
             geom = _make_valid(geom)
         else:
@@ -248,6 +265,8 @@ def _normalize_geom(geom):
         geom = unary_union([g for g in geom.geoms if not g.is_empty])
         if geom.is_empty:
             return None
+    if invalid is not None and not geom.is_valid:
+        invalid.append(f"{label}: invalid output {geom.geom_type}: {explain_validity(geom)}")
     return geom
 
 
@@ -285,21 +304,31 @@ def _build_shapely_geometry(
     if geom_type == "circle" and radius and len(coords) >= 1:
         ring = _circle_ring(coords[0], radius, circle_segments)
         geom = Polygon(ring)
-        return _normalize_geom(geom)
+        return geom
     if geom_type == "linestring" and len(coords) >= 2:
         geom = LineString([(lon, lat) for (lat, lon) in coords])
-        return _normalize_geom(geom)
+        return geom
     if geom_type == "multipoint" and len(coords) >= 2:
         geom = MultiPoint([(lon, lat) for (lat, lon) in coords])
-        return _normalize_geom(geom)
+        return geom
     if geom_type == "polygon" and len(coords) >= 3:
         closed_coords = _ensure_closed_ring(coords)
         geom = Polygon([(lon, lat) for (lat, lon) in closed_coords])
-        return _normalize_geom(geom)
+        return geom
     # Default / point
     lat, lon = coords[0]
     geom = Point(lon, lat)
-    return _normalize_geom(geom)
+    return geom
+
+
+def _coordinate_geometry_issues(label: str, issues: List[Dict[str, str]], corrections: List[Dict[str, Any]]) -> List[str]:
+    return [
+        f"{label}: omitted coordinate {issue['token']} ({issue['message']})"
+        for issue in issues if issue["type"] == "coordinate_parse"
+    ] + [
+        f"{label}: corrected {fix['axis']} {fix['before']} to {fix['after']} ({fix['reason']})"
+        for fix in corrections
+    ]
 
 
 # --- Data container ---
@@ -313,7 +342,7 @@ class NavwarnMessage:
     cancellations: List[str] = field(default_factory=list)
     hazard_type: Optional[str] = None
     geometry: Optional[str] = (
-        None  # one of: point, linestring, polygon, circle, multipoint
+        None  # point, linestring, polygon, circle, multipoint, or geometrycollection
     )
     radius: Optional[float] = None  # miles / NM (unit ambiguous in source)
     groups: List[List[Tuple[float, float]]] = field(default_factory=list)
@@ -691,23 +720,81 @@ class NavwarnMessage:
         circle: approximated as a Polygon with given number of segments (>=8) around center point (first coord).
         linestring: LineString of provided coordinate sequence.
         polygon: Polygon (single outer ring) closing the ring if necessary.
+        geometrycollection: independent hazard areas, including mixed boundary types.
         point (or fallback): Point (first coordinate) or empty Point when none.
         """
+        return self._geojson_geometry(circle_segments, [])
+
+    def _geojson_geometry(self, circle_segments: int, invalid: List[str]) -> Optional[dict]:
         coords = self.coordinates or []
         if not coords:
             return None  # null geometry for info-only
+        if self.geometry == "polygon" and len(self.groups) == 1 and self.groups[0] != coords:
+            if _labelled_perimeters(self.body):
+                coords = self.groups[0]
+        if self.geometry == "geometrycollection":
+            parts = []
+            for _, geom, reasons in self._group_geometries():
+                invalid.extend(reasons)
+                if geom is not None:
+                    parts.append(geom)
+            return {"type": "GeometryCollection", "geometries": parts}
         geom = _build_shapely_geometry(
             geometry=self.geometry,
             coords=coords,
             radius=self.radius,
             circle_segments=circle_segments,
         )
+        rings = _bare_danger_rings(self.body) if self.geometry == "polygon" and len(self.groups) == 1 else []
+        name = rings[0][0] if len(rings) == 1 and rings[0][1] == coords else None
+        geom = _normalize_geom(geom, invalid, name or self.msg_id or "Source geometry", retain_ring=name is not None)
         if geom is None:
             return None
         return _to_geojson_lists(mapping(geom))
 
+    def geometry_inference_properties(self) -> dict:
+        if coastal := _coastal_sections(self.body):
+            return {"geometry_inference": "; ".join(note for _, note in coastal)}
+        if self.geometry == "polygon":
+            edge = _coastal_area_edge(self.body, self.coordinates)
+            if edge:
+                return {"geometry_approximation": f"Coastline from {edge[0]} to {edge[1]} drawn as a straight segment"}
+        if self.geometry == "geometrycollection" and _inferred_rectangle_groups(self.body):
+            return {"geometry_inference": "disjoint_rectangles_from_unmarked_vertex_list"}
+        return {}
+
+    def _source_geometry_issues(self, inference: dict) -> Dict[Optional[int], List[str]]:
+        reasons: Dict[Optional[int], List[str]] = {}
+        if inference.get("geometry_inference") == "disjoint_rectangles_from_unmarked_vertex_list":
+            ring = Polygon([(lon, lat) for lat, lon in self.coordinates])
+            reasons[None] = [f"Combined A-H boundary: {explain_validity(ring)}; split into A-D and E-H"]
+        sections = _lettered_area_sections(self.body)
+        labels = re.findall(r"(?im)^[ \t]*([A-Z])\.[ \t]*\r?$", self.body)
+        if not sections:
+            headers = list(_NAMED_HAZARD_HEADER.finditer(self.body))
+            sections = _NAMED_HAZARD_HEADER.split(self.body)[1:]
+            labels = [h.group().strip().rstrip(":") for h in headers]
+        assigned = []
+        if len(sections) == len(self.groups) == len(labels):
+            for idx, (section, label) in enumerate(zip(sections, labels)):
+                _, issues, corrections, _ = parse_coordinates_with_metadata(section)
+                entries = _coordinate_geometry_issues(f"Area {label}" if len(label) == 1 else label, issues, corrections)
+                if entries:
+                    reasons[idx] = entries
+                assigned.extend(issues + corrections)
+        remaining = _coordinate_geometry_issues(
+            self.msg_id or "Source geometry",
+            [issue for issue in self.parse_issues if issue not in assigned],
+            [fix for fix in self.corrections if fix not in assigned],
+        )
+        if remaining:
+            reasons.setdefault(None, []).extend(remaining)
+        return reasons
+
     def to_geojson_feature(self) -> dict:
-        geom = self.geojson_geometry()
+        inference = self.geometry_inference_properties()
+        invalid = [s for group in self._source_geometry_issues(inference).values() for s in group]
+        geom = self._geojson_geometry(72, invalid)
         category, title = classify_category(self.hazard_type)
         return {
             "type": "Feature",
@@ -726,6 +813,8 @@ class NavwarnMessage:
                 "category": category,
                 "title": title,
                 "geometry_kind": self.geometry,
+                **inference,
+                **({"invalid_geometries": invalid} if invalid else {}),
                 "radius_nm": self.radius,
                 "body": self.body,
                 "cancel_date": self.cancel_date,
@@ -734,18 +823,18 @@ class NavwarnMessage:
             },
         }
 
-    def to_geojson_features(self) -> List[dict]:
-        # If no groups or only one group or a circle, fallback to single feature
-        if not self.groups or len(self.groups) <= 1 or self.geometry == "circle":
-            return [self.to_geojson_feature()]
-        feats: List[dict] = []
-        validity = self._validity_properties()
+    def _group_geometries(self):
+        sections = _lettered_area_sections(self.body) if self.geometry == "geometrycollection" else []
+        named_rings = _bare_danger_rings(self.body) if self.geometry == "geometrycollection" else []
         for idx, grp in enumerate(self.groups):
             if not grp:
+                yield idx, None, [f"Area {idx + 1}: no valid vertices; geometry omitted"]
                 continue
             closed_grp = grp
             if len(grp) >= 3:
-                if self.geometry == "polygon":
+                if sections and parse_coordinates_with_metadata(sections[idx])[1]:
+                    group_geom_type = "linestring"
+                elif self.geometry == "polygon":
                     group_geom_type = "polygon"
                     closed_grp = _ensure_closed_ring(grp)
                 elif self.geometry == "linestring":
@@ -766,17 +855,42 @@ class NavwarnMessage:
                 radius=None,
                 circle_segments=72,
             )
-            if geom is None:
+            invalid: List[str] = []
+            name = named_rings[idx][0] if named_rings and named_rings[idx][1] == grp else None
+            geom = _normalize_geom(geom, invalid, name or f"Area {idx + 1}", retain_ring=name is not None)
+            yield idx, _to_geojson_lists(mapping(geom)) if geom is not None else None, invalid
+
+    def to_geojson_features(self) -> List[dict]:
+        # If no groups or only one group or a circle, fallback to single feature
+        if not self.groups or len(self.groups) <= 1 or self.geometry == "circle":
+            return [self.to_geojson_feature()]
+        feats: List[dict] = []
+        validity = self._validity_properties()
+        inference = self.geometry_inference_properties()
+        reasons = self._source_geometry_issues(inference)
+        parts = list(self._group_geometries())
+        coastal = _coastal_sections(self.body) if "geometry_inference" in inference else []
+        shared = list(reasons.get(None, []))
+        for idx, geometry, invalid in parts:
+            if geometry is None:
+                shared.extend(reasons.get(idx, []))
+                shared.extend(invalid)
+        for idx, geometry, invalid in parts:
+            if geometry is None:
                 continue
+            diagnostics = shared + reasons.get(idx, []) + invalid
             category, title = classify_category(self.hazard_type)
             feats.append(
                 {
                     "type": "Feature",
                     "id": f"{self.msg_id or 'MSG'}#grp{idx+1}",
-                    "geometry": _to_geojson_lists(mapping(geom)),
+                    "geometry": geometry,
                     "properties": {
                         "parent_id": self.msg_id,
                         "group_index": idx + 1,
+                        **({"geometry_inference": coastal[idx][1]} if coastal else inference),
+                        **({"invalid_geometries": diagnostics} if diagnostics else {}),
+                        **({"parse_issues": self.parse_issues} if self.parse_issues else {}),
                         "dtg": self.dtg.isoformat() if self.dtg else None,
                         "raw_dtg": self.raw_dtg,
                         "year": self.year,
@@ -1011,10 +1125,21 @@ def _auto_correct_coord_token(
     return corrected, correction
 
 
+def _normalize_coordinate_pairs(body: str) -> str:
+    body = _SPACED_PREFIX_PAIR.sub(r"\1\2-\3 \4\5-\6", body)
+    body = _PREFIX_COORD_PAIR.sub(lambda m: f"{m[2]}{m[1].upper()} {m[4]}{m[3].upper()}", body)
+    if _NUMBERED_SHAPE_HEADER.search(body) and re.search(r"\b(?:STAGE|CIRCLE WITH)\b", body, re.I):
+        body = re.sub(r"\b(\d{2})(\d{2}[.,]\d+[NS])\s*-\s*(\d{3})(\d{2}[.,]\d+[EW])\b",
+                      r"\1-\2 \3-\4", body, flags=re.I)
+        body = re.sub(rf"({_LAT_PART}[NS][ \t]+)(\d{{2}}-\d{{2}}[.,]\d+[EW])\b",
+                      r"\g<1>0\2", body, flags=re.I)
+    return _SPACED_LON_PAIR.sub(r"\1\2-\3", body)
+
+
 def _extract_coordinate_pair_tokens(body: str) -> List[Tuple[str, str]]:
     """Extract candidate lat/lon token pairs from free text."""
     translit_map = str.maketrans({"С": "N", "Ю": "S", "В": "E", "З": "W"})
-    norm_body = body.translate(translit_map)
+    norm_body = _normalize_coordinate_pairs(body.translate(translit_map))
     tokens = [m.group(0).upper() for m in COORD_TOKEN_PATTERN.finditer(norm_body)]
     pairs: List[Tuple[str, str]] = []
     i = 0
@@ -1029,6 +1154,17 @@ def _extract_coordinate_pair_tokens(body: str) -> List[Tuple[str, str]]:
     return pairs
 
 
+_RIG_LIST_HEADING = re.compile(
+    r"(?:^[^\S\n]*(?:\d+[.)][^\S\n]*)?RIG[ -]?LIST\b"
+    r"|\bRIG[ -]?LIST(?=[.:]?\s+CORRECT\s+AT\b))", re.I | re.M
+)
+_RIG_LIST_END = re.compile(r"\bNOTES?\s*[:.]|(?:^|\s)(?:\d+[.)]\s*)?CANCEL\b", re.I | re.M)
+_RIG_COVERAGE = re.compile(
+    r"\b(?:NORTH|SOUTH)\s+OF\s+\d+(?:[.,]\d+)?[NS][.,\s]+"
+    r"(?:EAST|WEST)\s+OF\s+\d+(?:[.,]\d+)?[EW]\.?", re.I
+)
+
+
 def parse_coordinates_with_metadata(
     body: str,
     auto_correct: bool = True,
@@ -1039,10 +1175,51 @@ def parse_coordinates_with_metadata(
     int,
 ]:
     """Parse coordinates and return parsed values plus validation metadata."""
+    heading = _RIG_LIST_HEADING.search(body)
+    if not heading:
+        return _parse_coordinate_text(body, auto_correct)
+
+    entries = _RIG_LIST_END.split(body[heading.end():], maxsplit=1)[0]
+    coverage = _RIG_COVERAGE.search(entries)
+    if coverage:
+        entries = entries[coverage.end():]
+    coords = []
+    issues = []
+    corrections = []
+    extracted = 0
+    for line in entries.splitlines():
+        line = line.strip()
+        if not line or line in {".", ":"}:
+            continue
+        points, errors, fixes, count = _parse_coordinate_text(line, auto_correct)
+        if not count and not re.search(r"CORRECT\s+AT|(?:SEA|OCEAN)\s*[:.]?$", line, re.I):
+            errors.append({"severity": "warning", "type": "coordinate_parse", "token": line,
+                           "message": "missing_or_malformed_rig_position"})
+        coords.extend(points)
+        issues.extend(errors)
+        corrections.extend(fixes)
+        extracted += count
+    return coords, issues, corrections, extracted
+
+
+def _parse_coordinate_text(
+    body: str, auto_correct: bool
+) -> Tuple[List[Tuple[float, float]], List[Dict[str, str]], List[Dict[str, Any]], int]:
     coords: List[Tuple[float, float]] = []
     issues: List[Dict[str, str]] = []
     corrections: List[Dict[str, Any]] = []
-    pairs = _extract_coordinate_pair_tokens(body)
+    # A numbered vertex with two longitudes is a malformed pair, not two
+    # unrelated tokens. Validate it in place rather than losing it to pairing.
+    malformed_vertex = re.compile(
+        r"(?im)^[ \t]*\d+\.[ \t]+(\d[\d.,-]*[EW])[ \t]+-[ \t]+(\d[\d.,-]*[EW])[^\S\n]*$"
+    )
+    for match in malformed_vertex.finditer(body):
+        issues.append({
+            "severity": "warning", "type": "coordinate_parse",
+            "token": match.group(0).strip(), "message": "lat:expected_north_or_south",
+        })
+    malformed_count = len(issues)
+    pairs = _extract_coordinate_pair_tokens(malformed_vertex.sub("", body) if issues else body)
 
     for lat_token, lon_token in pairs:
         cur_lat = lat_token
@@ -1094,7 +1271,7 @@ def parse_coordinates_with_metadata(
             continue
         coords.append((lat_dec, lon_dec))
 
-    return coords, issues, corrections, len(pairs)
+    return coords, issues, corrections, len(pairs) + malformed_count
 
 
 def parse_coordinates(body: str) -> List[Tuple[float, float]]:
@@ -1102,8 +1279,336 @@ def parse_coordinates(body: str) -> List[Tuple[float, float]]:
     return coords
 
 
+_AREA_INTRO = re.compile(
+    r"\b(?:AREA\s+DELIMITED\s+BY\s+(?:THE\s+)?FOLLOWING\s+POSITIONS"
+    r"|(?:ESTABLISHED|AREA)\s+WITHIN\s+(?:THE\s+)?FOLLOWING\s+"
+    r"(?:(?P<count>\d+)\s+)?POSITIONS"
+    r"|AREA\s+BETWEEN\s+POS(?:ITIONS)?\s*:"
+    r"|FOLLOWING\s+(?:DANGER|HAZARD)\s+AREA[ \t]*:(?=\s+(?:A|1\.)[ \t]+\d{2,3}-)"
+    r"|FOLLOWING\s+HAZARD\s+AREA[ \t]*:?[^\S\n]*\n(?:[^\S\n]*\n)*"
+    rf"(?![^\S\n]*{_LAT_PART}[NS])[^\S\n]*\S[^\n]*$(?=\s+{_LAT_PART}[NS])"
+    r"|IN[ \t]+AREA(?=[ \t]*:?[ \t]*\r?\n\s*A\.[ \t]+\d{2,3}-)"
+    r"|PRACTICE\s+AREA\s*:)"
+    r"|^[ \t]*DANGER[ \t]+AREA[ \t]+\S[^\n]*$"
+    r"(?=\s+(?:(?:[A-Z]|\d{1,2})[.:]\s*)?\d{2,3}-)"
+    r"|^[ \t]*AREA[ \t]+(?P<defined_area>\d+)[ \t]*:[ \t]*AN\s+AREA\s+DEFINED\s+BY\s+THE\s+FOLLOWING\s+COORDINATES\b"
+    r"|(?P<section>^[ \t]*(?:HAZARD[ \t]+)?AREA[ \t]+(?:\d+|ONE|TWO|THREE|FOUR)"
+    r"[ \t]*:?[ \t]*$(?:\s+DEFINED\s+BY\s+THE\s+FOLLOWING\s+COORDINATES\b)?)"
+    r"|(?P<hazard>\bIN\s+AREA\b)(?=\s+\d{2,3}-)",
+    re.I | re.M,
+)
+_AREA_VERTEX = re.compile(
+    rf"[\s.,;:]*(?:(?:[A-Z]|\d{{1,2}})[.:]\s*|[A-Z][ \t]+)?"
+    rf"({_LAT_PART}[NS])\s*-?\s*({_LON_PART}[EW])(?:[ \t]*['`])?",
+)
+
+
+def _explicit_area_groups(body: str) -> List[List[Tuple[float, float]]]:
+    """Accept only complete vertex lists; do not close tracks or bridge separate areas."""
+    text = body.upper()
+    groups = []
+    seen_numbered = set()
+    unique_groups = []
+    for intro in _AREA_INTRO.finditer(text):
+        if (intro["section"] or intro["hazard"]) and not re.search(
+            r"\b(?:HAZARD(?:OUS)? AREAS?|AREAS? DANGEROUS TO NAVIGATION)\b", text
+        ):
+            continue
+        if re.search(
+            r"\b(?:ALONG (?:A |THE )?LINE|JOINING LINES?|BETWEEN POSITIONS|"
+            r"COAST(?:AL)?\s*LINE|RIG\s*LIST)\b", text
+        ):
+            return []
+        group = []
+        end = intro.end()
+        while vertex := _AREA_VERTEX.match(text, end):
+            lat, lon = vertex.groups()
+            if _validate_coord_token(lat, "lat") or _validate_coord_token(lon, "lon"):
+                return []
+            y, x = coord_to_decimal(lat), coord_to_decimal(lon)
+            if y is None or x is None:
+                return []
+            group.append((y, x))
+            end = vertex.end()
+        if len(set(group)) < 3 or (intro["count"] and len(group) != int(intro["count"])):
+            return []
+        if re.match(
+            r"[\s.,;:]*(?:THEN\b|(?:[A-Z]|\d+)[.:]\s*\d|[0-9]{2}[-°])", text[end:]
+        ):
+            return []
+        longitudes = [x for _, x in group]
+        if not Polygon(group).is_valid or max(longitudes) - min(longitudes) > 180:
+            return []
+        groups.append(group)
+        if intro["defined_area"]:
+            key = (intro["defined_area"], tuple(group))
+            if key in seen_numbered:
+                continue
+            seen_numbered.add(key)
+        unique_groups.append(group)
+    if groups and [p for group in groups for p in group] == parse_coordinates(body):
+        return unique_groups
+    return []
+
+
+def _bare_danger_rings(body: str) -> List[Tuple[str, List[Tuple[float, float]]]]:
+    intro = re.search(r"\b(?:DANGER|HAZARD)\s+AREA(S?)\b", body, re.I)
+    if not intro and re.search(r"\b(?:EXERCISE|EXCERSISE) AREA\b", body, re.I):
+        intro = re.search(r"\bFOLLOWING AREA(S)\b", body, re.I)
+    if not intro:
+        return []
+    # A name must be on its own line, not the rest of the announcement.
+    lines = [line.strip() for line in body[intro.end():].splitlines()[1:] if line.strip()]
+    rings = []
+    i = 0
+    while i < len(lines):
+        if not COORD_PATTERN.fullmatch(lines[i]):
+            i += 1
+            continue
+        start = i
+        while i < len(lines) and COORD_PATTERN.fullmatch(lines[i]):
+            i += 1
+        if start == 0:
+            return []
+        name = lines[start - 1].rstrip(":").strip()
+        if not name or COORD_PATTERN.search(name) or re.match(r"THEN\b", name, re.I):
+            return []
+        coords, issues, _, _ = parse_coordinates_with_metadata("\n".join(lines[start:i]))
+        if issues or len(set(coords)) < 3:
+            return []
+        rings.append((name, coords))
+    plural = bool(intro[1])
+    if (plural and len(rings) < 2) or (not plural and len(rings) != 1):
+        return []
+    if [p for _, ring in rings for p in ring] != parse_coordinates(body):
+        return []
+    return rings
+
+
+def _lettered_area_sections(body: str) -> List[str]:
+    """Match standalone area labels after 'IN AREAS', not lettered vertex labels."""
+    intro = re.search(r"\bIN\s+AREAS[ \t]*:?\s*\n(?=[ \t]*A\.[ \t]*\r?$)", body, re.I | re.M)
+    if not intro:
+        return []
+    sections = re.split(r"^[ \t]*[A-Z]\.[ \t]*\r?$", body[intro.end():], flags=re.I | re.M)[1:]
+    if len(sections) < 2 or not all(len(_extract_coordinate_pair_tokens(s)) >= 2 for s in sections):
+        return []
+    return sections
+
+
+_NAMED_HAZARD_HEADER = re.compile(r"^[ \t]*HAZARD AREA \d+[ \t]+\([^) \n][^)\n]*\):", re.I | re.M)
+_SECTOR = re.compile(
+    r"TRUE\s+BEARING:\s*(\d{1,3})\s*°?\s*[-–]\s*(\d{1,3})\s*(?:°|DEGREES)?\.?\s*"
+    r"SECTOR\s+LENGTH:\s*(\d+(?:[.,]\d+)?)\s+(?:NAUTICAL\s+MILES?|NM)\b", re.I
+)
+
+
+def _arc_ring(center: Tuple[float, float], radius_nm: float, start: float = 0, sweep: float = 360) -> List[Tuple[float, float]]:
+    """Sample a spherical circle or clockwise sector in latitude/longitude order."""
+    lat, lon = map(math.radians, center)
+    distance = radius_nm * 1852 / 6371008.8
+    steps = math.ceil(sweep / 5)
+    ring = [] if sweep == 360 else [center]
+    for i in range(steps if sweep == 360 else steps + 1):
+        bearing = math.radians(start + sweep * i / steps)
+        y = math.asin(math.sin(lat) * math.cos(distance)
+                      + math.cos(lat) * math.sin(distance) * math.cos(bearing))
+        x = lon + math.atan2(math.sin(bearing) * math.sin(distance) * math.cos(lat),
+                             math.cos(distance) - math.sin(lat) * math.sin(y))
+        ring.append((math.degrees(y), (math.degrees(x) + 180) % 360 - 180))
+    return _ensure_closed_ring(ring)
+
+
+def _sector_ring(center: Tuple[float, float], sector: re.Match) -> List[Tuple[float, float]]:
+    start, end = int(sector[1]), int(sector[2])
+    sweep = (end - start) % 360
+    radius = float(sector[3].replace(",", "."))
+    if max(start, end) > 360 or not sweep or not radius:
+        return []
+    return _arc_ring(center, radius, start, sweep)
+
+
+def _named_hazard_groups(body: str) -> List[List[Tuple[float, float]]]:
+    sections = _NAMED_HAZARD_HEADER.split(body)[1:]
+    if len(sections) < 2:
+        return []
+    groups = []
+    for section in sections:
+        coords = parse_coordinates(section)
+        if re.match(r"\s*AN\s+AREA\s+WITHIN\s+THE\s+FOLLOWING\s+COORDINATES:", section, re.I):
+            groups.append(coords)
+            continue
+        sector = _SECTOR.search(section)
+        if not (len(coords) == 1 and sector and re.match(r"\s*A\s+SECTOR\s+WITH\s+ORIGIN\b", section, re.I)):
+            return []
+        ring = _sector_ring(coords[0], sector)
+        if not ring:
+            return []
+        groups.append(ring)
+    return groups
+
+
+_NUMBERED_SHAPE_HEADER = re.compile(r"^[^\S\n]*(?:HAZARD[ \t]+)?AREA[ \t]+(\d+)(?=:|[ \t]+[^\n]*STAGE\b)", re.I | re.M)
+
+
+def _numbered_shapes(body: str) -> List[List[Tuple[float, float]]]:
+    if not re.search(r"\b(?:HAZARD\s+AREAS?|RANGE\s+CLEARANCE\s+AREA)\b", body, re.I):
+        return []
+    sections = _NUMBERED_SHAPE_HEADER.split(body)
+    if len(sections) < 5:
+        return []
+    rings = {}
+    source = []
+    for number, section in zip(sections[1::2], sections[2::2]):
+        points, issues, _, _ = parse_coordinates_with_metadata(section)
+        source.extend(points)
+        if issues or not points:
+            return []
+        if len(points) == 1 and re.search(r"\bA SECTOR WITH ORIGIN\b", section, re.I):
+            sector = _SECTOR.search(section)
+            ring = _sector_ring(points[0], sector) if sector else []
+        elif len(points) == 1 and re.search(r"\bA CIRCLE WITH\b", section, re.I):
+            radius = re.search(r"\bRADIUS:\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
+            distance = float(radius[1].replace(",", ".")) if radius else 0
+            ring = _arc_ring(points[0], distance) if distance else []
+        elif re.search(r"(?im)^\s*A[.:]\s*\d", section) and len(set(points)) >= 3 and Polygon(points).is_valid:
+            ring = _ensure_closed_ring(points)
+        else:
+            return []
+        if not ring or (number in rings and rings[number] != ring):
+            return []
+        rings[number] = ring
+    return list(rings.values()) if len(rings) >= 2 and source == parse_coordinates(body) else []
+
+
+def _avoidance_buffers(body: str) -> List[List[Tuple[float, float]]]:
+    intro = re.search(r"\bAVOID\b[^.!?\n]*?\bWITHIN\s+(\d+(?:[.,]\d+)?)\s*M(?:ET(?:RE|ER)S?)?"
+                      r"\s+OF\s+THE\s+FOLLOWING\s*:", body, re.I)
+    if not intro:
+        return []
+    distance = float(intro[1].replace(",", "."))
+    sites = []
+    for line in body[intro.end():].strip().splitlines():
+        if not line.strip():
+            continue
+        label, sep, pos = line.partition(":")
+        if not sep or not label.strip() or not COORD_PATTERN.fullmatch(pos.strip()):
+            return []
+        points = parse_coordinates(pos)
+        if len(points) != 1:
+            return []
+        sites.extend(points)
+    if distance <= 0 or len(sites) < 2 or sites != parse_coordinates(body):
+        return []
+    return [_arc_ring(site, distance / 1852) for site in sites]
+
+
+def _labelled_perimeters(body: str) -> List[List[Tuple[float, float]]]:
+    if not re.search(r"\bAREA DANGEROUS TO NAVIGATION\b", body, re.I):
+        return []
+    rings = []
+    source = []
+    for intro in re.finditer(r"\bBOUNDED BY:\s*(?=A\.)", body, re.I):
+        # A longitude suffix may abut the next vertex label, e.g. "022-52EE.".
+        end = intro.end()
+        group = []
+        for label in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            vertex = re.match(rf"\s*{label}\.\s*({_LAT_PART}[NS])\s+({_LON_PART}[EW])",
+                              body[end:], re.I)
+            if not vertex:
+                break
+            points = parse_coordinates(vertex[1] + " " + vertex[2])
+            if len(points) != 1:
+                return []
+            group.extend(points)
+            end += vertex.end()
+        if len(group) < 3 or not Polygon(group).is_valid:
+            return []
+        source.extend(group)
+        if group not in rings:
+            rings.append(group)
+    return rings if source == parse_coordinates(body) else []
+
+
+def _coastal_sections(body: str) -> List[Tuple[List[Tuple[float, float]], str]]:
+    if not re.search(r"\bTHEN\s+COASTAL LINE TO\b", body, re.I):
+        return []
+    intro = re.search(r"\bIN AREA BOUNDED BY:\s*(?=[AА]\.)", body, re.I)
+    if not intro:
+        return []
+    sections = re.split(r"(?im)^[^\S\n]*([A-ZА])\.\s*(?=\d{2}-)", body[intro.end():])
+    groups = []
+    source = []
+    for label, section in zip(sections[1::2], sections[2::2]):
+        points, issues, _, _ = parse_coordinates_with_metadata(section)
+        if issues or len(set(points)) < 2 or not re.search(r"THEN\s+COASTAL LINE TO", section, re.I):
+            return []
+        source.extend(points)
+        label = label.upper().replace("А", "A")
+        if len(set(points)) == 2:
+            points = list(dict.fromkeys(points))
+            note = f"Area {label}: two endpoints only; missing shoreline prevents polygon construction"
+        elif Polygon(points).is_valid:
+            note = f"Area {label}: coastal edges approximated by straight segments between published endpoints"
+        else:
+            return []
+        groups.append((points, note))
+    return groups if len(groups) > 1 and source == parse_coordinates(body) else []
+
+
+def _structured_groups(body: str) -> List[List[Tuple[float, float]]]:
+    return (_avoidance_buffers(body) or _numbered_shapes(body) or _labelled_perimeters(body)
+            or [points for points, _ in _coastal_sections(body)])
+
+
+def _inferred_rectangle_groups(body: str) -> List[List[Tuple[float, float]]]:
+    intro = re.search(r"\bIN\s+AREAS\s+DANGEROUS\s+TO\s+NAVIGATION[^\S\n]*\n", body, re.I)
+    if not intro:
+        return []
+    lines = body[intro.end():].splitlines()
+    if len(lines) < 8:
+        return []
+    for label, line in zip("ABCDEFGH", lines[:8]):
+        fields = line.strip().split(maxsplit=1)
+        if len(fields) != 2 or fields[0].upper() != label or not COORD_PATTERN.fullmatch(fields[1]):
+            return []
+    if any(re.match(r"^\s*[A-Z][ .:]\s*\d", line, re.I) for line in lines[8:]):
+        return []
+    coords, issues, corrections, count = parse_coordinates_with_metadata(body)
+    if count != 8 or issues or corrections or Polygon(coords).is_valid:
+        return []
+    if max(x for _, x in coords) - min(x for _, x in coords) >= 180:
+        return []
+    groups = [coords[:4], coords[4:]]
+    rectangles = [Polygon(group) for group in groups]
+    if not all(p.is_valid and p.area > 0 and p.equals(p.envelope) for p in rectangles):
+        return []
+    return groups if rectangles[0].disjoint(rectangles[1]) else []
+
+
 def parse_coordinate_groups(body: str) -> List[List[Tuple[float, float]]]:
     """Split coordinates into enumerated groups (A., B., 1., 2., etc.)."""
+    if _RIG_LIST_HEADING.search(body):
+        return []
+    body = _normalize_coordinate_pairs(body)
+    structured = _structured_groups(body)
+    if structured:
+        return structured
+    rings = _bare_danger_rings(body)
+    if rings:
+        return [coords for _, coords in rings]
+    named = _named_hazard_groups(body)
+    if named:
+        return named
+    sections = _lettered_area_sections(body)
+    if len(sections) > 1:
+        return [parse_coordinates(section) for section in sections]
+    explicit = _explicit_area_groups(body)
+    if explicit:
+        return explicit
+    inferred = _inferred_rectangle_groups(body)
+    if inferred:
+        return inferred
     # Normalize Cyrillic direction letters to Latin before matching
     translit_map = str.maketrans({"С": "N", "Ю": "S", "В": "E", "З": "W"})
     norm_body = body.translate(translit_map)
@@ -1461,6 +1966,33 @@ def classify_category(hazard_type: Optional[str]) -> tuple:
     )
 
 
+def _coastal_area_edge(body: str, coords: List[Tuple[float, float]]) -> Optional[Tuple[str, str]]:
+    intro = re.search(
+        r"\bDANGER\s+AREA\s+IS\s+ESTABLISHED\s+WITH\s*IN[.:]\s*(?:PROCEED\s+WITH\s+CAUTION\.\s*)?",
+        body, re.I,
+    )
+    if not intro:
+        return None
+    vertices = []
+    edge_index = None
+    for line in body[intro.end():].splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if COORD_PATTERN.fullmatch(line):
+            vertices.append(line)
+        elif line.upper() == "THEN COASTAL LINE TO" and vertices and edge_index is None:
+            edge_index = len(vertices)
+        else:
+            break
+    if edge_index is None or edge_index >= len(vertices) or len(coords) < 3:
+        return None
+    points, issues, _, _ = parse_coordinates_with_metadata("\n".join(vertices))
+    if issues or points != coords or not Polygon(points).is_valid:
+        return None
+    return vertices[edge_index - 1], vertices[edge_index]
+
+
 def analyze_geometry(
     body: str, coords: List[Tuple[float, float]]
 ) -> Tuple[str, Optional[float]]:
@@ -1468,12 +2000,17 @@ def analyze_geometry(
 
     Added heuristics:
       - multipoint: list-style enumerations (1. 2. 3.) with multiple coordinates and feature keywords.
-      - polygon: explicit 'AREA BOUNDED' or first ~= last closure or 4 points with boundary terms.
+      - polygon: explicit perimeter lists, boundary terms, or first ~= last closure.
       - linestring: 'ALONG LINE' or many points not otherwise polygon/multipoint.
       - circle: radius phrase.
       - empty: no coords -> still return 'point' but renderer will create null geometry.
     """
+    if _RIG_LIST_HEADING.search(body):
+        return ("multipoint" if len(coords) > 1 else "point"), None
+    body = _normalize_coordinate_pairs(body)
     text = body.upper()
+    if structured := _structured_groups(body):
+        return ("polygon" if len(structured) == 1 else "geometrycollection"), None
     radius: Optional[float] = None
     circle_pattern = re.search(
         r"(WITHIN\s+)?(\d+(?:\.\d+)?)\s*(NM|NAUTICAL MILES?|MILES?|MILE)\s+RADIUS", text
@@ -1486,6 +2023,13 @@ def analyze_geometry(
         except ValueError:
             pass
     if geometry != "circle":
+        if _coastal_area_edge(body, coords):
+            return "polygon", None
+        if rings := _bare_danger_rings(body):
+            return ("polygon" if len(rings) == 1 else "geometrycollection"), None
+        if (len(_lettered_area_sections(body)) > 1 or _named_hazard_groups(body)
+                or _inferred_rectangle_groups(body)):
+            return "geometrycollection", None
         feature_terms = [
             "WELL",
             "BUOY",
@@ -1525,6 +2069,8 @@ def analyze_geometry(
             "ПО ОСИ ФАРВАТЕРА",
         ]
         has_explicit_line = any(keyword in text for keyword in line_keywords)
+        if not has_explicit_line and len(coords) >= 3 and _explicit_area_groups(body):
+            geometry = "polygon"
 
         # Polygon by keywords
         # English: "AREA BOUNDED", "AREA BOUNDED BY"
