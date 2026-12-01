@@ -49,6 +49,9 @@
   "properties": {
     "parent_id": "PRIP WEST 85/26",
     "group_index": 1,
+    "invalid_geometries": [
+      "Area 1: invalid Polygon before repair: Self-intersection[82.6148671089312 71.8419834102994]"
+    ],
     "dtg": "2026-08-04T03:57:12.574048+00:00",
     "raw_dtg": "ПРИП ЗАПАД 85/26 КНИГА 2111 КАРСКОЕ МОРЕ РЕКА ЕНИСЕЙ \r\nKARA SEA. REKA YENISEY. BOOK RUS 2111",
     "year": 2026,
@@ -60,7 +63,8 @@
     "cancel_date": null,
     "valid_from": "2026-08-04T03:57:12.574048+00:00",
     "valid_until": "2026-08-22T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

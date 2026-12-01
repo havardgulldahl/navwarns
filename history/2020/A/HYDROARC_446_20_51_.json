@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 446/20(51): omitted coordinate 16-35-08N 22-55-24W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nCAPE VERDE.\nDNC 01.\nVESSEL SANK IN VICINITY OF\nPONTA DO DINO (16-35-08N 22-55-24W)\nON 08 FEB. 15 PERSONS ON BOARD.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
     "cancel_date": "2020-02-10T01:53:00+00:00",
     "valid_from": "2020-02-08T19:24:00+00:00",
     "valid_until": "2020-02-10T01:53:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 463/20"
+    "cancelled_by": "HYDROARC 463/20",
+    "corrections": []
   }
 }

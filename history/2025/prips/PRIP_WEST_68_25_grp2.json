@@ -49,6 +49,9 @@
   "properties": {
     "parent_id": "PRIP WEST 68/25",
     "group_index": 2,
+    "invalid_geometries": [
+      "Area 2: invalid Polygon before repair: Self-intersection[85.9537350419388 69.4992997956017]"
+    ],
     "dtg": null,
     "raw_dtg": "ПРИП ЗАПАД 68/25 КАРТА 15392\r\nКАРСКОЕ МОРЕ РЕКА ЕНИСЕЙ",
     "year": 2025,
@@ -60,7 +63,8 @@
     "cancel_date": "2025-10-01T00:00:00+00:00",
     "valid_from": "2025-09-24T00:00:00+00:00",
     "valid_until": "2025-10-01T00:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

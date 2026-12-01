@@ -11,6 +11,24 @@
   "properties": {
     "parent_id": "PRIP ARKHANGELSK 4/26",
     "group_index": 2,
+    "invalid_geometries": [
+      "PRIP ARKHANGELSK 4/26: omitted coordinate 1.64-35-22.3N 040-30-05.0E (lat:invalid_format)",
+      "PRIP ARKHANGELSK 4/26: omitted coordinate 2.64-35-20.9N 040-29-47.5E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "1.64-35-22.3N 040-30-05.0E",
+        "message": "lat:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "2.64-35-20.9N 040-29-47.5E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2026-08-05T03:52:37.428379+00:00",
     "raw_dtg": "ПРИП АРХАНГЕЛЬСК 4/26 карта 19030",
     "year": 2026,
@@ -21,8 +39,9 @@
     "body": "ПРИП АРХАНГЕЛЬСК 4 КАРТA 19030\nПОРТ АРХАНГЕЛЬСК\nВИРТУАЛЬНЫЕ СНО СПЕЦИАЛЬНОГО НАЗНАЧЕНИЯ \nВВЕДЕНЫ В ДЕЙСТВИЕ\n1.64-35-22.3С 040-30-05.0В\n2.64-35-20.9С 040-29-47.5В=\n141000 МСК ГС-",
     "cancel_date": null,
     "valid_from": "2026-08-05T03:52:37.428379+00:00",
-    "valid_until": "2026-08-22T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "valid_until": null,
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

@@ -57,12 +57,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "GERMAN NAV WARN 334/26: invalid Polygon before repair: Self-intersection[13.0916666666667 54.6833333333333]"
+    ],
     "radius_nm": null,
     "body": "[Western Baltic] GERMAN NAV WARN 334/26\nWESTERN BALTIC. BIGHT OF MECKLENBURG.\nFROM 07. JUN 0600 TIL 08. JUN 1800\nIN THE AREA OF\n54-44N 013-01E\n54-44N 013-10E\n54-38N 013-01E\n54-38N 013-10E\nDRONES AND DIVERS WILL BE DEPLOYED.\nFISHING, ANCHORING AND CIVIL DIVING IN THIS AREA IS HAZARDOUS.\nMARINERS ARE REQUESTED TO PAY ATTENTION TO THE SIGNALS OF MINESWEEPERS\nAND TO STAY CLEAR AT LEAST 1000M.",
     "cancel_date": null,
     "valid_from": "2026-06-02T06:47:00+00:00",
     "valid_until": "2026-06-08T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

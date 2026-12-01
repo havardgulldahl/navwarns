@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1843/23(24): omitted coordinate 92-00.00N 050-47.25W (lat:degrees_out_of_range)"
+    ],
     "radius_nm": null,
     "body": "WESTERN NORTH ATLANTIC.\nBRAZIL.\nDNC 01.\n1. PAU CAVADO LIGHT 92-00.00N 050-47.25W DAMAGED.\n2. CANCEL THIS MSG 150250Z FEB 24.",
     "cancel_date": "2023-08-29T03:21:00+00:00",
     "valid_from": "2023-08-19T04:54:00+00:00",
     "valid_until": "2023-08-29T03:21:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1930/23"
+    "cancelled_by": "HYDROARC 1930/23",
+    "corrections": []
   }
 }

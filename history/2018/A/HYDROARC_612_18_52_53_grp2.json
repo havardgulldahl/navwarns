@@ -17,6 +17,17 @@
   "properties": {
     "parent_id": "HYDROARC 612/18(52,53)",
     "group_index": 2,
+    "invalid_geometries": [
+      "HYDROARC 612/18(52,53): omitted coordinate 30.6N 002-24.5E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "30.6N 002-24.5E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2018-02-21T13:06:00",
     "raw_dtg": "211306Z FEB 18",
     "year": 2018,
@@ -28,7 +39,8 @@
     "cancel_date": "2018-04-17T04:49:00+00:00",
     "valid_from": "2018-02-21T13:06:00+00:00",
     "valid_until": "2018-04-17T04:49:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1215/18"
+    "cancelled_by": "HYDROARC 1215/18",
+    "cancellations": [],
+    "corrections": []
   }
 }

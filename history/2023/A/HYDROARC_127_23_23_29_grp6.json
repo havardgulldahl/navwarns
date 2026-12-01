@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 127/23(23,29)",
     "group_index": 6,
+    "invalid_geometries": [
+      "HYDROARC 127/23(23,29): omitted coordinate 70-11.40S 56-02.40W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-11.40S 56-02.40W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2023-01-15T17:47:00",
     "raw_dtg": "151747Z JAN 23",
     "year": 2023,
@@ -22,7 +33,8 @@
     "cancel_date": "2023-01-16T17:37:00+00:00",
     "valid_from": "2023-01-15T17:47:00+00:00",
     "valid_until": "2023-01-16T17:37:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

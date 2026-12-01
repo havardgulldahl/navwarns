@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 264/19(24): omitted coordinate 16-26.1S 39-03.8W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-EAST COAST.\nDNC 01.\nCHART 24190.\n1. PORTO SEGURO LIGHT 16-26.1S 39-03.8W UNLIT,\n   UNTIL 24 JUL.\n2. CANCEL THIS MSG 25 JUL 19.",
     "cancel_date": "2019-01-29T10:02:00+00:00",
     "valid_from": "2019-01-25T23:56:00+00:00",
     "valid_until": "2019-01-29T10:02:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 286/19"
+    "cancelled_by": "HYDROARC 286/19",
+    "corrections": []
   }
 }

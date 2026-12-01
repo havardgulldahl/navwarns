@@ -21,12 +21,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1084/22(57): omitted coordinate 26-38.1S 14-55.7E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN SOUTH ATLANTIC.\nSOUTH AFRICA.\nDNC 01.\nTEN METER S/V ELEANOR, WHITE HULL, TWO PERSONS\nON BOARD, UNREPORTED CAPE TOWN (33-56.0S 018-25.0E)\nTO LUDERITZ, NAMBIA (26-38.1S 14-55.7E).\nLAST KNOWN POSITION 29-14.4S 015-30.1E ON 15 APR.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC CAPE TOWN,\nPHONE: 272 1938 3300,\nE-MAIL: MRCC.CT@SAMSA.ORG.ZA,\nMARITIMERADIO@IXMAIL.CO.ZA.",
     "cancel_date": "2022-04-17T10:41:00+00:00",
     "valid_from": "2022-04-17T09:26:00+00:00",
     "valid_until": "2022-04-17T10:41:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1085/22"
+    "cancelled_by": "HYDROARC 1085/22",
+    "corrections": []
   }
 }

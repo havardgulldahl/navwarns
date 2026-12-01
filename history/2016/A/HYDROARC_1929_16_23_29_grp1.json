@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 1929/16(23,29)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 1929/16(23,29): omitted coordinate 541-1S 043-05W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "541-1S 043-05W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2016-07-30T14:10:00",
     "raw_dtg": "301410Z JUL 16",
     "year": 2016,
@@ -22,7 +33,10 @@
     "cancel_date": "2016-07-31T19:15:00+00:00",
     "valid_from": "2016-07-30T14:10:00+00:00",
     "valid_until": "2016-07-31T19:15:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1937/16"
+    "cancelled_by": "HYDROARC 1937/16",
+    "cancellations": [
+      "1922/16"
+    ],
+    "corrections": []
   }
 }

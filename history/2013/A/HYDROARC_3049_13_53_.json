@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3049/13(53): omitted coordinate 37-58.2N 12-03.4E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "TYRRHENIAN SEA.\nSICILY.\nVESSEL IN NEED OF ASSISTANCE VICINITY MARETTIMO ISLAND\n(37-58.2N 12-03.4E) AT 291205Z NOV. VESSELS\nIN VICINITY REQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO MRCC ROME,\nINMARSAT-C: 424744220, PHONE: 39 065 908 4527,\nFAX: 3906 592 2737, E-MAIL: ITMRCC@MIT.GOV.IT.",
     "cancel_date": "2013-12-01T08:21:00+00:00",
     "valid_from": "2013-11-29T13:27:00+00:00",
     "valid_until": "2013-12-01T08:21:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3079/13"
+    "cancelled_by": "HYDROARC 3079/13",
+    "corrections": []
   }
 }

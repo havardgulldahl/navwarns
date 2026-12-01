@@ -2,10 +2,30 @@
   "type": "Feature",
   "id": "NAVAREA XIX 57/22#grp1",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      12.825,
-      68.64166666666667
+      [
+        [
+          12.825,
+          68.64166666666667
+        ],
+        [
+          17.213333333333335,
+          70.09166666666667
+        ],
+        [
+          13.92,
+          71.24666666666667
+        ],
+        [
+          9.505,
+          69.885
+        ],
+        [
+          12.825,
+          68.64166666666667
+        ]
+      ]
     ]
   },
   "properties": {
@@ -22,7 +42,8 @@
     "cancel_date": "2022-05-13T03:00:00+00:00",
     "valid_from": "2022-05-07T22:06:00+00:00",
     "valid_until": "2022-05-13T03:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

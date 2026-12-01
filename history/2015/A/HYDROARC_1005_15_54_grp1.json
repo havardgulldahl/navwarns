@@ -53,6 +53,9 @@
   "properties": {
     "parent_id": "HYDROARC 1005/15(54)",
     "group_index": 1,
+    "invalid_geometries": [
+      "Area 1: invalid Polygon before repair: Self-intersection[25.9635802469136 38.4006172839506]"
+    ],
     "dtg": "2015-04-25T19:43:00",
     "raw_dtg": "251943Z APR 15",
     "year": 2015,
@@ -64,7 +67,8 @@
     "cancel_date": "2015-04-30T21:00:00+00:00",
     "valid_from": "2015-04-25T19:43:00+00:00",
     "valid_until": "2015-04-30T21:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

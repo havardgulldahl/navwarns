@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2161/20(51): omitted coordinate 28-26N 16-20W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nCANARY ISLANDS.\nDNC 01.\nNAVTEX STATION LAS PALMAS (I) 28-26N 16-20W\nOFF AIR.",
     "cancel_date": "2020-07-07T22:47:00+00:00",
     "valid_from": "2020-07-07T17:09:00+00:00",
     "valid_until": "2020-07-07T22:47:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2164/20"
+    "cancelled_by": "HYDROARC 2164/20",
+    "corrections": []
   }
 }

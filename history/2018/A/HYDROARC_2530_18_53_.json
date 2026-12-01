@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2530/18(53): omitted coordinate 37-15N 15-18E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "IONIAN SEA.\nSICILY.\nDNC 09.\nVESSEL, 54 PERSONS ON BOARD, REQUESTING ASSISTANCE\nIN VICINITY OF AUGUSTA (37-15N 15-18E).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC ROME,\nINMARSAT-C: 424744220,\nPHONE: 3906 5908 4527, 3906 5908 4409,\nFAX: 390 6592 2737, 3906 5908 4793,\nE-MAIL: ITMRCC@MIT.GOV.IT.",
     "cancel_date": "2018-08-24T10:54:00+00:00",
     "valid_from": "2018-08-06T20:12:00+00:00",
     "valid_until": "2018-08-24T10:54:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2707/18"
+    "cancelled_by": "HYDROARC 2707/18",
+    "corrections": []
   }
 }

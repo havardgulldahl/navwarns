@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 117/22(11): omitted coordinate 26-18.2N 96-14.0W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "GULF OF MEXICO.\nTEXAS.\nDNC 15.\nDISTRESS SIGNAL RECEIVED ON 406 MHZ FROM\nF/V DORADA CRUZ IN 26-18.2N 96-14.0W\nAT 130335Z JAN.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO RCC NEW ORLEANS,\nPHONE: 855 485 3727,\nFAX: 504 589 2148,\nE-MAIL: D8COMMANDCENTER@USCG.MIL.",
     "cancel_date": "2022-01-28T14:17:00+00:00",
     "valid_from": "2022-01-13T04:14:00+00:00",
     "valid_until": "2022-01-28T14:17:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 272/22"
+    "cancelled_by": "HYDROARC 272/22",
+    "corrections": []
   }
 }

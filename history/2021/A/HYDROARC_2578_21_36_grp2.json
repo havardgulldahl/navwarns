@@ -17,6 +17,17 @@
   "properties": {
     "parent_id": "HYDROARC 2578/21(36)",
     "group_index": 2,
+    "invalid_geometries": [
+      "HYDROARC 2578/21(36): omitted coordinate 49.00.8N 007-55.6W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "49.00.8N 007-55.6W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2021-10-19T05:45:00",
     "raw_dtg": "190545Z OCT 21",
     "year": 2021,
@@ -28,7 +39,10 @@
     "cancel_date": "2021-10-20T02:59:00+00:00",
     "valid_from": "2021-10-19T05:45:00+00:00",
     "valid_until": "2021-10-20T02:59:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2585/21"
+    "cancelled_by": "HYDROARC 2585/21",
+    "cancellations": [
+      "2562/21"
+    ],
+    "corrections": []
   }
 }

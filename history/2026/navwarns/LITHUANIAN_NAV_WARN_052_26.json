@@ -13,12 +13,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "LITHUANIAN NAV WARN 052/26: omitted coordinate 55-43.66N 21-04.32E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "[South-eastern Baltic] LITHUANIAN NAV WARN 052/26\nLITHUANIAN NAVIGATIONAL WARNING 052\nSOUTH-EASTERN BALTIC\nAPPROACHES TO PORT KLAIPEDA – BUOY „3A“\nTHE STARBOARD HAND LIGHT-BUOY „3A“ (0005.2) 55-43.66N 21-04.32E,\nOPERATIONAL.",
     "cancel_date": null,
     "valid_from": "2026-06-29T12:34:00+00:00",
     "valid_until": "2026-07-29T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

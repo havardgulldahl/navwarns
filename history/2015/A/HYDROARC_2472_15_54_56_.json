@@ -15,12 +15,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2472/15(54,56): omitted coordinate 35-08N 35-04E (lon:invalid_format)",
+      "HYDROARC 2472/15(54,56): omitted coordinate 35-08N 35-27E (lon:invalid_format)",
+      "HYDROARC 2472/15(54,56): omitted coordinate 34-49N 35-27E (lon:invalid_format)",
+      "HYDROARC 2472/15(54,56): omitted coordinate 34-49N 35-04E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nHAZARDOUS OPERATIONS.\nDNC 10.\n1. HAZARDOUS OPERATIONS 0500Z TO 1500Z DAILY\n   05 THRU 07 OCT IN AREA BOUND BY\n   35-08N 35-04E, 35-08N 35-27E,\n   34-49N 35-27E, 34-49N 35-04E.\n2. CANCEL THIS MSG 071600Z OCT 15.",
     "cancel_date": "2015-10-07T16:00:00+00:00",
     "valid_from": "2015-10-02T23:51:00+00:00",
     "valid_until": "2015-10-07T16:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

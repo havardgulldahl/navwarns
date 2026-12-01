@@ -19,12 +19,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "NAVAREA XIX 111/22: omitted coordinate 19.3N 06.6E (lat:invalid_format; lon:invalid_format)",
+      "NAVAREA XIX 111/22: omitted coordinate 36.2N 59.7E (lat:invalid_format; lon:invalid_format)",
+      "NAVAREA XIX 111/22: omitted coordinate 39.3N 37.3E (lat:invalid_format; lon:invalid_format)",
+      "NAVAREA XIX 111/22: omitted coordinate 09.4N 34.8E (lat:invalid_format; lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": " NAVAREA XIX 111/22\n NORWEGIAN SEA.\n 1. ROCKET LAUNCHING SCHEDULED FROM ANDOYA SPACE OPERATIONS CENTER 0800 TO 1200 UTC\n FROM 15.AUG TO 21.AUG 22. \n\n TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING AREA :\n\n A. 67–19.3N 016–06.6E\n B. 70–36.2N 013–59.7E\n C. 70–39.3N 012–37.3E\n D. 70–09.4N 012–34.8E\n E. 69-15.6N 015-57.6E\n\n 2. ANDOYA SPACE OPERATIONS CENTER CAN BE REACHED ON TEL 0047 76144426 OR VHF CHANNELS 14 AND 16. ",
     "cancel_date": "2022-08-16T10:59:00+00:00",
     "valid_from": "2022-08-15T22:01:00+00:00",
     "valid_until": "2022-08-16T10:59:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

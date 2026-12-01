@@ -15,12 +15,21 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2127/20(55): omitted coordinate 44-25.4N 28-42.5E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-29.5N 28-55.5E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-25.0N 29-01.2E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-19.7N 29-00.8E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-14.5N 28-57.9E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-13.1N 28-56.3E (lon:invalid_format)",
+      "HYDROARC 2127/20(55): omitted coordinate 44-22.0N 28-42.4E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "BLACK SEA.\nROMANIA.\nDNC 10.\n1. HAZARDOUS OPERATIONS IN PROGRESS UNTIL 032100Z,\n   060500Z TO 062100Z AND 0500Z TO 1100Z DAILY\n   07 AND 08 JUL IN AREA BOUND BY\n   44-25.4N 28-42.5E, 44-29.5N 28-55.5E,\n   44-25.0N 29-01.2E, 44-19.7N 29-00.8E,\n   44-14.5N 28-57.9E, 44-13.1N 28-56.3E,\n   44-22.0N 28-42.4E.\n2. CANCEL THIS MSG 081200Z JUL 20.",
     "cancel_date": "2020-07-08T12:00:00+00:00",
     "valid_from": "2020-07-03T13:55:00+00:00",
     "valid_until": "2020-07-08T12:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

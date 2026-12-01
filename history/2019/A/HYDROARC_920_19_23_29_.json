@@ -15,12 +15,18 @@
     "category": "navigation",
     "title": "Ice and Icebergs",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 920/19(23,29): omitted coordinate 059-29S 51-59W (lon:invalid_format)",
+      "HYDROARC 920/19(23,29): omitted coordinate 062-31S 58-28W (lon:invalid_format)",
+      "HYDROARC 920/19(23,29): omitted coordinate 064-53S 59-34W (lon:invalid_format)",
+      "HYDROARC 920/19(23,29): omitted coordinate 066-32S 59-12W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WEDDELL SEA.\nSCOTIA SEA.\nBRANSFIELD STRAIT.\nANTARCTICA.\nDNC 07, DNC 29.\n1. ICEBERGS REPORTED IN:\n   A. B09F, 059-29S 51-59W.\n   B. A57A, 062-31S 58-28W.\n   C. A68B, 064-53S 59-34W.\n   D. A68A, 066-32S 59-12W.\n2. CANCEL THIS MSG 231547Z MAR 19.",
     "cancel_date": "2019-03-23T15:47:00+00:00",
     "valid_from": "2019-03-22T15:47:00+00:00",
     "valid_until": "2019-03-23T15:47:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

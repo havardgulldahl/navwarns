@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 119/18(42)",
     "group_index": 3,
+    "invalid_geometries": [
+      "HYDROARC 119/18(42): omitted coordinate 77-21.5N 68-04.3E (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "77-21.5N 68-04.3E",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2018-06-13T13:30:00",
     "raw_dtg": "131330Z JUN 18",
     "year": 2018,
@@ -22,7 +33,8 @@
     "cancel_date": "2018-06-16T13:30:00+00:00",
     "valid_from": "2018-06-13T13:30:00+00:00",
     "valid_until": "2018-06-16T13:30:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

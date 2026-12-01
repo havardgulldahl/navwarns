@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 915/14(24): omitted coordinate 23-00.9S 42-55.2W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "BRAZIL-SOUTH COAST.\nCHART 24160\nILHAS MARICAS LIGHT 23-00.9S 42-55.2W UNLIT.",
     "cancel_date": "2014-06-07T06:44:00+00:00",
     "valid_from": "2014-04-04T06:30:00+00:00",
     "valid_until": "2014-06-07T06:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1421/14"
+    "cancelled_by": "HYDROARC 1421/14",
+    "corrections": []
   }
 }

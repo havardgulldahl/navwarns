@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3691/17(36): omitted coordinate 53-49.0N 03-33.7W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "IRISH SEA.\nENGLAND.\nDNC 20.\nCHART 36025.\nFOG SIGNAL AT PLATFORM DP3, 53-49.0N 03-33.7W\nUNRELIABLE.",
     "cancel_date": "2017-12-27T16:48:00+00:00",
     "valid_from": "2017-11-15T20:35:00+00:00",
     "valid_until": "2017-12-27T16:48:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 4205/17"
+    "cancelled_by": "HYDROARC 4205/17",
+    "corrections": []
   }
 }

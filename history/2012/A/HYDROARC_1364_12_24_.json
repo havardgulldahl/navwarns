@@ -147,12 +147,15 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 1364/12(24): invalid Polygon before repair: Ring Self-intersection[-36.2766666666667 -13.015]"
+    ],
     "radius_nm": null,
     "body": "BRAZIL-EAST COAST.\n1. SEISMIC SURVEY IN PROGRESS UNTIL 27 JUN BY\n   M/V HARRIER EXPLORER TOWING 6.5 MILE LONG CABLES\n   IN AREA BOUND BY\n   13-34.6S 038-35.5W, 13-00.8S 038-02.8W,\n   13-00.9S 036-16.6W, 13-31.8S 036-22.6W,\n   16-00.0S 036-19.5W, 16-00.4S 037-43.9W,\n   15-27.5S 038-15.3W, 14-44.9S 038-35.5W,\n   13-34.6S 038-35.5W, 13-00.8S 037-30.0W,\n   14-00.0S 037-30.0W, 14-00.0S 037-00.0W,\n   16-00.0S 037-00.0W, 16-00.0S 036-19.5W,\n   14-00.0S 037-00.0W, 13-00.9S 036-16.6W.\n   EIGHT MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 28 JUN.",
     "cancel_date": "2012-06-23T14:35:00+00:00",
     "valid_from": "2012-06-23T12:49:00+00:00",
     "valid_until": "2012-06-23T14:35:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1368/12"
+    "cancelled_by": "HYDROARC 1368/12",
+    "corrections": []
   }
 }

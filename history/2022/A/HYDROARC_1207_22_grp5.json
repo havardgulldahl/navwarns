@@ -57,6 +57,9 @@
   "properties": {
     "parent_id": "HYDROARC 1207/22",
     "group_index": 5,
+    "invalid_geometries": [
+      "Area 5: invalid Polygon before repair: Self-intersection[-56.3663894043125 56.4616770106853]"
+    ],
     "dtg": "2022-05-03T19:58:00",
     "raw_dtg": "031958Z MAY 22",
     "year": 2022,
@@ -68,7 +71,8 @@
     "cancel_date": "2022-05-03T20:57:00+00:00",
     "valid_from": "2022-05-03T19:58:00+00:00",
     "valid_until": "2022-05-03T20:57:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

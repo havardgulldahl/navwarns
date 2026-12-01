@@ -1,0 +1,57 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 79/19#grp1",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          3.9166666666666665,
+          67.41666666666667
+        ],
+        [
+          5.5,
+          66.8
+        ],
+        [
+          4.166666666666667,
+          66.03333333333333
+        ],
+        [
+          1.8166666666666667,
+          66.9
+        ],
+        [
+          3.9166666666666665,
+          67.41666666666667
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "parent_id": "NAVAREA XIX 79/19",
+    "group_index": 1,
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "71-30.0N 003.0-00E",
+        "message": "lon:invalid_format"
+      }
+    ],
+    "dtg": "2019-08-10T08:01:00",
+    "raw_dtg": "",
+    "year": 2019,
+    "inforce_warnings": [],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "body": " NAVAREA XIX 79/19\nNORWEGIAN SEA \nMISSILE AND ARTILLERY FIRINGS\n14 TO 17 AUG DAILY FROM 0300 TO 1900 UTC IN AREAS\n\nA. \n67-25.0N - 003-55.0E \n66-48.0N - 005-30.0E \n66-02.0N - 004-10.0E \n66-54.0N - 001-49.0E\n\nB. \n70-32.0N - 013-10.0E \n71-31.0N - 013-42.0E \n70-59.0N - 016-26.0E \n70-16.0N - 014-59.0E\n\nC. \n72-00.0N - 003-00.0E \n72-00.0N - 005-30.0E \n71-30.0N - 005-30.0E \n71-30.0N - 003.0-00E\n\nD. \n73-42.0N - 011-50.0E \n73-55.0N - 013-40.0E \n73-01.0N - 014-59.0E \n72-49.0N - 013-09.0E\n\n",
+    "cancel_date": "2019-08-18T04:21:00+00:00",
+    "valid_from": "2019-08-10T08:01:00+00:00",
+    "valid_until": "2019-08-18T04:21:00+00:00",
+    "cancelled_by": "NAVAREA XIX 82/19",
+    "cancellations": [],
+    "corrections": []
+  }
+}

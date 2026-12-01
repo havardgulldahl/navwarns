@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1900/18(25): omitted coordinate 15-26N 61-22W (lon:invalid_format)",
+      "HYDROARC 1900/18(25): omitted coordinate 16-44N 62-11W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN CARIBBEAN SEA.\nDOMINICA.\nDNC 14.\n35 FOOT VESSEL KETO 2, WHITE AND BLUE HULL, TWO\nPERSONS ON BOARD, OVERDUE DOMINICA (15-26N 61-22W)\nTO MONTSERRAT (16-44N 62-11W). VESSELS IN VICINITY\nREQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO MRCC FORT DE FRANCE,\nINMARSAT-C: 422799024, TELEX: 42912008,\nPHONE: 5965 9670 9292, FAX: 5965 9663 2450,\nE-MAIL: ANTILLES@MRCCFR.EU.",
     "cancel_date": "2018-06-29T15:27:00+00:00",
     "valid_from": "2018-06-14T12:19:00+00:00",
     "valid_until": "2018-06-29T15:27:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2120/18"
+    "cancelled_by": "HYDROARC 2120/18",
+    "corrections": []
   }
 }

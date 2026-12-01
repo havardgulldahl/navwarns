@@ -21,12 +21,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 153/18(38): omitted coordinate 072-47N 56-09W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "BAFFIN BAY.\nGREENLAND.\nDNC 28.\nS/V FREDOYA, SIX PERSONS ON BOARD, UNREPORTED\nUPERNAVIK (072-47N 56-09W). LAST KNOWN POSITION\nIN 70-55N 053-39W AT 141200Z JUL. VESSELS IN\nVICINITY REQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO AASIAAT RADIO,\nE-MAIL: OYR@TELEPOST.GL.",
     "cancel_date": "2018-08-03T15:50:00+00:00",
     "valid_from": "2018-07-14T19:35:00+00:00",
     "valid_until": "2018-08-03T15:50:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 169/18"
+    "cancelled_by": "HYDROARC 169/18",
+    "corrections": []
   }
 }

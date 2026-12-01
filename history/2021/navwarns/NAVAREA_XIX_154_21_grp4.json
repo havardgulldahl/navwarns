@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "NAVAREA XIX 154/21",
     "group_index": 4,
+    "invalid_geometries": [
+      "NAVAREA XIX 154/21: omitted coordinate 26.4N 016-00.0E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "26.4N 016-00.0E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2021-11-28T13:16:00",
     "raw_dtg": "",
     "year": 2021,
@@ -22,7 +33,8 @@
     "cancel_date": "2021-12-01T11:38:00+00:00",
     "valid_from": "2021-11-28T13:16:00+00:00",
     "valid_until": "2021-12-01T11:38:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 156/21"
+    "cancelled_by": "NAVAREA XIX 156/21",
+    "cancellations": [],
+    "corrections": []
   }
 }

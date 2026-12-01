@@ -21,12 +21,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 110/10: omitted coordinate 30-20N 085-68W (lon:minutes_out_of_range)"
+    ],
     "radius_nm": null,
     "body": "FLORIDA TO MEXICO.\n42 FOOT S/V TRUE COMPANION, WHITE HULL,\nUNREPORTED PANAMA CITY (30-20N 085-68W)\nTO CANCUN (21-10N 086-50W). VESSELS IN\nVICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE. REPORTS\nTO RCC NEW ORLEANS, TELEX: 701801,\nPHONE: 504 589 6225, FAX: 504 589 2148.",
     "cancel_date": "2010-03-06T10:26:00+00:00",
     "valid_from": "2010-01-18T07:32:00+00:00",
     "valid_until": "2010-03-06T10:26:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 401/10"
+    "cancelled_by": "HYDROARC 401/10",
+    "corrections": []
   }
 }

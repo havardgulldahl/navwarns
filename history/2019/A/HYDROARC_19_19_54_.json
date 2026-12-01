@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 19/19(54): omitted coordinate 34-49.0N 33-36.2E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS-SOUTH COAST.\nDNC 10.\nCHART 54440.\nCAPE KITI LIGHT 34-49.0N 33-36.2E UNLIT.",
     "cancel_date": "2019-01-04T17:12:00+00:00",
     "valid_from": "2019-01-02T20:12:00+00:00",
     "valid_until": "2019-01-04T17:12:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 34/19"
+    "cancelled_by": "HYDROARC 34/19",
+    "corrections": []
   }
 }

@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 850/18(24): omitted coordinate 20-18.6S 40-16.9W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTHEAST COAST.\nDNC 01.\nCHART 24170.\n1. ILHA DO BOI LIGHT 20-18.6S 40-16.9W\n   UNLIT UNTIL 06 SEP.\n2. CANCEL THIS MSG 07 SEP 18.",
     "cancel_date": "2018-03-16T19:33:00+00:00",
     "valid_from": "2018-03-10T03:40:00+00:00",
     "valid_until": "2018-03-16T19:33:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 921/18"
+    "cancelled_by": "HYDROARC 921/18",
+    "corrections": []
   }
 }

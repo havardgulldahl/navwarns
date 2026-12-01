@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2124/18(24): omitted coordinate 01-11.0S 45-16.0W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-NORTH COAST.\nDNC 01.\nCHART 24270.\nDANGEROUS WRECK IN 01-11.0S 45-16.0W.",
     "cancel_date": "2018-08-02T06:21:00+00:00",
     "valid_from": "2018-06-29T18:57:00+00:00",
     "valid_until": "2018-08-02T06:21:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2496/18"
+    "cancelled_by": "HYDROARC 2496/18",
+    "corrections": []
   }
 }

@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3381/19(24): omitted coordinate 22-46S 41-48W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTHEAST COAST.\nDNC 01.\nVESSEL UNREPORTED. LAST KNOWN POSITION\nIN VICINITY 22-46S 41-48W ON 03 NOV.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
     "cancel_date": "2019-11-04T18:02:00+00:00",
     "valid_from": "2019-11-03T15:39:00+00:00",
     "valid_until": "2019-11-04T18:02:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3399/19"
+    "cancelled_by": "HYDROARC 3399/19",
+    "corrections": []
   }
 }

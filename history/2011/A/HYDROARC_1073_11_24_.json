@@ -37,12 +37,15 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 1073/11(24): omitted coordinate 24-01-80S 042-21.32W (lat:seconds_out_of_range)"
+    ],
     "radius_nm": null,
     "body": "BRAZIL-SOUTH COAST.\n1. SEISMIC SURVEY IN PROGRESS UNTIL 070259Z JUL\n   BY M/V RAMFORM SOVEREING TOWING 14\n   8100 METER LONG CABLES IN AREA BOUND BY\n   24-41.53S 041-50.80W, 25-07.12S 042-58.12W,\n   24-01.80S 043-28.43W, 24-01-80S 042-21.32W.\n   SIX MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 070359Z JUL.",
     "cancel_date": "2011-07-07T03:59:00+00:00",
     "valid_from": "2011-06-29T05:13:00+00:00",
     "valid_until": "2011-07-07T03:59:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

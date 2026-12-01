@@ -53,6 +53,9 @@
   "properties": {
     "parent_id": "HYDROARC 2656/21(55)",
     "group_index": 1,
+    "invalid_geometries": [
+      "Area 1: invalid Polygon before repair: Self-intersection[31.6826023391813 45.6673976608187]"
+    ],
     "dtg": "2021-10-28T18:39:00",
     "raw_dtg": "281839Z OCT 21",
     "year": 2021,
@@ -64,7 +67,8 @@
     "cancel_date": "2021-10-29T14:44:00+00:00",
     "valid_from": "2021-10-28T18:39:00+00:00",
     "valid_until": "2021-10-29T14:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2676/21"
+    "cancelled_by": "HYDROARC 2676/21",
+    "cancellations": [],
+    "corrections": []
   }
 }

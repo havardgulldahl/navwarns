@@ -15,12 +15,15 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 41/14(42): omitted coordinate 74-40N 33-30E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "ARCTIC.\nBARENTS SEA.\nSEISMIC SURVEY IN PROGRESS UNTIL FURTHER NOTICE\nBY M/V RAMFORM EXPLORER TOWING TEN\n7050 METER LONG CABLES IN AREA BETWEEN\n73-40N 74-40N AND 33-30E 37-00E.\nSIX MILE BERTH REQUESTED.",
     "cancel_date": "2014-05-29T15:10:00+00:00",
     "valid_from": "2014-04-29T19:09:00+00:00",
     "valid_until": "2014-05-29T15:10:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 61/14"
+    "cancelled_by": "HYDROARC 61/14",
+    "corrections": []
   }
 }

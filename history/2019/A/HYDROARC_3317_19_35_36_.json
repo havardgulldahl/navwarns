@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3317/19(35,36): omitted coordinate 49-11.0N 12-43.2W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nDNC 19.\n1. ODAS BUOY K1 ADRIFT IN VICINITY\n   49-11.0N 12-43.2W AT 291000Z OCT.\n2. CANCEL THIS MSG 011108Z NOV 19.",
     "cancel_date": "2019-10-31T12:48:00+00:00",
     "valid_from": "2019-10-29T11:08:00+00:00",
     "valid_until": "2019-10-31T12:48:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3336/19"
+    "cancelled_by": "HYDROARC 3336/19",
+    "corrections": []
   }
 }

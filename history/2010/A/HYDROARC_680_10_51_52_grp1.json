@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 680/10(51,52)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 680/10(51,52): omitted coordinate 36-01.3N 007.41.0W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "36-01.3N 007.41.0W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2010-04-19T17:08:00",
     "raw_dtg": "191708Z APR 10",
     "year": 2010,
@@ -22,7 +33,8 @@
     "cancel_date": "2010-05-05T16:47:00+00:00",
     "valid_from": "2010-04-19T17:08:00+00:00",
     "valid_until": "2010-05-05T16:47:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 788/10"
+    "cancelled_by": "HYDROARC 788/10",
+    "cancellations": [],
+    "corrections": []
   }
 }

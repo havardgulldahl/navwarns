@@ -61,6 +61,9 @@
   "properties": {
     "parent_id": "HYDROARC 2938/20(24)",
     "group_index": 26,
+    "invalid_geometries": [
+      "Area 26: invalid Polygon before repair: Self-intersection[-40.8256015891988 -22.8846119822269]"
+    ],
     "dtg": "2020-09-27T13:06:00",
     "raw_dtg": "271306Z SEP 20",
     "year": 2020,
@@ -72,7 +75,8 @@
     "cancel_date": "2020-10-11T12:30:00+00:00",
     "valid_from": "2020-09-27T13:06:00+00:00",
     "valid_until": "2020-10-11T12:30:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

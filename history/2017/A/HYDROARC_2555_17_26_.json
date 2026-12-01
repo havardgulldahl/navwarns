@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2555/17(26): omitted coordinate 31-00N 77-00W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN NORTH ATLANTIC.\nDNC 15, DNC 16.\n36 FOOT VESSEL, WHITE HULL, ONE PERSON ON BOARD,\nCAPSIZED AND ADRIFT IN VICINITY 31-00N 77-00W.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE. REPORTS TO RCC MIAMI,\nPHONE: 305 415 6800, E-MAIL: RCCMIAMI@USCG.MIL.",
     "cancel_date": "2017-09-08T10:40:00+00:00",
     "valid_from": "2017-08-22T16:51:00+00:00",
     "valid_until": "2017-09-08T10:40:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2759/17"
+    "cancelled_by": "HYDROARC 2759/17",
+    "corrections": []
   }
 }

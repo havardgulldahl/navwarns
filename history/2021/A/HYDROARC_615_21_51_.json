@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 615/21(51): omitted coordinate 29-22.5N 10-10.7W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nMOROCCO.\nDNC 01.\nSIDI IFNI LIGHT 29-22.5N 10-10.7W UNLIT.",
     "cancel_date": "2021-03-16T14:03:00+00:00",
     "valid_from": "2021-03-03T14:23:00+00:00",
     "valid_until": "2021-03-16T14:03:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 745/21"
+    "cancelled_by": "HYDROARC 745/21",
+    "corrections": []
   }
 }

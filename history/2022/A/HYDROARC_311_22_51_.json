@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 311/22(51): omitted coordinate 12-40N 17-31W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nSENEGAL.\nDNC 01.\nTUG IBHAYI, EIGHT PERSONS ON BOARD,\nADRIFT IN 12-40N 17-31W AT 301400Z JAN.\nTHREE PERSONS REQUIRING MEDICAL ASSISTANCE.\nVESSELS IN VICINITY ABLE TO PROVIDE MEDICAL\nASSISTANCE REQUESTED TO ASSIST IF POSSIBLE.\nREPORTS TO MRCC DAKAR,\nPHONE: 2213 3826 5001,\nFAX: 2213 3826 5000,\nE-MAIL: MARINENAT@ORANGE.SN.",
     "cancel_date": "2022-02-18T13:39:00+00:00",
     "valid_from": "2022-01-31T16:20:00+00:00",
     "valid_until": "2022-02-18T13:39:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 475/22"
+    "cancelled_by": "HYDROARC 475/22",
+    "corrections": []
   }
 }

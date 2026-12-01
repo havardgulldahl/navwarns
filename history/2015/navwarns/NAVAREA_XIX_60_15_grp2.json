@@ -49,6 +49,9 @@
   "properties": {
     "parent_id": "NAVAREA XIX 60/15",
     "group_index": 2,
+    "invalid_geometries": [
+      "Area 2: invalid Polygon before repair: Self-intersection[24.8083333333333 73.8]"
+    ],
     "dtg": "2015-06-23T20:15:00",
     "raw_dtg": "",
     "year": 2015,
@@ -60,7 +63,8 @@
     "cancel_date": "2015-06-27T19:23:00+00:00",
     "valid_from": "2015-06-23T20:15:00+00:00",
     "valid_until": "2015-06-27T19:23:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

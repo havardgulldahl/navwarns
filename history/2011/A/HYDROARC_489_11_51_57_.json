@@ -15,12 +15,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 489/11(51,57): omitted coordinate 01-14N 00-21W (lon:invalid_format)",
+      "HYDROARC 489/11(51,57): omitted coordinate 00-33S 00-33W (lon:invalid_format)",
+      "HYDROARC 489/11(51,57): omitted coordinate 01-08N 15-35W (lon:invalid_format)",
+      "HYDROARC 489/11(51,57): omitted coordinate 02-55N 15-23W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "GULF OF GUINEA.\nROCKETS.\n1. HAZARDOUS OPERATIONS 29 MAR THRU 29 APR\n   COMMENCING DAILY 2059Z TO 0045Z\n   IN AREA BOUND BY\n   01-14N 00-21W, 00-33S 00-33W,\n   01-08N 15-35W, 02-55N 15-23W.\n2. CANCEL THIS MSG 300145Z APR.",
     "cancel_date": "2011-04-22T23:44:00+00:00",
     "valid_from": "2011-03-24T13:27:00+00:00",
     "valid_until": "2011-04-22T23:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 685/11"
+    "cancelled_by": "HYDROARC 685/11",
+    "corrections": []
   }
 }

@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2190/17(51): omitted coordinate 28-02-28N 15-23-05W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nCANARY ISLANDS.\nDNC 01.\nCHART 51347.\nLIGHTED PLATFORM ESTABLISHED IN\n28-02-28N 15-23-05W.",
     "cancel_date": "2017-09-14T13:06:00+00:00",
     "valid_from": "2017-07-14T16:08:00+00:00",
     "valid_until": "2017-09-14T13:06:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2850/17"
+    "cancelled_by": "HYDROARC 2850/17",
+    "corrections": []
   }
 }

@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 346/19(24): omitted coordinate 27-17.8S 48-21.4W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTH COAST.\nDNC 01.\nCHART 24120.\n1. ILHA DO ARVOREDO LIGHT 27-17.8S 48-21.4W UNLIT.\n2. CANCEL THIS MSG 02 AUG 19.",
     "cancel_date": "2019-02-03T15:50:00+00:00",
     "valid_from": "2019-02-02T11:12:00+00:00",
     "valid_until": "2019-02-03T15:50:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 354/19"
+    "cancelled_by": "HYDROARC 354/19",
+    "corrections": []
   }
 }

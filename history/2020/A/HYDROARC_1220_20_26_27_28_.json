@@ -15,12 +15,17 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1220/20(26,27,28): omitted coordinate 16-22N 86-33W (lon:invalid_format)",
+      "HYDROARC 1220/20(26,27,28): omitted coordinate 19-17N 81-23W (lon:invalid_format)",
+      "HYDROARC 1220/20(26,27,28): omitted coordinate 18-16N 78-22W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN CARIBBEAN SEA.\nHONDURAS TO CAYMAN ISLANDS.\nHONDURAS TO JAMAICA.\nDNC 14, DNC 15.\nS/V FRIENDSHIP AND S/V JOSIE, SIX PERSONS ON BOARD\nEACH VESSEL, OVERDUE FROM ROATAN (16-22N 86-33W) TO\nGRAND CAYMAN (19-17N 81-23W) OR JAMAICA (18-16N 78-22W).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE. REPORTS TO RCC MIAMI,\nPHONE: 305 415 6800,\nE-MAIL: RCCMIAMI@USCG.MIL.",
     "cancel_date": "2020-04-24T13:23:00+00:00",
     "valid_from": "2020-04-04T05:12:00+00:00",
     "valid_until": "2020-04-24T13:23:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1409/20"
+    "cancelled_by": "HYDROARC 1409/20",
+    "corrections": []
   }
 }

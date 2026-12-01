@@ -2,10 +2,30 @@
   "type": "Feature",
   "id": "NAVAREA XIX 87/20#grp1",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      12.3,
-      69.0
+      [
+        [
+          12.3,
+          69.0
+        ],
+        [
+          16.258333333333333,
+          70.28333333333333
+        ],
+        [
+          13.908333333333333,
+          72.325
+        ],
+        [
+          6.616666666666667,
+          69.28333333333333
+        ],
+        [
+          12.3,
+          69.0
+        ]
+      ]
     ]
   },
   "properties": {
@@ -22,7 +42,8 @@
     "cancel_date": "2020-09-08T02:01:00+00:00",
     "valid_from": "2020-08-27T14:20:00+00:00",
     "valid_until": "2020-09-08T02:01:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 91/20"
+    "cancelled_by": "NAVAREA XIX 91/20",
+    "cancellations": [],
+    "corrections": []
   }
 }

@@ -15,12 +15,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1438/21(54): omitted coordinate 35-40N 35-00E (lon:invalid_format)",
+      "HYDROARC 1438/21(54): omitted coordinate 35-40N 35-20E (lon:invalid_format)",
+      "HYDROARC 1438/21(54): omitted coordinate 34-40N 35-36E (lon:invalid_format)",
+      "HYDROARC 1438/21(54): omitted coordinate 34-43N 34-40E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nSYRIA.\nDNC 10.\n1. HAZARDOUS OPERATIONS 0100Z TO 2100Z DAILY\n   01, 04, 07, 08, 11 THRU 13, 15, 21, 22, 24,\n   AND 29 JUN IN AREA BOUND BY\n   35-40N 35-00E, 35-40N 35-20E,\n   34-40N 35-36E, 34-43N 34-40E.\n2. CANCEL THIS MSG 292200Z JUN 21.",
     "cancel_date": "2021-06-29T22:00:00+00:00",
     "valid_from": "2021-05-28T14:09:00+00:00",
     "valid_until": "2021-06-29T22:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

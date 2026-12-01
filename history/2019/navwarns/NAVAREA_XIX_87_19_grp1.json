@@ -61,6 +61,18 @@
   "properties": {
     "parent_id": "NAVAREA XIX 87/19",
     "group_index": 1,
+    "invalid_geometries": [
+      "NAVAREA XIX 87/19: omitted coordinate 64-60.00N 010-00.00E (lat:minutes_out_of_range)",
+      "Area 1: invalid Polygon before repair: Self-intersection[9.0301979013163 65.7534542268604]"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "64-60.00N 010-00.00E",
+        "message": "lat:minutes_out_of_range"
+      }
+    ],
     "dtg": "2019-08-25T03:54:00",
     "raw_dtg": "",
     "year": 2019,
@@ -72,7 +84,8 @@
     "cancel_date": "2019-09-01T10:49:00+00:00",
     "valid_from": "2019-08-25T03:54:00+00:00",
     "valid_until": "2019-09-01T10:49:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

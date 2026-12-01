@@ -21,6 +21,38 @@
   "properties": {
     "parent_id": "HYDROARC 2022/15(52,53)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 2022/15(52,53): omitted coordinate 38.09.0N 009-17.4E (lat:invalid_format)",
+      "HYDROARC 2022/15(52,53): omitted coordinate 38.07.6N 008-59.2E (lat:invalid_format)",
+      "HYDROARC 2022/15(52,53): omitted coordinate 38.05.3N 008-41.1E (lat:invalid_format)",
+      "HYDROARC 2022/15(52,53): omitted coordinate 38.02.1N 008-07.1E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "38.09.0N 009-17.4E",
+        "message": "lat:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "38.07.6N 008-59.2E",
+        "message": "lat:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "38.05.3N 008-41.1E",
+        "message": "lat:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "38.02.1N 008-07.1E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2015-08-18T14:04:00",
     "raw_dtg": "181404Z AUG 15",
     "year": 2015,
@@ -32,7 +64,8 @@
     "cancel_date": "2015-11-11T12:47:00+00:00",
     "valid_from": "2015-08-18T14:04:00+00:00",
     "valid_until": "2015-11-11T12:47:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2764/15"
+    "cancelled_by": "HYDROARC 2764/15",
+    "cancellations": [],
+    "corrections": []
   }
 }

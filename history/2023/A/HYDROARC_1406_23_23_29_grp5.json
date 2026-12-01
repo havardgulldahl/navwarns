@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 1406/23(23,29)",
     "group_index": 5,
+    "invalid_geometries": [
+      "HYDROARC 1406/23(23,29): omitted coordinate 70,52-20.40S 052-20.40W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70,52-20.40S 052-20.40W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2023-06-23T15:07:00",
     "raw_dtg": "231507Z JUN 23",
     "year": 2023,
@@ -22,7 +33,8 @@
     "cancel_date": "2023-06-24T15:02:00+00:00",
     "valid_from": "2023-06-23T15:07:00+00:00",
     "valid_until": "2023-06-24T15:02:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

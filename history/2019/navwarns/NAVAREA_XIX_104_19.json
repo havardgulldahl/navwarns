@@ -2,7 +2,7 @@
   "type": "Feature",
   "id": "NAVAREA XIX 104/19",
   "geometry": {
-    "type": "LineString",
+    "type": "MultiPoint",
     "coordinates": [
       [
         7.65,
@@ -34,13 +34,16 @@
     "hazard_type": "general",
     "category": "other",
     "title": "General Warning",
-    "geometry_kind": "linestring",
+    "geometry_kind": "multipoint",
+    "invalid_geometries": [
+      "NAVAREA XIX 104/19: omitted coordinate 65-04.6N 36.4E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": " \nNAVAREA XIX 104/19\n1.RIGLIST CORRECT AT 251830 UTC SEPT 2019\nNORWEGIAN SEA: NORTH OF 65N. EAST OF 5W\n\n65-44.4N - 007-39.0E DEEPSEA STAVANGER\n65-39.4N - 007-38.5E DEEPSEA NORDKAPP\n65-25.5N - 007-08.2E TRANSOCEAN ARCTIC\n65-12.2N - 006-22.6E DEEPSEA BERGEN\n65-04.6N - 006 36.4E TRANSOCEAN ENCOURAGE\nNOTES:\nA. RIGS ARE PROTECTED BY A 500 METER SAFETY ZONE\nB. FOR RIGS LOCATED SOUTH OF 65N. REFER TO NAVAREA I WARNINGS OR VISIT WWW.UKHO.GOV.UK/RNW\n2.CANCEL NAVAREA XIX 99/19",
     "cancel_date": "2019-10-01T07:32:00+00:00",
     "valid_from": "2019-09-25T16:58:00+00:00",
     "valid_until": "2019-10-01T07:32:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

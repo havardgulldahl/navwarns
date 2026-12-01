@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3902/19(24): omitted coordinate 26-18.07S 39-43.27W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nDNC 01.\nS/V SOVEREIGN REQUESTING ASSISTANCE IN\n26-18.07S 39-43.27W ON 18 DEC.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
     "cancel_date": "2019-12-20T10:35:00+00:00",
     "valid_from": "2019-12-19T13:39:00+00:00",
     "valid_until": "2019-12-20T10:35:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3912/19"
+    "cancelled_by": "HYDROARC 3912/19",
+    "corrections": []
   }
 }

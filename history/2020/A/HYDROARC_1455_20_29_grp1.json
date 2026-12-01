@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 1455/20(29)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 1455/20(29): omitted coordinate 60-25S 51-05W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "60-25S 51-05W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2020-04-28T15:06:00",
     "raw_dtg": "281506Z APR 20",
     "year": 2020,
@@ -22,7 +33,10 @@
     "cancel_date": "2020-04-29T15:06:00+00:00",
     "valid_from": "2020-04-28T15:06:00+00:00",
     "valid_until": "2020-04-29T15:06:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [
+      "1454/20"
+    ],
+    "corrections": []
   }
 }

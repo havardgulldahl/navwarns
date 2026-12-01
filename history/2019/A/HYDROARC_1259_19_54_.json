@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1259/19(54): omitted coordinate 37-06.7N 24-30.3E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "AEGEAN SEA.\nDNC 09.\nCHART 54320.\nAKRA SPATHI LIGHT 37-06.7N 24-30.3E UNLIT.",
     "cancel_date": "2020-05-01T11:44:00+00:00",
     "valid_from": "2019-04-23T21:06:00+00:00",
     "valid_until": "2020-05-01T11:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1494/20"
+    "cancelled_by": "HYDROARC 1494/20",
+    "corrections": []
   }
 }

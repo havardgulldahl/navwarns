@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3302/19(24): omitted coordinate 23-09.08S 44-13.87W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTH COAST.\nDNC 01.\nTWO PERSONS MISSING FROM VESSEL IN VICINITY\nILHA GRANDE (23-09.08S 44-13.87W).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
     "cancel_date": "2019-10-29T08:56:00+00:00",
     "valid_from": "2019-10-28T15:20:00+00:00",
     "valid_until": "2019-10-29T08:56:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3313/19"
+    "cancelled_by": "HYDROARC 3313/19",
+    "corrections": []
   }
 }

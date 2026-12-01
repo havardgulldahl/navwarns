@@ -1,7 +1,37 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 41/15",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          15.495,
+          69.03
+        ],
+        [
+          14.533333333333333,
+          69.05833333333334
+        ],
+        [
+          14.533333333333333,
+          69.48333333333333
+        ],
+        [
+          15.758333333333333,
+          69.48333333333333
+        ],
+        [
+          15.826666666666666,
+          69.19333333333333
+        ],
+        [
+          15.495,
+          69.03
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2015-04-29T19:54:00",
     "raw_dtg": "",
@@ -12,13 +42,13 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": " NAVAREA XIX 41/15\n\nNORWEGIAN SEA\nANDOYA TEST CENTER WILL CONDUCT ROCKET FIRINGS FROM ANDOYA IN THE TIME PERIOD FROM 06 MAY TO 07 MAY 2015 BETWEEN 14:00 AND 23:00 LOCAL TIME. SEAGOING TRAFFIC ARE REQUESTED TO BE AWARE AND STAY OUT OF THE FOLLOWING DANGER AREA:\n\n1. N69 01,80 E015 29,70\n2. N69 03,50 E014 32,00\n3. N69 29,00 E014 32,00\n4. N69 29,00 E015 45,50\n5. N69 11,60 E015 49,60\n6. N69 01,80 E015 29,70  \n",
     "cancel_date": "2015-05-06T20:31:00+00:00",
     "valid_from": "2015-04-29T19:54:00+00:00",
     "valid_until": "2015-05-06T20:31:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 43/15"
+    "cancelled_by": "NAVAREA XIX 43/15",
+    "corrections": []
   }
 }

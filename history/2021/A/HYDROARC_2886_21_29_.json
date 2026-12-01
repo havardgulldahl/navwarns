@@ -15,12 +15,20 @@
     "category": "navigation",
     "title": "Ice and Icebergs",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2886/21(29): omitted coordinate 63-50S 50-53W (lon:invalid_format)",
+      "HYDROARC 2886/21(29): omitted coordinate 67-14S 60-17W (lon:invalid_format)",
+      "HYDROARC 2886/21(29): omitted coordinate 67-00S 59-32W (lon:invalid_format)",
+      "HYDROARC 2886/21(29): omitted coordinate 66-47S 58-34W (lon:invalid_format)",
+      "HYDROARC 2886/21(29): omitted coordinate 67-24S 60-08W (lon:invalid_format)",
+      "HYDROARC 2886/21(29): omitted coordinate 70-33S 59-58W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WEDDELL SEA.\nANTARCTICA.\nDNC 29.\n1. ICEBERGS REPORTED IN:\n   A. A63, 63-50S 50-53W.\n   B. A64, 67-14S 60-17W.\n   C. A69A, 67-00S 59-32W.\n   D. A69B, 66-47S 58-34W.\n   E. A70, 67-24S 60-08W.\n   F. A76C, 70-33S 59-58W.\n2. CANCEL THIS MSG 251630Z NOV 21.",
     "cancel_date": "2021-11-25T16:30:00+00:00",
     "valid_from": "2021-11-24T20:18:00+00:00",
     "valid_until": "2021-11-25T16:30:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

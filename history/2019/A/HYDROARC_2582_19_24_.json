@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2582/19(24): omitted coordinate 11-42.43N 70-12.59W (lon:invalid_format)",
+      "HYDROARC 2582/19(24): omitted coordinate 12-30.75N 69-58.12W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "CARIBBEAN SEA.\nARUBA.\nVENEZUELA.\nDNC 14.\n11 METER, S/V ASTIPALEA, WHITE HULL WITH BLUE STRIPE,\nTWO PERSONS ONBOARD, OVERDUE\nPUNTA FIJO (11-42.43N 70-12.59W) TO\nARUBA (12-30.75N 69-58.12W).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC GRIS NEZ,\nTELEX: 42130680,\nPHONE: 333 2187 2187,\nFAX: 333 2187 7855,\nE-MAIL: GRIS-NEZ@MRCCFR.EU.",
     "cancel_date": "2019-09-06T12:38:00+00:00",
     "valid_from": "2019-08-24T09:24:00+00:00",
     "valid_until": "2019-09-06T12:38:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2723/19"
+    "cancelled_by": "HYDROARC 2723/19",
+    "corrections": []
   }
 }

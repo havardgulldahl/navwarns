@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3439/16(54): omitted coordinate 45-32N 12-37E (lon:invalid_format)",
+      "HYDROARC 3439/16(54): omitted coordinate 45-41N 13-08E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "ADRIATIC SEA.\nITALY.\nDNC 09.\n11 METER S/V MIA, WHITE HULL, ONE PERSON ON BOARD, UNREPORTED JESOLO (45-32N 12-37E) TO LIGNANO SABBIADORO\n(45-41N 13-08E).VESSELS IN VICINITY REQUESTED TO KEEP A SHARPLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC ROME,\nINMARSAT-C: 424744220,\nPHONE: 3906 5924 145, 3906 5908 4409,\nFAX: 390 6592 2737, 3906 5908 4793,\nE-MAIL: ITMRCC@MIT.GOV.IT.",
     "cancel_date": "2017-01-04T13:54:00+00:00",
     "valid_from": "2016-12-20T12:17:00+00:00",
     "valid_until": "2017-01-04T13:54:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 37/17"
+    "cancelled_by": "HYDROARC 37/17",
+    "corrections": []
   }
 }

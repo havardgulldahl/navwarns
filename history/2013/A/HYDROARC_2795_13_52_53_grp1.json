@@ -57,6 +57,9 @@
   "properties": {
     "parent_id": "HYDROARC 2795/13(52,53)",
     "group_index": 1,
+    "invalid_geometries": [
+      "Area 1: invalid Polygon before repair: Ring Self-intersection[9.85666666666667 38.2866666666667]"
+    ],
     "dtg": "2013-11-06T13:09:00",
     "raw_dtg": "061309Z NOV 13",
     "year": 2013,
@@ -68,7 +71,10 @@
     "cancel_date": "2013-11-26T00:00:00+00:00",
     "valid_from": "2013-11-06T13:09:00+00:00",
     "valid_until": "2013-11-26T00:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [
+      "845/10"
+    ],
+    "corrections": []
   }
 }

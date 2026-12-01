@@ -21,12 +21,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3167/21(37): omitted coordinate 54-24.2N 00239.6E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "NORTH SEA.\nENGLAND.\nDNC 20.\nALL NAVIGATIONAL AIDS AT PLATFORMS INOPERATIVE.\nA. 44/23-KELVIN 53-02.0N 002-13.1E.\nB. KATY 54-24.2N 00239.6E.",
     "cancel_date": "2022-01-24T09:49:00+00:00",
     "valid_from": "2021-12-26T18:36:00+00:00",
     "valid_until": "2022-01-24T09:49:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 221/22"
+    "cancelled_by": "HYDROARC 221/22",
+    "corrections": []
   }
 }

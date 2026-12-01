@@ -2,23 +2,29 @@
   "type": "Feature",
   "id": "NAVAREA XIX 105/23#grp2",
   "geometry": {
-    "type": "LineString",
+    "type": "Polygon",
     "coordinates": [
       [
-        15.0,
-        74.0
-      ],
-      [
-        21.7,
-        74.0
-      ],
-      [
-        21.7,
-        73.0
-      ],
-      [
-        15.0,
-        73.0
+        [
+          15.0,
+          74.0
+        ],
+        [
+          21.7,
+          74.0
+        ],
+        [
+          21.7,
+          73.0
+        ],
+        [
+          15.0,
+          73.0
+        ],
+        [
+          15.0,
+          74.0
+        ]
       ]
     ]
   },
@@ -36,7 +42,10 @@
     "cancel_date": "2023-08-15T16:49:00+00:00",
     "valid_from": "2023-08-11T09:45:00+00:00",
     "valid_until": "2023-08-15T16:49:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 108/23"
+    "cancelled_by": "NAVAREA XIX 108/23",
+    "cancellations": [
+      "NAVAREA XIX 100/23"
+    ],
+    "corrections": []
   }
 }

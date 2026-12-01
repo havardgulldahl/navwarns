@@ -15,12 +15,19 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2229/19(55): omitted coordinate 45-52.31N 30-13.91E (lon:invalid_format)",
+      "HYDROARC 2229/19(55): omitted coordinate 44-56.36N 31-18.29E (lon:invalid_format)",
+      "HYDROARC 2229/19(55): omitted coordinate 44-37.28N 30-28.63E (lon:invalid_format)",
+      "HYDROARC 2229/19(55): omitted coordinate 45-14.47N 30-14.95E (lon:invalid_format)",
+      "HYDROARC 2229/19(55): omitted coordinate 45-42.25N 29-56.56E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "BLACK SEA.\nUKRAINE.\nDNC 10.\n1. GUNNERY EXERCISES 232100Z TO 251500Z JUL\n   IN AREA BOUND BY\n   45-52.31N 30-13.91E, 44-56.36N 31-18.29E,\n   44-37.28N 30-28.63E, 45-14.47N 30-14.95E,\n   45-42.25N 29-56.56E.\n2. CANCEL THIS MSG 251600Z JUL 19.",
     "cancel_date": "2019-07-25T16:00:00+00:00",
     "valid_from": "2019-07-22T11:58:00+00:00",
     "valid_until": "2019-07-25T16:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

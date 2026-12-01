@@ -35,6 +35,17 @@
   "properties": {
     "parent_id": "HYDROARC 2257/17(54)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 2257/17(54): omitted coordinate 39-46.44N 024-18-80E (lon:seconds_out_of_range)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "39-46.44N 024-18-80E",
+        "message": "lon:seconds_out_of_range"
+      }
+    ],
     "dtg": "2017-07-20T13:03:00",
     "raw_dtg": "201303Z JUL 17",
     "year": 2017,
@@ -46,7 +57,10 @@
     "cancel_date": "2017-07-24T00:00:00+00:00",
     "valid_from": "2017-07-20T13:03:00+00:00",
     "valid_until": "2017-07-24T00:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [
+      "2221/17"
+    ],
+    "corrections": []
   }
 }

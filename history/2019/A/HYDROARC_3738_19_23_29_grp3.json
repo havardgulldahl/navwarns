@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 3738/19(23,29)",
     "group_index": 3,
+    "invalid_geometries": [
+      "HYDROARC 3738/19(23,29): omitted coordinate 64-43S 55-56W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "64-43S 55-56W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2019-12-05T18:02:00",
     "raw_dtg": "051802Z DEC 19",
     "year": 2019,
@@ -22,7 +33,8 @@
     "cancel_date": "2019-12-06T18:02:00+00:00",
     "valid_from": "2019-12-05T18:02:00+00:00",
     "valid_until": "2019-12-06T18:02:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

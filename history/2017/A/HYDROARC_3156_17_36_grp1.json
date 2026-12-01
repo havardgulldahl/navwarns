@@ -17,6 +17,17 @@
   "properties": {
     "parent_id": "HYDROARC 3156/17(36)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 3156/17(36): omitted coordinate 47.35-5N 016-27.9W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "47.35-5N 016-27.9W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2017-10-04T14:34:00",
     "raw_dtg": "041434Z OCT 17",
     "year": 2017,
@@ -28,7 +39,8 @@
     "cancel_date": "2017-10-20T17:24:00+00:00",
     "valid_from": "2017-10-04T14:34:00+00:00",
     "valid_until": "2017-10-20T17:24:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3380/17"
+    "cancelled_by": "HYDROARC 3380/17",
+    "cancellations": [],
+    "corrections": []
   }
 }

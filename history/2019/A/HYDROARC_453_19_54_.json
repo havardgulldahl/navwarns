@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 453/19(54): omitted coordinate 34-39.1N 33-01.5E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS.\nDNC 10.\nCHART 54440.\nNEW PORT NORTH BREAKWATER HEAD 34-39.1N 33-01.5E\nUNLIT.",
     "cancel_date": "2019-03-03T17:50:00+00:00",
     "valid_from": "2019-02-11T13:40:00+00:00",
     "valid_until": "2019-03-03T17:50:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 689/19"
+    "cancelled_by": "HYDROARC 689/19",
+    "corrections": []
   }
 }

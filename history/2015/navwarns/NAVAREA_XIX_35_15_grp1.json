@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "NAVAREA XIX 35/15",
     "group_index": 1,
+    "invalid_geometries": [
+      "NAVAREA XIX 35/15: omitted coordinate 70-35.2N 018.27.8E (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-35.2N 018.27.8E",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2015-04-19T19:57:00",
     "raw_dtg": "",
     "year": 2015,
@@ -22,7 +33,8 @@
     "cancel_date": "2015-04-20T19:54:00+00:00",
     "valid_from": "2015-04-19T19:57:00+00:00",
     "valid_until": "2015-04-20T19:54:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

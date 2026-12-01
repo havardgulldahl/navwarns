@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 34/20(57)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.895,
+      2.4101666666666666
+    ]
+  },
   "properties": {
     "dtg": "2020-01-04T11:23:00",
     "raw_dtg": "041123Z JAN 20",
@@ -20,7 +26,7 @@
     "cancel_date": "2020-01-24T14:11:00+00:00",
     "valid_from": "2020-01-04T11:23:00+00:00",
     "valid_until": "2020-01-24T14:11:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 242/20"
+    "cancelled_by": "HYDROARC 242/20",
+    "corrections": []
   }
 }

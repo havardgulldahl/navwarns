@@ -21,12 +21,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 192/16(38): omitted coordinate 69-13N 51-05W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "DAVIS STRAIT.\nGREENLAND-WEST COAST.\nDNC 28.\nM/V LE BOREAL, 385 PERSONS ON BOARD, OVERDUE\nTO EQI (69-13N 51-05W). LAST KNOWN POSITION\n69-13N 051-07W AT 290800Z AUG. VESSELS\nIN VICINITY REQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO AASIAAT RADIO.",
     "cancel_date": "2016-08-29T16:55:00+00:00",
     "valid_from": "2016-08-29T11:45:00+00:00",
     "valid_until": "2016-08-29T16:55:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 193/16"
+    "cancelled_by": "HYDROARC 193/16",
+    "corrections": []
   }
 }

@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "NAVAREA XIX 53/17",
     "group_index": 4,
+    "invalid_geometries": [
+      "NAVAREA XIX 53/17: omitted coordinate 65.33.0N 008-57.0E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "65.33.0N 008-57.0E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2017-06-08T10:32:00",
     "raw_dtg": "",
     "year": 2017,
@@ -22,7 +33,8 @@
     "cancel_date": "2017-06-17T07:54:00+00:00",
     "valid_from": "2017-06-08T10:32:00+00:00",
     "valid_until": "2017-06-17T07:54:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

@@ -21,6 +21,17 @@
   "properties": {
     "parent_id": "HYDROARC 1136/11(37,51)",
     "group_index": 2,
+    "invalid_geometries": [
+      "HYDROARC 1136/11(37,51): omitted coordinate 45.28.5N 008-56.0W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "45.28.5N 008-56.0W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2011-07-13T04:36:00",
     "raw_dtg": "130436Z JUL 11",
     "year": 2011,
@@ -32,7 +43,8 @@
     "cancel_date": "2011-08-03T04:23:00+00:00",
     "valid_from": "2011-07-13T04:36:00+00:00",
     "valid_until": "2011-08-03T04:23:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1228/11"
+    "cancelled_by": "HYDROARC 1228/11",
+    "cancellations": [],
+    "corrections": []
   }
 }

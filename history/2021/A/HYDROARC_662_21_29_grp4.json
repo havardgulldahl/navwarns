@@ -11,6 +11,38 @@
   "properties": {
     "parent_id": "HYDROARC 662/21(29)",
     "group_index": 4,
+    "invalid_geometries": [
+      "HYDROARC 662/21(29): omitted coordinate 72-29S 59-35W (lon:invalid_format)",
+      "HYDROARC 662/21(29): omitted coordinate 72-37S 59-35W (lon:invalid_format)",
+      "HYDROARC 662/21(29): omitted coordinate 69-31S 60-47W (lon:invalid_format)",
+      "HYDROARC 662/21(29): omitted coordinate 69-38S 60-22W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "72-29S 59-35W",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "72-37S 59-35W",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "69-31S 60-47W",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "69-38S 60-22W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2021-03-06T15:42:00",
     "raw_dtg": "061542Z MAR 21",
     "year": 2021,
@@ -22,7 +54,8 @@
     "cancel_date": "2021-03-07T15:42:00+00:00",
     "valid_from": "2021-03-06T15:42:00+00:00",
     "valid_until": "2021-03-07T15:42:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

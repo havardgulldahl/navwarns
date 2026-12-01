@@ -1,0 +1,53 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 100/23#grp1",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.0,
+          75.0
+        ],
+        [
+          13.416666666666666,
+          75.0
+        ],
+        [
+          13.416666666666666,
+          75.75
+        ],
+        [
+          20.0,
+          75.75
+        ],
+        [
+          20.0,
+          75.0
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "parent_id": "NAVAREA XIX 100/23",
+    "group_index": 1,
+    "geometry_inference": "disjoint_rectangles_from_unmarked_vertex_list",
+    "invalid_geometries": [
+      "Combined A-H boundary: Self-intersection[17.8571428571429 75]; split into A-D and E-H"
+    ],
+    "dtg": "2023-08-04T10:33:00",
+    "raw_dtg": "",
+    "year": 2023,
+    "inforce_warnings": [],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "body": " NAVAREA XIX 100/23\n NORWEGIAN SEA\n 1. ROCKET FIRING EXERCISES FROM 11 TO 15  AUG  DAILY\n FROM 0500 TO 1800 UTC IN AREAS  DANGEROUS TO NAVIGATION\n A 75-00N 020-00E \n B 75-00N 013-25E \n C 75-45N 013-25E \n D 75-45N 020-00E\n E 74-00N 015-00E \n F 74-00N 021-42E \n G 73-00N 021-42E \n H 73-00N 015-00E\n\n 2. CANCEL THIS WARNINGS 151830 UTC AUG 2023 \n\n\n\n  ",
+    "cancel_date": null,
+    "valid_from": "2023-08-04T10:33:00+00:00",
+    "valid_until": "2023-08-11T09:45:00+00:00",
+    "cancelled_by": "NAVAREA XIX 105/23",
+    "cancellations": [],
+    "corrections": []
+  }
+}

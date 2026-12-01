@@ -11,6 +11,38 @@
   "properties": {
     "parent_id": "PRIP WEST 234/25",
     "group_index": 6,
+    "invalid_geometries": [
+      "PRIP WEST 234/25: omitted coordinate 70-59-42.24N 41.07E (lon:invalid_format)",
+      "PRIP WEST 234/25: omitted coordinate 70-59-58.64N 43.57E (lon:invalid_format)",
+      "PRIP WEST 234/25: omitted coordinate 70-59-42.24N 41.07E (lon:invalid_format)",
+      "PRIP WEST 234/25: omitted coordinate 70-59-58.64N 43.57E (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-59-42.24N 41.07E",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-59-58.64N 43.57E",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-59-42.24N 41.07E",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-59-58.64N 43.57E",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2026-08-05T03:52:37.434020+00:00",
     "raw_dtg": "ПРИП ЗАПАД 234/25 КАРТА 13331\r\nКАРСКОЕ МОРЕ ОБСКАЯ ГУБА",
     "year": 2025,
@@ -22,7 +54,8 @@
     "cancel_date": null,
     "valid_from": "2026-08-05T03:52:37.434020+00:00",
     "valid_until": null,
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

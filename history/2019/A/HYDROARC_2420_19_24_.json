@@ -192,12 +192,15 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 2420/19(24): invalid Polygon before repair: Self-intersection[-40.2471975062042 -23.6912111857636]"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTHEAST COAST.\nDNC 01.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 15 AUG\n   BY M/V AMAZON WARRIOR TOWING 12 10000 METER\n   LONG CABLES IN AREA BOUND BY\n   20-50S 039-27W, 24-00S 040-20W,\n   23-47S 040-18W, 22-47S 039-32W,\n   22-50S 039-28W, 23-59S 040-20W,\n   22-46S 039-33W, 23-47S 040-19W,\n   23-58S 040-20W.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROLANT 2416/19.\n3. CANCEL THIS MSG 16 AUG 19.",
     "cancel_date": "2019-08-08T20:07:00+00:00",
     "valid_from": "2019-08-08T08:03:00+00:00",
     "valid_until": "2019-08-08T20:07:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2429/19"
+    "cancelled_by": "HYDROARC 2429/19",
+    "corrections": []
   }
 }

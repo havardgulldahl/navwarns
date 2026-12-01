@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2558/20(36): omitted coordinate 49-03.9N 10-18.8W (lon:invalid_format)",
+      "HYDROARC 2558/20(36): omitted coordinate 48-29.3N 10-37.8W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "CELTIC SEA.\nEASTERN NORTH ATLANTIC.\nDNC 19.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER\nNOTICE BY M/V RIDLEY THOMAS ALONG TRACKLINE JOINING\n49-03.9N 10-18.8W, 48-29.3N 10-37.8W.\nONE MILE BERTH REQUESTED.",
     "cancel_date": "2020-08-19T19:59:00+00:00",
     "valid_from": "2020-08-19T00:16:00+00:00",
     "valid_until": "2020-08-19T19:59:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2573/20"
+    "cancelled_by": "HYDROARC 2573/20",
+    "corrections": []
   }
 }

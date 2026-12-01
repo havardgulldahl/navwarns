@@ -15,12 +15,22 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1952/18(38): omitted coordinate 62-56N 23-21W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 62-49N 23-17W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 63-04N 22-13W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 62-56N 22-10W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 63-06N 21-09W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 63-00N 21-08W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 63-03N 20-37W (lon:invalid_format)",
+      "HYDROARC 1952/18(38): omitted coordinate 62-57N 20-40W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nICELAND.\nDNC 19.\nCABLE OPERATIONS IN PROGRESS UNTIL FURTHER\nNOTICE BY M/V LAYLA IN VICINITY OF TRACKLINE\nJOINING\n62-56N 23-21W, 62-49N 23-17W,\n63-04N 22-13W, 62-56N 22-10W,\n63-06N 21-09W, 63-00N 21-08W,\n63-03N 20-37W, 62-57N 20-40W.\nWIDE BERTH REQUESTED.",
     "cancel_date": "2018-06-22T00:10:00+00:00",
     "valid_from": "2018-06-17T22:47:00+00:00",
     "valid_until": "2018-06-22T00:10:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2018/18"
+    "cancelled_by": "HYDROARC 2018/18",
+    "corrections": []
   }
 }

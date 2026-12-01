@@ -17,6 +17,9 @@
   "properties": {
     "parent_id": "PRIP ARKHANGELSK 51/26",
     "group_index": 3,
+    "invalid_geometries": [
+      "Area 3: invalid Polygon before repair: Too few points in geometry component[42.2 66.5083333333333]"
+    ],
     "dtg": "2026-06-18T01:47:59.242513+00:00",
     "raw_dtg": "ПРИП АРХАНГЕЛЬСК 51/26 КАРТЫ 10100 91306\r\nБЕЛОЕ И БАРЕНЦЕВО МОРЯ",
     "year": 2026,
@@ -28,7 +31,8 @@
     "cancel_date": "2026-06-24T18:00:00+00:00",
     "valid_from": "2026-06-18T01:47:59.242513+00:00",
     "valid_until": "2026-06-24T18:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1566/11(15,38): omitted coordinate 61-59.4N 49-40.0W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "LABRADOR SEA.\nDAVIS STRAIT.\nGREENLAND-SOUTHWEST COAST.\nVESSEL, RED HULL, TWO PERSONS ON BOARD,\nUNREPORTED FROM PAAMIUT (61-59.4N 49-40.0W).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO AASIAAT RADIO.",
     "cancel_date": "2011-10-15T09:24:00+00:00",
     "valid_from": "2011-09-26T13:59:00+00:00",
     "valid_until": "2011-10-15T09:24:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1689/11"
+    "cancelled_by": "HYDROARC 1689/11",
+    "corrections": []
   }
 }

@@ -29,6 +29,17 @@
   "properties": {
     "parent_id": "HYDROARC 1326/16(54,56)",
     "group_index": 4,
+    "invalid_geometries": [
+      "HYDROARC 1326/16(54,56): omitted coordinate 36.01.8N 023-10.2E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "36.01.8N 023-10.2E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2016-06-01T14:26:00",
     "raw_dtg": "011426Z JUN 16",
     "year": 2016,
@@ -40,7 +51,8 @@
     "cancel_date": "2016-06-11T00:00:00+00:00",
     "valid_from": "2016-06-01T14:26:00+00:00",
     "valid_until": "2016-06-11T00:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

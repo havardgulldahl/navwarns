@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2557/17(38): omitted coordinate 64-10.30N 51-44-20W (lon:invalid_format)",
+      "HYDROARC 2557/17(38): omitted coordinate 64-26.10N 50-16.10W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "DAVIS STRAIT.\nGREENLAND-WEST COAST.\nDNC 19, DNC 28.\nTWO PERSONS MISSING BETWEEN NUUK (64-10.30N 51-44-20W)\nAND KAPISILLIT (64-26.10N 50-16.10W). VESSELS IN\nVICINITY REQUESTED TO KEEP A SHARP LOOKOUT, ASSIST\nIF POSSIBLE. REPORTS TO AASIAAT RADIO,\nE-MAIL: OYR@TELEPOST.GL.",
     "cancel_date": "2017-09-08T10:40:00+00:00",
     "valid_from": "2017-08-23T11:44:00+00:00",
     "valid_until": "2017-09-08T10:40:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2759/17"
+    "cancelled_by": "HYDROARC 2759/17",
+    "corrections": []
   }
 }

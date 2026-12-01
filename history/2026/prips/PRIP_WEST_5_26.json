@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "PRIP WEST 5/26",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      66.63166666666666,
+      77.14833333333333
+    ]
+  },
   "properties": {
     "dtg": "2026-03-24T01:31:43.871037+00:00",
     "raw_dtg": "ПРИП ЗАПАД 5/26 КАРТА 11167 КАРСКОЕ МОРЕ",
@@ -18,7 +24,7 @@
     "cancel_date": "2026-03-25T01:31:43.871037+00:00",
     "valid_from": "2026-03-24T01:31:43.871037+00:00",
     "valid_until": "2026-03-25T01:31:43.871037+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

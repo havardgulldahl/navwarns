@@ -15,12 +15,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 419/20(23,24): omitted coordinate 33-06S 29-24W (lon:invalid_format)",
+      "HYDROARC 419/20(23,24): omitted coordinate 33-09S 28-00W (lon:invalid_format)",
+      "HYDROARC 419/20(23,24): omitted coordinate 52-30S 28-00W (lon:invalid_format)",
+      "HYDROARC 419/20(23,24): omitted coordinate 52-27S 29-33W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nDNC 01.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   0300Z TO 0430Z DAILY 07 THRU 10 FEB\n   IN AREA BOUND BY\n   33-06S 29-24W, 33-09S 28-00W,\n   52-30S 28-00W, 52-27S 29-33W.\n2. CANCEL THIS MSG 100530Z FEB 20.",
     "cancel_date": "2020-02-10T05:30:00+00:00",
     "valid_from": "2020-02-06T16:41:00+00:00",
     "valid_until": "2020-02-10T05:30:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

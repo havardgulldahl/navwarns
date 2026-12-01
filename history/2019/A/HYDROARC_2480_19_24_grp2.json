@@ -49,6 +49,9 @@
   "properties": {
     "parent_id": "HYDROARC 2480/19(24)",
     "group_index": 2,
+    "invalid_geometries": [
+      "Area 2: invalid Polygon before repair: Self-intersection[-42.5250768531127 -24.5891507295568]"
+    ],
     "dtg": "2019-08-15T08:25:00",
     "raw_dtg": "150825Z AUG 19",
     "year": 2019,
@@ -60,7 +63,10 @@
     "cancel_date": "2019-08-22T21:17:00+00:00",
     "valid_from": "2019-08-15T08:25:00+00:00",
     "valid_until": "2019-08-22T21:17:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2559/19"
+    "cancelled_by": "HYDROARC 2559/19",
+    "cancellations": [
+      "2463/19"
+    ],
+    "corrections": []
   }
 }

@@ -11,6 +11,31 @@
   "properties": {
     "parent_id": "HYDROARC 1935/18(29,57)",
     "group_index": 4,
+    "invalid_geometries": [
+      "HYDROARC 1935/18(29,57): omitted coordinate 56-30S 05817W (lon:invalid_format)",
+      "HYDROARC 1935/18(29,57): omitted coordinate 49-01S 03825W (lon:invalid_format)",
+      "HYDROARC 1935/18(29,57): omitted coordinate 51-17S 03856W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "56-30S 05817W",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "49-01S 03825W",
+        "message": "lon:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "51-17S 03856W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2018-06-16T17:20:00",
     "raw_dtg": "161720Z JUN 18",
     "year": 2018,
@@ -22,7 +47,8 @@
     "cancel_date": "2018-06-17T17:05:00+00:00",
     "valid_from": "2018-06-16T17:20:00+00:00",
     "valid_until": "2018-06-17T17:05:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

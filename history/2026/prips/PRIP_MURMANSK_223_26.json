@@ -27,12 +27,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "PRIP MURMANSK 223/26: invalid Polygon before repair: Too few points in geometry component[31.6430555555556 69.6741666666667]"
+    ],
     "radius_nm": null,
     "body": "1. САДКОВЫЙ КОМПЛЕКС ВЫСТАВЛЕН РАЙОНЕ\n69-40-27.0С 031-38-35.0В\n69-42-16.5С 031-42-16.5В\nДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n69-40-27.0С 031-38-35.0В\nОБОРУДОВАН РЛП\n2. ОТМ 116/21 И ЭТОТ ПУНКТ=\n261000 МСК  ГС-",
     "cancel_date": null,
     "valid_from": "2026-06-27T01:36:46.508861+00:00",
-    "valid_until": "2026-08-22T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": []
   }
 }

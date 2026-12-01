@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "PRIP WEST 103/26",
     "group_index": 5,
+    "invalid_geometries": [
+      "PRIP WEST 103/26: omitted coordinate 71-17.40N 072-24.00.E (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "71-17.40N 072-24.00.E",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2026-08-13T08:15:36.649108+00:00",
     "raw_dtg": "ПРИП ЗАПАД 103/26 КАРТА 13331 КАРСКОЕ МОРЕ ОБСКАЯ ГУБА\r\nOBSKAYA GUBA. CHART RUS 13331.",
     "year": 2026,
@@ -22,7 +33,8 @@
     "cancel_date": null,
     "valid_from": "2026-08-13T08:15:36.649108+00:00",
     "valid_until": "2026-10-15T00:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

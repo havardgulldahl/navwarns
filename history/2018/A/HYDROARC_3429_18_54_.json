@@ -15,12 +15,15 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3429/18(54): omitted coordinate 34-22N 33-12E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS-SOUTH COAST.\nDNC 10.\n1. HAZARDOUS OPERATIONS 050700Z TO 051100Z NOV\n   IN AREA BETWEEN\n   34-32N 34-22N AND 33-12E 33-31E.\n2. CANCEL THIS MSG 051200Z NOV 18.",
     "cancel_date": "2018-11-05T12:00:00+00:00",
     "valid_from": "2018-11-04T23:14:00+00:00",
     "valid_until": "2018-11-05T12:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

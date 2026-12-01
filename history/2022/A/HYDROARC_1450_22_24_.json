@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1450/22(24): omitted coordinate 10-29.50S 36-23.20W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL.\nDNC 01.\n1. PEBA LIGHT 10-29.50S 36-23.20W UNLIT\n   UNTIL 01 DEC.\n2. CANCEL THIS MSG 020001Z DEC 22.",
     "cancel_date": "2022-09-24T01:53:00+00:00",
     "valid_from": "2022-06-04T04:07:00+00:00",
     "valid_until": "2022-09-24T01:53:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2414/22"
+    "cancelled_by": "HYDROARC 2414/22",
+    "corrections": []
   }
 }

@@ -2,23 +2,29 @@
   "type": "Feature",
   "id": "NAVAREA XIX 65/21",
   "geometry": {
-    "type": "LineString",
+    "type": "Polygon",
     "coordinates": [
       [
-        19.583333333333332,
-        74.16666666666667
-      ],
-      [
-        21.533333333333335,
-        74.16666666666667
-      ],
-      [
-        27.166666666666668,
-        72.0
-      ],
-      [
-        25.166666666666668,
-        72.0
+        [
+          19.583333333333332,
+          74.16666666666667
+        ],
+        [
+          21.533333333333335,
+          74.16666666666667
+        ],
+        [
+          27.166666666666668,
+          72.0
+        ],
+        [
+          25.166666666666668,
+          72.0
+        ],
+        [
+          19.583333333333332,
+          74.16666666666667
+        ]
       ]
     ]
   },
@@ -32,13 +38,13 @@
     "hazard_type": "general",
     "category": "other",
     "title": "General Warning",
-    "geometry_kind": "linestring",
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": " NAVAREA XIX 65/21\n RUSSIAN ARMED FORCES CONDUCTING ARTILLERY SHOOTING IN \n HAZARDOUS AREA 2 TO 6 JUNE DAILY FROM 0500 TO 1900 UTC IN AREA \n 74-10.0N 019-35.0E \n 74-10.0N 021-32.0E \n 72-00.0N 027-10.0E \n 72-00.0N 025-10.0E ",
     "cancel_date": "2021-06-06T21:37:00+00:00",
     "valid_from": "2021-06-01T16:49:00+00:00",
     "valid_until": "2021-06-06T21:37:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 69/21"
+    "cancelled_by": "NAVAREA XIX 69/21",
+    "corrections": []
   }
 }

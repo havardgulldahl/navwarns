@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1119/19(54): omitted coordinate 37-12N 23-05E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "AEGEAN SEA.\nDNC 09.\n1. TORPEDO EXERCISES 091800Z TO 100300Z AND\n   101800Z TO 110300Z APR IN AREA BETWEEN\n   36-55N 37-12N AND 23-05E 023-20E.\n2. CANCEL THIS MSG 110400Z APR 19.",
     "cancel_date": "2019-04-11T04:00:00+00:00",
     "valid_from": "2019-04-09T15:16:00+00:00",
     "valid_until": "2019-04-11T04:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

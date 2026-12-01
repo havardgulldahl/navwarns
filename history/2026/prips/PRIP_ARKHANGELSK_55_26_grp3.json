@@ -17,6 +17,9 @@
   "properties": {
     "parent_id": "PRIP ARKHANGELSK 55/26",
     "group_index": 3,
+    "invalid_geometries": [
+      "Area 3: invalid Polygon before repair: Too few points in geometry component[42.3166666666667 66.5083333333333]"
+    ],
     "dtg": "2026-06-24T01:36:06.245393+00:00",
     "raw_dtg": "ПРИП АРХАНГЕЛЬСК 55/26 КАРТЫ 12005 12006 12007\r\nБЕЛОЕ МОРЕ",
     "year": 2026,
@@ -28,7 +31,8 @@
     "cancel_date": "2026-07-01T18:00:00+00:00",
     "valid_from": "2026-06-24T01:36:06.245393+00:00",
     "valid_until": "2026-07-01T18:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

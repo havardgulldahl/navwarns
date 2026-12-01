@@ -13,12 +13,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "NAVAREA XIX 18/15: omitted coordinate 76-30N 22-00E (lon:invalid_format)",
+      "NAVAREA XIX 18/15: omitted coordinate 75-20N 24-40E (lon:invalid_format)",
+      "NAVAREA XIX 18/15: omitted coordinate 74-50N 21-40E (lon:invalid_format)",
+      "NAVAREA XIX 18/15: omitted coordinate 75-50N 18-40E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": " NAVAREA XIX 18/15\nBARENTS SEA\n1. ROCKET LAUNCHING SCHEDULED 1100 TO 1130 UTC 27 AND 28 FEB.\nAREA DANGEROUS TO NAVIGATION BOUNDED BY:\n   A. 76-30N 22-00E \n   B. 75-20N 24-40E \n   C. 74-50N 21-40E \n   D. 75-50N 18-40E\nVESSELS TO REMAIN CLEAR OF THIS AREA.\n2. CANCEL THIS WARNINGS 281230 UTC FEB 2015. ",
     "cancel_date": "2015-02-28T13:36:00+00:00",
     "valid_from": "2015-02-25T17:19:00+00:00",
     "valid_until": "2015-02-28T13:36:00+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "corrections": []
   }
 }

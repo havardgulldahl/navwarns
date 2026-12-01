@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 3159/18(54,56): omitted coordinate 34-28.18N 34-33.98E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS-SOUTHEAST COAST.\nDNC 10.\nSEARCH AND RESCUE OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA WITHIN FIVE MILES\nOF 34-28.18N 34-33.98E.\nCAUTION ADVISED.",
     "cancel_date": "2018-10-09T12:28:00+00:00",
     "valid_from": "2018-10-08T11:42:00+00:00",
     "valid_until": "2018-10-09T12:28:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3171/18"
+    "cancelled_by": "HYDROARC 3171/18",
+    "corrections": []
   }
 }

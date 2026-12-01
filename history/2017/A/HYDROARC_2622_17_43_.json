@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2622/17(43): omitted coordinate 58-16.8N 00-58.3E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "NORTH SEA.\nDNC 20.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER\nNOTICE BY M/V JAMES COOK IN AREA WITHIN FIVE\nMILES OF 58-16.8N 00-58.3E.\nWIDE BERTH REQUESTED.",
     "cancel_date": "2017-09-12T19:16:00+00:00",
     "valid_from": "2017-08-28T00:48:00+00:00",
     "valid_until": "2017-09-12T19:16:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2822/17"
+    "cancelled_by": "HYDROARC 2822/17",
+    "corrections": []
   }
 }

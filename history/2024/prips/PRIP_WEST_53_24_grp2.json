@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "PRIP WEST 53/24",
     "group_index": 2,
+    "invalid_geometries": [
+      "PRIP WEST 53/24: omitted coordinate 71-54-59.13N 33-11.63E (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "71-54-59.13N 33-11.63E",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2026-08-05T03:52:37.445112+00:00",
     "raw_dtg": "ПРИП ЗАПАД 53/24 КАРТЫ 18383 15383 13348 \r\nКАРСКОЕ МОРЕ ЕНИСЕЙСКИЙ ЗАЛИВ",
     "year": 2024,
@@ -22,7 +33,8 @@
     "cancel_date": null,
     "valid_from": "2026-08-05T03:52:37.445112+00:00",
     "valid_until": null,
-    "corrections": [],
-    "cancelled_by": null
+    "cancelled_by": null,
+    "cancellations": [],
+    "corrections": []
   }
 }

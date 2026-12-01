@@ -15,12 +15,18 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2816/20(51): omitted coordinate 17-42N 19-11W (lon:invalid_format)",
+      "HYDROARC 2816/20(51): omitted coordinate 16-36N 19-11W (lon:invalid_format)",
+      "HYDROARC 2816/20(51): omitted coordinate 16-36N 18-10W (lon:invalid_format)",
+      "HYDROARC 2816/20(51): omitted coordinate 17-42N 18-10W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nMAURITANIA.\nDNC 01.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 302359Z NOV\n   BY M/V SW EMPRESS TOWING TEN 8000 METER LONG\n   CABLES IN AREA BOUND BY\n   17-42N 19-11W, 16-36N 19-11W,\n   16-36N 18-10W, 17-42N 18-10W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 010059Z DEC 20.",
     "cancel_date": "2020-11-26T15:04:00+00:00",
     "valid_from": "2020-09-16T04:15:00+00:00",
     "valid_until": "2020-11-26T15:04:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3682/20"
+    "cancelled_by": "HYDROARC 3682/20",
+    "corrections": []
   }
 }

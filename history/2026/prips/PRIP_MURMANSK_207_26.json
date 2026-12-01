@@ -59,12 +59,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "PRIP MURMANSK 207/26: invalid Polygon before repair: Self-intersection[31.9741666666667 69.825]"
+    ],
     "radius_nm": null,
     "body": "1. САДКОВЫЙ КОМПЛЕКС ВЫСТАВЛЕН РАЙОНЕ\n69-49.6С 031-58.2В\n69-49.6С 031-58.4В\n69-49.4С 031-58.5В\n69-49.4С 031-58.7В\n2. ОТМ 323/21 И ЭТОТ ПУНКТ=\n101000 МСК  ГС-",
     "cancel_date": null,
     "valid_from": "2026-06-11T01:47:45.051737+00:00",
-    "valid_until": "2026-08-22T23:59:59+00:00",
-    "corrections": [],
-    "cancelled_by": null
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": []
   }
 }

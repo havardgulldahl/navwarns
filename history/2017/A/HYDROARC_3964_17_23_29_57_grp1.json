@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 3964/17(23,29,57)",
     "group_index": 1,
+    "invalid_geometries": [
+      "HYDROARC 3964/17(23,29,57): omitted coordinate 61-54S 05-423W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "61-54S 05-423W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2017-12-08T16:57:00",
     "raw_dtg": "081657Z DEC 17",
     "year": 2017,
@@ -22,7 +33,8 @@
     "cancel_date": "2017-12-09T16:57:00+00:00",
     "valid_from": "2017-12-08T16:57:00+00:00",
     "valid_until": "2017-12-09T16:57:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

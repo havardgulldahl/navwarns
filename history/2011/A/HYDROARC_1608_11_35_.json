@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1608/11(35): omitted coordinate 60-32N 01-23W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "SHETLAND ISLANDS.\nRADIO SERVICES.\nMRCC SHETLAND MF R/T AND DSC SERVICES AT\nCOLLAFIRTH HILL 60-32N 01-23W OFF AIR.",
     "cancel_date": "2011-10-04T17:04:00+00:00",
     "valid_from": "2011-10-02T09:25:00+00:00",
     "valid_until": "2011-10-04T17:04:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1620/11"
+    "cancelled_by": "HYDROARC 1620/11",
+    "corrections": []
   }
 }

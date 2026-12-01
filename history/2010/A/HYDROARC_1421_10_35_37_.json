@@ -41,12 +41,15 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 1421/10(35,37): omitted coordinate 54-55.9N 000-53-2E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "SOUTHERN NORTH SEA.\nENGLAND-EAST COAST.\nSEISMIC SURVEY IN PROGRESS UNTIL FURTHER NOTICE\nBY M/V CGG AMADEUS TOWING EIGHT 4500 METER LONG\nCABLES IN AREA BOUND BY\n54-55.1N 000-25.2E, 54-50.1N 000-38.4E,\n54-51.1N 000-47.8E, 55-03.1N 000-34.2E,\n54-55.9N 000-53-2E.\nWIDE BERTH REQUESTED.",
     "cancel_date": "2010-08-22T00:44:00+00:00",
     "valid_from": "2010-07-25T13:01:00+00:00",
     "valid_until": "2010-08-22T00:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 1585/10"
+    "cancelled_by": "HYDROARC 1585/10",
+    "corrections": []
   }
 }

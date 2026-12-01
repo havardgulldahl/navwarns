@@ -13,12 +13,20 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "NAVAREA XIX 54/18: omitted coordinate 69-01.5N 15-29.4E (lon:invalid_format)",
+      "NAVAREA XIX 54/18: omitted coordinate 69-03.2N 14-32.0E (lon:invalid_format)",
+      "NAVAREA XIX 54/18: omitted coordinate 69-29.0N 14-32.0E (lon:invalid_format)",
+      "NAVAREA XIX 54/18: omitted coordinate 69-29.0N 15-45.3E (lon:invalid_format)",
+      "NAVAREA XIX 54/18: omitted coordinate 69-11.4N 15-49.4E (lon:invalid_format)",
+      "NAVAREA XIX 54/18: omitted coordinate 69-01.5N 15-29.4E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": " NAVAREA XIX 54/18\n\nNORWEGIAN SEA\nANDOEYA TEST CENTER WILL CONDUCT TEST AND TRAINING OF MILITARY SYSTEMS \nFROM ANDOEYA. IN THE TIME PERIOD FROM 30-31 MAY 2018.\nSEAGOING TRAFFIC ARE REQUESTED TO BE AWARE OF AND STAY OUTSIDE THE \nFOLLOWING DANGER AREAS DURING THE ANNOUNCED TIME PERIODS.\nDANGER AREA\nA. 69-01.5N 15-29.4E\nB. 69-03.2N 14-32.0E\nC. 69-29.0N 14-32.0E\nD. 69-29.0N 15-45.3E\nE. 69-11.4N 15-49.4E\nF. 69-01.5N 15-29.4E\nACTIVISATION OF DANGER AREA 3 (NORDMELA): 30-31 MAY 16:00-22:00 UTC \n",
-    "cancel_date": "2018-06-01T05:56:00+00:00",
+    "cancel_date": null,
     "valid_from": "2018-05-24T20:36:00+00:00",
     "valid_until": "2018-06-01T05:54:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 57/18"
+    "cancelled_by": "NAVAREA XIX 57/18",
+    "corrections": []
   }
 }

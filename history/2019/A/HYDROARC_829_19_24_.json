@@ -15,12 +15,18 @@
     "category": "cable",
     "title": "Underwater Cable",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 829/19(24): omitted coordinate 26-43S 42-33W (lon:invalid_format)",
+      "HYDROARC 829/19(24): omitted coordinate 27-31S 44-05W (lon:invalid_format)",
+      "HYDROARC 829/19(24): omitted coordinate 27-31S 43-56W (lon:invalid_format)",
+      "HYDROARC 829/19(24): omitted coordinate 26-43S 42-24W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nDNC 01.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 21 MAR BY\n   M/V HAI YANG SHI YOU 720 TOWING TEN 11112 METER\n   LONG CABLES IN AREA BOUND BY\n   26-43S 42-33W, 27-31S 44-05W,\n   27-31S 43-56W, 26-43S 42-24W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 22 MAR 19.",
     "cancel_date": "2019-03-18T00:44:00+00:00",
     "valid_from": "2019-03-15T02:57:00+00:00",
     "valid_until": "2019-03-18T00:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 862/19"
+    "cancelled_by": "HYDROARC 862/19",
+    "corrections": []
   }
 }

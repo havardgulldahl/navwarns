@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 1876/20(23,29)",
     "group_index": 3,
+    "invalid_geometries": [
+      "HYDROARC 1876/20(23,29): omitted coordinate 69-48S 43-17W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "69-48S 43-17W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2020-06-05T16:51:00",
     "raw_dtg": "051651Z JUN 20",
     "year": 2020,
@@ -22,7 +33,8 @@
     "cancel_date": "2020-06-06T16:51:00+00:00",
     "valid_from": "2020-06-05T16:51:00+00:00",
     "valid_until": "2020-06-06T16:51:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

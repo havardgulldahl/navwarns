@@ -120,12 +120,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 3337/17(54): invalid Polygon before repair: Self-intersection[23.2040584751507 36.6735125227443]"
+    ],
     "radius_nm": null,
     "body": "AEGEAN SEA.\nDNC 09.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL FURTHER\n   NOTICE BY M/V ODIN FINDER\n   IN VICINITY OF TRACKLINE JOINING\n   35-45.6N 024-33.5E, 36-40.5N 023-12.8E,\n   36-38.8N 023-02.2E, 36-27.3N 023-32.7E,\n   36-41.4N 023-10.7E, 35-45.6N 024-33.5E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL HYDROLANT 3330/17.",
     "cancel_date": "2017-10-19T12:41:00+00:00",
     "valid_from": "2017-10-18T12:08:00+00:00",
     "valid_until": "2017-10-19T12:41:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 3359/17"
+    "cancelled_by": "HYDROARC 3359/17",
+    "corrections": []
   }
 }

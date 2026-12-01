@@ -15,12 +15,18 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1077/21(56): omitted coordinate 33-00N 30-00E (lon:invalid_format)",
+      "HYDROARC 1077/21(56): omitted coordinate 33-00N 31-30E (lon:invalid_format)",
+      "HYDROARC 1077/21(56): omitted coordinate 32-00N 31-30E (lon:invalid_format)",
+      "HYDROARC 1077/21(56): omitted coordinate 32-00N 30-00E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nEGYPT.\nDNC 10.\n1. HAZARDOUS OPERATIONS 202100Z TO 222100Z APR\n   IN AREA BOUND BY\n   33-00N 30-00E, 33-00N 31-30E,\n   32-00N 31-30E, 32-00N 30-00E.\n2. CANCEL THIS MSG 222200Z APR 21.",
     "cancel_date": "2021-04-22T22:00:00+00:00",
     "valid_from": "2021-04-19T13:23:00+00:00",
     "valid_until": "2021-04-22T22:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

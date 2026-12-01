@@ -11,6 +11,24 @@
   "properties": {
     "parent_id": "HYDROARC 1429/10(56)",
     "group_index": 5,
+    "invalid_geometries": [
+      "HYDROARC 1429/10(56): omitted coordinate 33.34.57N 035-22.47E (lat:invalid_format)",
+      "HYDROARC 1429/10(56): omitted coordinate 33.34.01N 035-22.12E (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "33.34.57N 035-22.47E",
+        "message": "lat:invalid_format"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "33.34.01N 035-22.12E",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2010-07-26T12:40:00",
     "raw_dtg": "261240Z JUL 10",
     "year": 2010,
@@ -22,7 +40,8 @@
     "cancel_date": "2011-02-12T10:13:00+00:00",
     "valid_from": "2010-07-26T12:40:00+00:00",
     "valid_until": "2011-02-12T10:13:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 258/11"
+    "cancelled_by": "HYDROARC 258/11",
+    "cancellations": [],
+    "corrections": []
   }
 }

@@ -2,10 +2,30 @@
   "type": "Feature",
   "id": "NAVAREA XIX 37/26#grp1",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      15.4675,
-      68.98883333333333
+      [
+        [
+          15.4675,
+          68.98883333333333
+        ],
+        [
+          15.975333333333333,
+          69.22283333333333
+        ],
+        [
+          14.181666666666667,
+          70.89716666666666
+        ],
+        [
+          12.865666666666666,
+          70.69366666666667
+        ],
+        [
+          15.4675,
+          68.98883333333333
+        ]
+      ]
     ]
   },
   "properties": {
@@ -22,7 +42,8 @@
     "cancel_date": null,
     "valid_from": "2026-03-14T18:30:00+00:00",
     "valid_until": "2026-03-27T18:30:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 43/26"
+    "cancelled_by": "NAVAREA XIX 43/26",
+    "cancellations": [],
+    "corrections": []
   }
 }

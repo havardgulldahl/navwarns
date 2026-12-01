@@ -59,12 +59,15 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "HYDROARC 161/24(24): invalid Polygon before repair: Self-intersection[-35.5240055024757 -11.2790939958995]"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL.\nDNC 01.\n1. HAZARDOUS OPERATIONS 250001Z TO 260001Z JAN\n   IN AREA BOUND BY\n   11-48.00S 035-37.00W, 10-45.60S 035-25.90W,\n   10-55.30S 035-07.90W, 11-38.30S 035-55.10W.\n2. CANCEL THIS MSG 260100Z JAN 24.",
     "cancel_date": "2024-01-26T01:00:00+00:00",
     "valid_from": "2024-01-20T05:27:00+00:00",
     "valid_until": "2024-01-26T01:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

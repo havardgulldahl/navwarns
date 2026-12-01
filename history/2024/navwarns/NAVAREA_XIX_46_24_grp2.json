@@ -93,6 +93,9 @@
   "properties": {
     "parent_id": "NAVAREA XIX 46/24",
     "group_index": 2,
+    "invalid_geometries": [
+      "Area 2: invalid Polygon before repair: Self-intersection[24.0834066310403 75.2361233273956]"
+    ],
     "dtg": "2024-05-11T08:55:00",
     "raw_dtg": "",
     "year": 2024,
@@ -104,7 +107,8 @@
     "cancel_date": "2024-05-17T12:44:00+00:00",
     "valid_from": "2024-05-11T08:55:00+00:00",
     "valid_until": "2024-05-17T12:44:00+00:00",
-    "corrections": [],
-    "cancelled_by": "NAVAREA XIX 48/24"
+    "cancelled_by": "NAVAREA XIX 48/24",
+    "cancellations": [],
+    "corrections": []
   }
 }

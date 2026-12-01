@@ -15,12 +15,15 @@
     "category": "navigation",
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 2584/20(24): omitted coordinate 27-34.5S 48-25.0W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTH COAST.\nDNC 01.\n1. PONTA DA GALHETA LIGHT 27-34.5S 48-25.0W\n   UNLIT UNTIL 16 FEB 21.\n2. CANCEL THIS MSG 17 FEB 21.",
     "cancel_date": "2020-08-27T09:16:00+00:00",
     "valid_from": "2020-08-20T15:33:00+00:00",
     "valid_until": "2020-08-27T09:16:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 2636/20"
+    "cancelled_by": "HYDROARC 2636/20",
+    "corrections": []
   }
 }

@@ -15,12 +15,22 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 121/19(42,43): omitted coordinate 75-59N 21-26E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-50N 22-02E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-31N 22-56E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-21N 22-52E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-15N 22-13E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-24N 21-29E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-36N 20-51E (lon:invalid_format)",
+      "HYDROARC 121/19(42,43): omitted coordinate 75-50N 20-30E (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "BARENTS SEA.\nSVALBARD.\nDNC 22.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   1600Z TO 1900Z DAILY 10 AND 11 JUL\n   IN AREA BOUND BY\n   75-59N 21-26E, 75-50N 22-02E,\n   75-31N 22-56E, 75-21N 22-52E,\n   75-15N 22-13E, 75-24N 21-29E,\n   75-36N 20-51E, 75-50N 20-30E.\n2. CANCEL THIS MSG 112000Z JUL 19.",
     "cancel_date": "2019-07-11T20:00:00+00:00",
     "valid_from": "2019-07-08T23:21:00+00:00",
     "valid_until": "2019-07-11T20:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

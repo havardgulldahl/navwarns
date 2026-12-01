@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 96/20(23,29)",
     "group_index": 6,
+    "invalid_geometries": [
+      "HYDROARC 96/20(23,29): omitted coordinate 5-58S 024-51W (lat:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "5-58S 024-51W",
+        "message": "lat:invalid_format"
+      }
+    ],
     "dtg": "2020-01-11T15:49:00",
     "raw_dtg": "111549Z JAN 20",
     "year": 2020,
@@ -22,7 +33,8 @@
     "cancel_date": "2020-01-12T15:49:00+00:00",
     "valid_from": "2020-01-11T15:49:00+00:00",
     "valid_until": "2020-01-12T15:49:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

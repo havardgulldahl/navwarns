@@ -15,12 +15,15 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 1746/19(51): omitted coordinate 14-44.82N 17-31.14W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nSENEGAL.\nDNC 01.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL\n   180001 JUN BY M/V GYRE IN VICINITY\n   SENEGAL (14-44.82N 17-31.14W).\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 180100Z JUN 19.",
     "cancel_date": "2019-06-18T01:00:00+00:00",
     "valid_from": "2019-06-08T17:30:00+00:00",
     "valid_until": "2019-06-18T01:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "corrections": []
   }
 }

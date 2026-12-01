@@ -15,12 +15,16 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
+    "invalid_geometries": [
+      "HYDROARC 246/18(38): omitted coordinate 69-14-50N 53-32-00W (lon:invalid_format)",
+      "HYDROARC 246/18(38): omitted coordinate 68-42-35N 52-52-10W (lon:invalid_format)"
+    ],
     "radius_nm": null,
     "body": "DAVIS STRAIT.\nGREENLAND.\nDNC 28.\nVESSEL, THREE PERSONS ON BOARD, UNREPORTED\nQEQERTARSUAQ (69-14-50N 53-32-00W) TO\nAASIAAT (68-42-35N 52-52-10W) AT 231200Z SEP.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO AASIAAT RADIO,\nE-MAIL: OYR@TELEPOST.GL.",
     "cancel_date": "2018-09-23T22:04:00+00:00",
     "valid_from": "2018-09-23T21:21:00+00:00",
     "valid_until": "2018-09-23T22:04:00+00:00",
-    "corrections": [],
-    "cancelled_by": "HYDROARC 247/18"
+    "cancelled_by": "HYDROARC 247/18",
+    "corrections": []
   }
 }

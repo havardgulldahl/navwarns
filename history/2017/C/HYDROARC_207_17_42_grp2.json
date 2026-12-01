@@ -17,6 +17,9 @@
   "properties": {
     "parent_id": "HYDROARC 207/17(42)",
     "group_index": 2,
+    "invalid_geometries": [
+      "Area 2: invalid Polygon before repair: Too few points in geometry component[45.6666666666667 67.7583333333333]"
+    ],
     "dtg": "2017-08-13T17:39:00",
     "raw_dtg": "131739Z AUG 17",
     "year": 2017,
@@ -28,7 +31,8 @@
     "cancel_date": "2017-08-21T16:00:00+00:00",
     "valid_from": "2017-08-13T17:39:00+00:00",
     "valid_until": "2017-08-21T16:00:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }

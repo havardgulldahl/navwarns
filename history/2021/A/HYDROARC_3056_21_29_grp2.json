@@ -11,6 +11,17 @@
   "properties": {
     "parent_id": "HYDROARC 3056/21(29)",
     "group_index": 2,
+    "invalid_geometries": [
+      "HYDROARC 3056/21(29): omitted coordinate 70-12S 60-10W (lon:invalid_format)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "70-12S 60-10W",
+        "message": "lon:invalid_format"
+      }
+    ],
     "dtg": "2021-12-14T18:13:00",
     "raw_dtg": "141813Z DEC 21",
     "year": 2021,
@@ -22,7 +33,8 @@
     "cancel_date": "2021-12-15T18:13:00+00:00",
     "valid_from": "2021-12-14T18:13:00+00:00",
     "valid_until": "2021-12-15T18:13:00+00:00",
-    "corrections": [],
-    "cancelled_by": "self"
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
   }
 }
