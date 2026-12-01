@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import json
 import os
 import re
 import sys
@@ -30,8 +29,10 @@ Configure BASE_URL and START_PATH below as needed.
 try:
     from . import parser as navparser  # type: ignore
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util, pathlib
+    from feature_json import feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -262,7 +263,6 @@ def main():
                         else:
                             safe_id = re.sub(r"[^\w\-]", "_", msg_id)
 
-                    # print(json.dumps(serialize_message(m), ensure_ascii=False))
                     filename = f"{safe_id}.json"
                     active_filenames.add(filename)
 
@@ -280,8 +280,7 @@ def main():
                         props["valid_from"] = (
                             f"{datetime.date.today().isoformat()}T00:00:00+00:00"
                         )
-                    with outfile.open("w", encoding="utf-8") as f_geo:
-                        f_geo.write(json.dumps(geo, ensure_ascii=False) + "\n")
+                    outfile.write_text(feature_json(geo), encoding="utf-8")
 
         cleanup.cleanup(
             active_filenames,

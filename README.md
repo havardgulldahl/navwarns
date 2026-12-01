@@ -47,6 +47,10 @@ old or unknown. ISO timestamps may include fractional seconds. This cutoff
 does not remove records from history. To rebuild just the live map, run
 `python -m scripts.regenerate --live-map-only`.
 
+Scraping and regeneration write individual warning files as UTF-8 JSON with
+two-space indentation and a trailing newline. Older files adopt this format
+when rewritten; raw snapshots and aggregate maps have their own formats.
+
 The GeoJSON property `cancelled_by` identifies what ended the warning: `"self"`
 for an explicit self-expiry, or the ID of the bulletin that cancelled it. An
 earlier external cancellation takes precedence over a later scheduled expiry.

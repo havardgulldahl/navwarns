@@ -32,6 +32,11 @@ import sys
 from pathlib import Path
 from typing import Dict, Optional, Set, Tuple
 
+if __package__:
+    from .feature_json import feature_json
+else:
+    from feature_json import feature_json
+
 ROOT = Path(__file__).resolve().parents[1]
 
 # Regex for NAVAREA XX <num>/<yr> in raw text or HTML
@@ -158,9 +163,7 @@ def fix_year(
                 f"until={props.get('valid_until') or 'active'}"
             )
             if write:
-                with open(jpath, "w", encoding="utf-8") as fh:
-                    json.dump(data, fh, ensure_ascii=False, indent=2)
-                    fh.write("\n")
+                jpath.write_text(feature_json(data), encoding="utf-8")
                 print(f"  UPDATED {jpath.name}: {detail}")
             else:
                 print(f"  WOULD UPDATE {jpath.name}: {detail}")
@@ -344,9 +347,7 @@ def main() -> None:
         if changed:
             updated += 1
             if write:
-                with open(jpath, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False)
-                    f.write("\n")
+                jpath.write_text(feature_json(data), encoding="utf-8")
             else:
                 detail = (
                     f"from={first_seen[nid]}"

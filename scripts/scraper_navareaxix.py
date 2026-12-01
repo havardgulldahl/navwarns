@@ -11,7 +11,6 @@ identical to the other scrapers.
 """
 
 import datetime
-import json
 import logging
 import os
 import re
@@ -26,8 +25,10 @@ from bs4 import BeautifulSoup
 try:
     from . import parser as navparser  # type: ignore
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util, pathlib
+    from feature_json import feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -221,11 +222,7 @@ def main():
                 logging.debug("Skipping existing file: %s", filename)
                 continue
 
-            with filepath.open("w", encoding="utf-8") as f_geo:
-                f_geo.write(
-                    json.dumps(serialize_message(m), ensure_ascii=False, indent=2)
-                    + "\n"
-                )
+            filepath.write_text(feature_json(serialize_message(m)), encoding="utf-8")
             logging.info("Wrote %s", filepath)
 
     cleanup.cleanup(

@@ -23,6 +23,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Optional, Set, Tuple
 
+if __package__:
+    from .feature_json import feature_json
+else:
+    from feature_json import feature_json
+
 ROOT = Path(__file__).resolve().parents[1]
 PRIP_HTML_DIR = ROOT / "history" / "2025" / "PRIP"
 PRIP_JSON_DIR = ROOT / "history" / "2025" / "prips"
@@ -165,9 +170,7 @@ def main() -> None:
         if changed:
             updated += 1
             if write:
-                with open(jpath, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False)
-                    f.write("\n")
+                jpath.write_text(feature_json(data), encoding="utf-8")
             else:
                 action = "WOULD UPDATE"
                 detail = (

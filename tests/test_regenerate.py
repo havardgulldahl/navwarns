@@ -23,6 +23,7 @@ from scripts.regenerate import (
     regenerate_prip_file,
 )
 from scripts import scraper_navareaxix_api as api
+from scripts import scraper_prips
 from scripts.scraper_andoya import OlexRoute, route_to_geojson_feature
 
 # -- helpers -----------------------------------------------------------
@@ -80,6 +81,26 @@ def _minimal_navwarn_feature(
             "valid_until": None,
         },
     }
+
+
+def test_prip_scrape_and_regeneration_use_same_json_format(tmp_path, monkeypatch):
+    source = tmp_path / "source.html"
+    source.write_text(
+        '<div class="col-md-12"><span>ПРИП ЗАПАД 1/25</span>'
+        '<pre>ПРИП ЗАПАД 1/25\n1. СТРЕЛЬБЫ\n2. ОТМ=</pre></div>',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(scraper_prips, "CURRENT_DIR", tmp_path)
+    scraper_prips.main([source])
+    path, = (tmp_path / "prips").glob("*.json")
+
+    def assert_format():
+        raw = path.read_bytes()
+        assert raw == (json.dumps(json.loads(raw), ensure_ascii=False, indent=2) + "\n").encode()
+
+    assert_format()
+    assert regenerate_prip_file(path, path.parent) == [path]
+    assert_format()
 
 
 def _write_json(path: Path, data: dict) -> None:

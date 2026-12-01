@@ -31,8 +31,10 @@ from shapely.geometry import mapping
 try:
     from . import parser as navparser  # type: ignore
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util
+    from feature_json import feature_json
     import pathlib
 
     this_dir = pathlib.Path(__file__).resolve().parent
@@ -329,7 +331,7 @@ def write_features(features: Sequence[dict], out_dir: Path) -> set:
         filename = f"{safe_filename(feature.get('id'))}.json"
         active.add(filename)
         path = out_dir / filename
-        payload = json.dumps(feature, ensure_ascii=False, indent=2) + "\n"
+        payload = feature_json(feature)
         if path.exists() and path.read_text(encoding="utf-8") == payload:
             continue
         path.write_text(payload, encoding="utf-8")

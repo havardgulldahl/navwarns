@@ -28,6 +28,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from parser import FROM_TO_PERIOD_PATTERN, parse_cancellations  # noqa: E402
+from feature_json import feature_json  # noqa: E402
 from scraper import xml_canceller  # noqa: E402
 from status_bulletins import audit_bulletins, published_features  # noqa: E402
 from scraper_andoya import (
@@ -1043,9 +1044,7 @@ def _backfill_last_seen_in_history_files(
                     changed = True
 
         if changed:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
-                f.write("\n")
+            path.write_text(feature_json(data), encoding="utf-8")
             updated += 1
 
     return updated

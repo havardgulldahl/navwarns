@@ -34,10 +34,12 @@ try:
     from . import parser as navparser  # type: ignore
     from . import build_archives  # type: ignore
     from .status_bulletins import published_features
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util
     import pathlib
     from status_bulletins import published_features
+    from feature_json import feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -93,8 +95,7 @@ def _feature_filename(feat_id: str) -> str:
 
 def _write_feature(feat: dict, path: Path) -> None:
     """Write a GeoJSON Feature to *path*."""
-    with path.open("w", encoding="utf-8") as f:
-        json.dump(feat, f, ensure_ascii=False, indent=2)
+    path.write_text(feature_json(feat), encoding="utf-8")
 
 
 def _parse_iso_dtg(iso: Optional[str]) -> Optional[datetime]:

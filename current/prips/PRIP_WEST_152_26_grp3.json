@@ -1,1 +1,31 @@
-{"type": "Feature", "id": "PRIP WEST 152/26#grp3", "geometry": {"type": "Point", "coordinates": [72.67283333333333, 67.29783333333333]}, "properties": {"parent_id": "PRIP WEST 152/26", "group_index": 3, "dtg": "2026-11-30T13:57:53.804156+00:00", "raw_dtg": "ПРИП ЗАПАД 152/26 ЗАПАД 152 /26 КА РТА 12317 КАРСКОЕ МОРЕ ОБСКАЯ ГУБА", "year": 2026, "inforce_warnings": [], "hazard_type": "general", "category": "other", "title": "General Warning", "body": "1. АВТОМАТИЧЕСКИЕ ДОННЫЕ СТАНЦИИ ВЫСТАВЛЕНЫ В\nА. 67-17.87С 072-40.37В Б. 67-20.38С 072-46.96В\nСИСТЕМА КООРДИНАТ WGS-84 ОБХОДИТЬ 0.1 МИЛИ\n2. ОТМ 91/25= \nCOASTAL WARNING WEST 152/26 KARA SEA.\nOBSKAYA GUBA. CHART RUS 12317.\n1. AUTOMATIC BOTTOM STATIONS ESTABLISHED IN: A. 67-17.87N 072-40.37E.\nB. 67-20.38N 072-46.96E. WGS-84 DATUM.\n0.1 MILE BERTH REQUESTED. \n2. CANCEL 91/25.=", "cancel_date": null, "valid_from": "2026-11-30T13:57:53.804156+00:00", "valid_until": null, "corrections": [], "cancelled_by": null}}
+{
+  "type": "Feature",
+  "id": "PRIP WEST 152/26#grp3",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      72.67283333333333,
+      67.29783333333333
+    ]
+  },
+  "properties": {
+    "parent_id": "PRIP WEST 152/26",
+    "group_index": 3,
+    "dtg": "2026-11-30T13:57:53.804156+00:00",
+    "raw_dtg": "ПРИП ЗАПАД 152/26 ЗАПАД 152 /26 КА РТА 12317 КАРСКОЕ МОРЕ ОБСКАЯ ГУБА",
+    "year": 2026,
+    "inforce_warnings": [],
+    "hazard_type": "general",
+    "category": "other",
+    "title": "General Warning",
+    "body": "1. АВТОМАТИЧЕСКИЕ ДОННЫЕ СТАНЦИИ ВЫСТАВЛЕНЫ В\nА. 67-17.87С 072-40.37В Б. 67-20.38С 072-46.96В\nСИСТЕМА КООРДИНАТ WGS-84 ОБХОДИТЬ 0.1 МИЛИ\n2. ОТМ 91/25= \nCOASTAL WARNING WEST 152/26 KARA SEA.\nOBSKAYA GUBA. CHART RUS 12317.\n1. AUTOMATIC BOTTOM STATIONS ESTABLISHED IN: A. 67-17.87N 072-40.37E.\nB. 67-20.38N 072-46.96E. WGS-84 DATUM.\n0.1 MILE BERTH REQUESTED. \n2. CANCEL 91/25.=",
+    "cancel_date": null,
+    "valid_from": "2026-11-30T13:57:53.804156+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "cancellations": [
+      "91/25"
+    ],
+    "corrections": []
+  }
+}

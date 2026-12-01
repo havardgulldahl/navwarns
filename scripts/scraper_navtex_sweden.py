@@ -14,7 +14,6 @@ to current/navwarns/ — identical to the other scrapers.
 """
 
 import datetime
-import json
 import logging
 import re
 import time
@@ -27,8 +26,10 @@ from bs4 import BeautifulSoup
 try:
     from . import parser as navparser  # type: ignore
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util
+    from feature_json import feature_json
     import pathlib
 
     this_dir = pathlib.Path(__file__).resolve().parent
@@ -321,15 +322,7 @@ def main() -> None:
                     )
                     continue
 
-                with filepath.open("w", encoding="utf-8") as f:
-                    f.write(
-                        json.dumps(
-                            feat,
-                            ensure_ascii=False,
-                            indent=2,
-                        )
-                        + "\n"
-                    )
+                filepath.write_text(feature_json(feat), encoding="utf-8")
                 logging.info("Wrote %s", filepath)
 
     # Clean up warnings no longer active on the page

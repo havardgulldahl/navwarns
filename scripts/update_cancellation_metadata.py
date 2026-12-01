@@ -7,6 +7,7 @@ Only source bulletins supply cross-cancellation evidence.
 import argparse
 import json
 from pathlib import Path
+from feature_json import feature_json
 
 from build_archives import (
     apply_cancellation_metadata,
@@ -54,11 +55,14 @@ def main():
             apply_cancellation_metadata(f, index, xml)
             changed |= p != before
         if changed:
-            indent = None
-            if text.startswith("{\n"):
-                indent = text.index('"') - 2
-            result = json.dumps(data, ensure_ascii=False, indent=indent)
-            path.write_text(result + ("\n" if text.endswith("\n") else ""), encoding="utf-8")
+            if data["type"] == "Feature":
+                result = feature_json(data)
+            else:
+                indent = text.index('"') - 2 if text.startswith("{\n") else None
+                result = json.dumps(data, ensure_ascii=False, indent=indent)
+                if text.endswith("\n"):
+                    result += "\n"
+            path.write_text(result, encoding="utf-8")
             updated += 1
     print(f"Updated cancellation metadata in {updated} files.")
 

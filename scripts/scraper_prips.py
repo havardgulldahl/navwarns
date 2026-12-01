@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import json
 import os
 import re
 import sys
@@ -22,8 +21,10 @@ Configure BASE_URL and START_PATH below as needed.
 try:
     from . import parser as navparser  # type: ignore
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util, pathlib
+    from feature_json import feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -198,8 +199,7 @@ def main(parse_files: List = []):
                     logging.debug("Skipping existing file: %s", filename)
                     continue
 
-                with filepath.open("w", encoding="utf-8") as f_geo:
-                    f_geo.write(json.dumps(feat, ensure_ascii=False) + "\n")
+                filepath.write_text(feature_json(feat), encoding="utf-8")
 
         cleanup.cleanup(active_filenames, prips_location, "PRIP_*.json")
 

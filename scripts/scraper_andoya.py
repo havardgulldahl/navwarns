@@ -20,7 +20,6 @@ from __future__ import annotations
 import argparse
 import datetime
 import gzip
-import json
 import logging
 import re
 import sys
@@ -34,8 +33,10 @@ from shapely.geometry import Polygon, mapping
 
 try:
     from . import cleanup  # type: ignore
+    from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util as _ilu
+    from feature_json import feature_json
 
     _cleanup_path = Path(__file__).resolve().parent / "cleanup.py"
     _spec_clean = _ilu.spec_from_file_location("cleanup", _cleanup_path)
@@ -498,8 +499,7 @@ def main() -> None:
 
         # Always overwrite — the file content changes
         # when the danger area schedule is updated
-        with filepath.open("w", encoding="utf-8") as f:
-            json.dump(feat, f, ensure_ascii=False, indent=2)
+        filepath.write_text(feature_json(feat), encoding="utf-8")
         logging.info("Wrote %s", filepath)
 
     # Move features no longer active to history

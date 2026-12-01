@@ -51,6 +51,11 @@ except ImportError:  # pragma: no cover
 import dotenv
 import openai
 
+if __package__:
+    from .feature_json import feature_json
+else:
+    from feature_json import feature_json
+
 dotenv.load_dotenv()
 
 
@@ -288,8 +293,7 @@ def save_feature(path: Path, feat: Dict[str, Any], dry_run: bool):
     if dry_run:
         return
     tmp = path.with_suffix(path.suffix + ".tmp")
-    with tmp.open("w", encoding="utf-8") as f:
-        json.dump(feat, f, ensure_ascii=False, indent=2)
+    tmp.write_text(feature_json(feat), encoding="utf-8")
     tmp.replace(path)
 
 

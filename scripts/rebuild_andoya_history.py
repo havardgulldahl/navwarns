@@ -12,15 +12,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import re
 from pathlib import Path
 
 try:
     from . import scraper_andoya  # type: ignore
+    from .feature_json import feature_json
 except ImportError:
     import importlib.util as _ilu
+    from feature_json import feature_json
 
     _spec = _ilu.spec_from_file_location(
         "scraper_andoya", Path(__file__).resolve().parent / "scraper_andoya.py"
@@ -83,9 +84,7 @@ def main() -> None:
             )
         else:
             out_dir.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(
-                json.dumps(feat, ensure_ascii=False, indent=2), encoding="utf-8"
-            )
+            out_path.write_text(feature_json(feat), encoding="utf-8")
             logging.info("Wrote %s", out_path)
         written += 1
 
