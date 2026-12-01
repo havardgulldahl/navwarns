@@ -134,10 +134,7 @@ def message_filename(msg: Any) -> str:
 
 def serialize_message(msg: Any) -> dict:
     if hasattr(msg, "to_geojson_feature"):
-        feat = msg.to_geojson_feature()
-        # Preserve summary field placeholder for backward compatibility
-        feat["properties"]["summary"] = None
-        return feat
+        return msg.to_geojson_feature()
     # Fallback (should not usually happen)
     coords = getattr(msg, "coordinates", []) or []
     geometry = {"type": "Point", "coordinates": []}
@@ -148,7 +145,7 @@ def serialize_message(msg: Any) -> dict:
         "type": "Feature",
         "id": getattr(msg, "msg_id", None),
         "geometry": geometry,
-        "properties": {"raw": str(msg)},
+        "properties": {"raw": str(msg), "cancelled_by": None},
     }
 
 
@@ -160,10 +157,7 @@ def serialize_message_features(msg: Any) -> List[dict]:
     independently.
     """
     if hasattr(msg, "to_geojson_features"):
-        feats = msg.to_geojson_features()
-        for feat in feats:
-            feat.setdefault("properties", {})["summary"] = None
-        return feats
+        return msg.to_geojson_features()
     return [serialize_message(msg)]
 
 
@@ -248,6 +242,17 @@ def _parse_cancel_date(raw: str) -> Optional[str]:
     return None
 
 
+def xml_canceller(ent: ET.Element) -> Optional[str]:
+    number = ent.findtext("cancelMsgNumber")
+    year = ent.findtext("cancelMsgYear")
+    area = ent.findtext("cancelNavArea")
+    if not number or not year or not area or area != ent.findtext("navArea"):
+        return None
+    if number == ent.findtext("msgNumber") and year == ent.findtext("msgYear"):
+        return "self"
+    return f"HYDROARC {number}/{year[-2:]}"
+
+
 def parse_broadcast_warn_xml(
     xml_text: str,
 ) -> List[Any]:  # returns list[NavwarnMessage]
@@ -312,6 +317,7 @@ def parse_broadcast_warn_xml(
                 groups=groups,
                 body=text_body,
                 cancel_date=cancel_date_iso,
+                cancelled_by=xml_canceller(ent) if cancel_date_iso else None,
             )
         )
     return messages

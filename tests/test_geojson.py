@@ -102,4 +102,4 @@ def test_swedish_serializer_polygon_closure():
 
     assert ring[0] == ring[-1]
     assert len(ring) == 4
-    assert feat["properties"]["summary"] is None
+    assert "summary" not in feat["properties"]

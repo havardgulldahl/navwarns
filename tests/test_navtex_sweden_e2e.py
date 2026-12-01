@@ -80,7 +80,7 @@ def test_text_only_warning_yields_null_geometry(warnings):
     """Informational warning with no coordinates (BALTIC SEA NAV WARN 020/26)."""
     feat = _run_pipeline(warnings, "BALTIC SEA NAV WARN 020/26")
     assert feat["geometry"] is None
-    assert feat["properties"]["summary"] is None
+    assert "summary" not in feat["properties"]
 
 
 # ── 5. "TEMPORARILY DANGEROUS" area → Polygon ───────────────────────────────

@@ -129,10 +129,7 @@ def extract_prips_from_html(html: bytes) -> List[Prip]:
 
 def serialize_message(msg: Any) -> dict:
     if hasattr(msg, "to_geojson_feature"):
-        feat = msg.to_geojson_feature()
-        # Preserve summary field placeholder for backward compatibility
-        feat["properties"]["summary"] = None
-        return feat
+        return msg.to_geojson_feature()
     # Fallback (should not usually happen)
     coords = getattr(msg, "coordinates", []) or []
     geometry = {"type": "Point", "coordinates": []}
@@ -143,17 +140,14 @@ def serialize_message(msg: Any) -> dict:
         "type": "Feature",
         "id": getattr(msg, "msg_id") + "/" + getattr(msg, "year", ""),
         "geometry": geometry,
-        "properties": {"raw": str(msg)},
+        "properties": {"raw": str(msg), "cancelled_by": None},
     }
 
 
 def serialize_message_features(msg: Any) -> List[dict]:
     """Return one or more GeoJSON Feature dicts for *msg*."""
     if hasattr(msg, "to_geojson_features"):
-        feats = msg.to_geojson_features()
-        for feat in feats:
-            feat.setdefault("properties", {})["summary"] = None
-        return feats
+        return msg.to_geojson_features()
     return [serialize_message(msg)]
 
 

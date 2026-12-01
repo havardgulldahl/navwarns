@@ -163,9 +163,7 @@ def extract_warnings(html: bytes) -> List[dict]:
 
 def serialize_message(msg: Any) -> dict:
     if hasattr(msg, "to_geojson_feature"):
-        feat = msg.to_geojson_feature()
-        feat["properties"]["summary"] = None
-        return feat
+        return msg.to_geojson_feature()
     coords = getattr(msg, "coordinates", []) or []
     geometry = {"type": "Point", "coordinates": []}
     if coords:
@@ -175,7 +173,7 @@ def serialize_message(msg: Any) -> dict:
         "type": "Feature",
         "id": getattr(msg, "msg_id", None),
         "geometry": geometry,
-        "properties": {"raw": str(msg)},
+        "properties": {"raw": str(msg), "cancelled_by": None},
     }
 
 

@@ -190,10 +190,7 @@ def extract_total_navwarns_from_html(html: bytes) -> int:
 
 def serialize_message(msg: Any) -> dict:
     if hasattr(msg, "to_geojson_feature"):
-        feat = msg.to_geojson_feature()
-        # Preserve summary field placeholder for backward compatibility
-        feat["properties"]["summary"] = None
-        return feat
+        return msg.to_geojson_feature()
     # Fallback (should not usually happen)
     coords = getattr(msg, "coordinates", []) or []
     geometry = {"type": "Point", "coordinates": []}
@@ -204,7 +201,7 @@ def serialize_message(msg: Any) -> dict:
         "type": "Feature",
         "id": getattr(msg, "msg_id", None),
         "geometry": geometry,
-        "properties": {"raw": str(msg)},
+        "properties": {"raw": str(msg), "cancelled_by": None},
     }
 
 

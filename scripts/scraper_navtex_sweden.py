@@ -236,9 +236,7 @@ def _year_from_msg_id(msg_id: str) -> str | None:
 def serialize_message(msg: Any) -> dict:
     """Convert NavwarnMessage to a GeoJSON Feature dict."""
     if hasattr(msg, "to_geojson_feature"):
-        feat = msg.to_geojson_feature()
-        feat["properties"]["summary"] = None
-        return feat
+        return msg.to_geojson_feature()
     coords = getattr(msg, "coordinates", []) or []
     geometry: dict = {"type": "Point", "coordinates": []}
     if coords:
@@ -248,17 +246,14 @@ def serialize_message(msg: Any) -> dict:
         "type": "Feature",
         "id": getattr(msg, "msg_id", None),
         "geometry": geometry,
-        "properties": {"raw": str(msg)},
+        "properties": {"raw": str(msg), "cancelled_by": None},
     }
 
 
 def serialize_message_features(msg: Any) -> List[dict]:
     """Return one or more GeoJSON features for a parsed warning message."""
     if hasattr(msg, "to_geojson_features"):
-        feats = msg.to_geojson_features()
-        for feat in feats:
-            feat.setdefault("properties", {})["summary"] = None
-        return feats
+        return msg.to_geojson_features()
     return [serialize_message(msg)]
 
 

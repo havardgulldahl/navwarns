@@ -111,7 +111,7 @@ class TestNavareaXixFeatures:
         assert props["eventclass"] == "NA19"
         assert props["updated_at"] == "2026-08-21T11:15:13.499692+00:00"
         assert props["source"] == "kystverket-api"
-        assert props["summary"] is None
+        assert "summary" not in props
 
     def test_geometry_taken_from_api(self, xix_records):
         feat = api.record_to_feature(_by_number(xix_records, "102/26"), api.NAVAREAXIX)

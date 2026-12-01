@@ -298,7 +298,6 @@ def record_to_feature(record: dict, source: SourceConfig) -> dict:
             "eventclass": record.get("eventclass") or source.eventclass,
             "updated_at": iso_utc(record.get("updated_at")),
             "source": SOURCE_TAG,
-            "summary": None,
         }
     )
     if source is NAVCO:

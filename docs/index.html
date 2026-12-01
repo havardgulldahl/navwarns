@@ -838,6 +838,7 @@
                         ${hasCorrections ? '<span class="inline-badge" style="background:#d35400;color:#fff;">Auto-corrected</span>' : ''}
                         <strong>NavWarn ID:</strong> ${escapeHtml(navwarnId)}<br/>
                         <strong>Timespan:</strong> ${escapeHtml(timespan)}<br/>
+                        ${p.cancelled_by ? `<strong>Cancelled by: ${escapeHtml(p.cancelled_by)}</strong><br/>` : ''}
                         <strong>Source:</strong> ${escapeHtml(source)}
                         ${cancellations.length ? `<br/><strong>Cancel:</strong> ${escapeHtml(cancellations.join('; '))}` : ''}
                         ${(Number.isFinite(p.coordinates_extracted) || Number.isFinite(p.coordinates_validated)) ? `<br/><strong>Coordinates:</strong> ${escapeHtml(String(p.coordinates_validated ?? 'N/A'))}/${escapeHtml(String(p.coordinates_extracted ?? 'N/A'))} valid` : ''}

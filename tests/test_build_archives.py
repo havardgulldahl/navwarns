@@ -1170,6 +1170,7 @@ class TestResolveCrossCancellations:
         n = _resolve_cross_cancellations([cancelled, canceller])
         assert n == 1
         assert cancelled["properties"]["valid_until"] == "2026-05-13T01:28:00+00:00"
+        assert cancelled["properties"]["cancelled_by"] == "HYDROARC 61/26"
 
     def test_cross_cancel_does_not_extend_earlier_valid_until(self) -> None:
         # Cancelled feature already expires before the canceller was issued.
@@ -1186,6 +1187,23 @@ class TestResolveCrossCancellations:
         _resolve_cross_cancellations([cancelled, canceller])
         # valid_until must not be extended beyond the original earlier date.
         assert cancelled["properties"]["valid_until"] == "2026-01-05T00:00:00+00:00"
+        assert cancelled["properties"]["cancelled_by"] is None
+
+    def test_existing_end_attributed_to_same_series_only(self) -> None:
+        end = "2025-03-21T10:28:00Z"
+        target = _make_feature("NAVAREA XIX 28/25#grp14", "2025-03-17", end)
+        target["properties"]["body"] = "CANCEL THIS WARNING 301230UTC MAR 25."
+        unrelated = _make_feature("HYDROARC 28/25", "2025-03-17", end)
+        canceller = _make_feature("NAVAREA XIX 30/25#grp1", end, cancellations=["28/25"])
+        _resolve_cross_cancellations([target, unrelated, canceller])
+        assert target["properties"]["cancelled_by"] == "NAVAREA XIX 30/25"
+        assert unrelated["properties"]["cancelled_by"] is None
+
+    def test_activity_window_is_not_a_self_cancel(self) -> None:
+        target = _make_feature("NAVAREA XIX 28/25", "2025-03-17", "2025-03-30")
+        target["properties"]["body"] = "FROM 20 MAR TO 30 MAR."
+        _resolve_cross_cancellations([target])
+        assert target["properties"]["cancelled_by"] is None
 
     def test_self_cancel_entries_are_ignored(self) -> None:
         # "THIS MSG ..." entries must never be used as cross-refs.

@@ -106,6 +106,17 @@ def _parse_iso_dtg(iso: Optional[str]) -> Optional[datetime]:
         return None
 
 
+def _preserve_cancellation(feature: dict, original: dict) -> None:
+    props = feature["properties"]
+    props.pop("summary", None)
+    source = original.get("cancelled_by")
+    if source and original.get("valid_until"):
+        previous = build_archives._parse_iso_datetime(original["valid_until"])
+        current = build_archives._parse_iso_datetime(props.get("valid_until"))
+        if previous and (not current or previous <= current):
+            props.update(cancelled_by=source, valid_until=original["valid_until"])
+
+
 def rebuild_current_geojson(*, dry_run: bool = False) -> int:
     """Rebuild current/navwarns.geojson from current navwarn + PRIP features.
 
@@ -130,6 +141,7 @@ def rebuild_current_geojson(*, dry_run: bool = False) -> int:
             nested = feat.get("features") or []
             features.extend([f for f in nested if isinstance(f, dict)])
 
+    build_archives._resolve_cross_cancellations(features)
     features = published_features(features)
     collection = {
         "type": "FeatureCollection",
@@ -185,7 +197,6 @@ def regenerate_navwarn_file(
     body: str = props.get("body", "")
     raw_dtg: str = props.get("raw_dtg", "")
     original_dtg_iso: Optional[str] = props.get("dtg")
-    summary = props.get("summary")
 
     if not body:
         logging.debug("Skipping %s — no body text", path.name)
@@ -276,7 +287,7 @@ def regenerate_navwarn_file(
     written: List[Path] = []
     new_filenames: Set[str] = set()
     for nf in new_feats:
-        nf.setdefault("properties", {})["summary"] = summary
+        _preserve_cancellation(nf, props)
         feat_id = nf.get("id") or msg.msg_id or "NOID"
         fname = _feature_filename(feat_id)
         if fname in new_filenames:
@@ -354,7 +365,6 @@ def regenerate_prip_file(
     body: str = props.get("body", "")
     raw_dtg: str = props.get("raw_dtg", "")
     original_dtg_iso: Optional[str] = props.get("dtg")
-    summary = props.get("summary")
 
     if not body or not raw_dtg:
         logging.debug("Skipping %s — missing body or raw_dtg", path.name)
@@ -400,7 +410,7 @@ def regenerate_prip_file(
     written: List[Path] = []
     new_filenames: Set[str] = set()
     for nf in new_feats:
-        nf.setdefault("properties", {})["summary"] = summary
+        _preserve_cancellation(nf, props)
         feat_id = nf.get("id") or msg.msg_id or "NOID"
         fname = _feature_filename(feat_id)
         if fname in new_filenames:

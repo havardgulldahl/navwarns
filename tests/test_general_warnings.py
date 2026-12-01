@@ -8,6 +8,26 @@ import pytest
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is unavailable")
+def test_popup_cancellation_attribution() -> None:
+    html = (Path(__file__).parents[1] / "docs/index.html").read_text()
+    script = (
+        html[html.index("function escapeHtml("):html.index("function ensureDateHasTimezone(")]
+        + html[html.index("function buildPopup("):html.index("function buildPickerPopup(")]
+        + """
+        const assert = require('node:assert/strict');
+        const getSourceLabel = getTimespanText = getCategoryColor = cachePopupFeature = () => '';
+        const popup = cancelled_by => buildPopup({properties: {cancelled_by}});
+        assert.ok(popup('NAVAREA XIX 30/25').includes('<strong>Cancelled by: NAVAREA XIX 30/25</strong>'));
+        assert.ok(popup('self').includes('<strong>Cancelled by: self</strong>'));
+        assert.ok(popup('<id>').includes('&lt;id&gt;'));
+        assert.ok(!popup(null).includes('Cancelled by:'));
+        assert.ok(!popup(undefined).includes('Cancelled by:'));
+        """
+    )
+    subprocess.run(["node", "-e", script], check=True)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is unavailable")
 def test_general_warning_classification() -> None:
     script = r"""
         const assert = require('node:assert/strict');

@@ -323,6 +323,7 @@ class NavwarnMessage:
     parse_issues: List[Dict[str, str]] = field(default_factory=list)
     corrections: List[Dict[str, Any]] = field(default_factory=list)
     coordinates_extracted: int = 0
+    cancelled_by: Optional[str] = None  # incoming reference from source metadata
 
     # --- Validity helpers ---
     def _parse_from_to_period(self) -> "Tuple[Optional[str], Optional[str]]":
@@ -481,16 +482,13 @@ class NavwarnMessage:
             return datetime(self.year, 1, 1, tzinfo=timezone.utc).isoformat()
         return None
 
-    def _compute_valid_until(self) -> Optional[str]:
-        """Extract self-cancellation date as ISO-8601 string.
+    def _self_cancel_until(self) -> Optional[str]:
+        """Extract an explicit self-cancellation time, not an activity end date.
 
-        Priority: structured cancel_date from XML > body-text parsing.
         Looks for 'THIS MSG' / 'THIS MESSAGE' / 'THIS' entries in
         cancellations and parses the embedded DTG.  When the year is
         omitted, it is inferred from the message's own dtg or year.
         """
-        if self.cancel_date:
-            return self.cancel_date
         month_map = {
             "JAN": 1,
             "FEB": 2,
@@ -658,7 +656,12 @@ class NavwarnMessage:
                         ).isoformat()
                     except ValueError:
                         pass
-        # Fall back to active-period TO date
+        return None
+
+    def _compute_valid_until(self) -> Optional[str]:
+        return self.cancel_date or self._self_cancel_until() or self._activity_end()
+
+    def _activity_end(self) -> Optional[str]:
         _, until_iso = self._parse_from_to_period()
         if until_iso:
             return until_iso
@@ -672,6 +675,15 @@ class NavwarnMessage:
             if m_ped:
                 return (broadcast_dt + timedelta(days=int(m_ped.group(1)))).isoformat()
         return None
+
+    def _validity_properties(self) -> dict:
+        self_end = self._self_cancel_until()
+        end = self.cancel_date or self_end or self._activity_end()
+        return {
+            "valid_from": self._compute_valid_from(),
+            "valid_until": end,
+            "cancelled_by": self.cancelled_by or ("self" if self_end and self_end == end else None),
+        }
 
     def geojson_geometry(self, circle_segments: int = 72) -> Optional[dict]:
         """Return a GeoJSON geometry object derived from parsed coordinates & geometry metadata.
@@ -717,8 +729,7 @@ class NavwarnMessage:
                 "radius_nm": self.radius,
                 "body": self.body,
                 "cancel_date": self.cancel_date,
-                "valid_from": self._compute_valid_from(),
-                "valid_until": self._compute_valid_until(),
+                **self._validity_properties(),
                 "corrections": self.corrections,
             },
         }
@@ -728,6 +739,7 @@ class NavwarnMessage:
         if not self.groups or len(self.groups) <= 1 or self.geometry == "circle":
             return [self.to_geojson_feature()]
         feats: List[dict] = []
+        validity = self._validity_properties()
         for idx, grp in enumerate(self.groups):
             if not grp:
                 continue
@@ -774,8 +786,10 @@ class NavwarnMessage:
                         "title": title,
                         "body": self.body,
                         "cancel_date": self.cancel_date,
-                        "valid_from": self._compute_valid_from(),
-                        "valid_until": self._compute_valid_until(),
+                        **validity,
+                        "cancellations": [
+                            c for c in self.cancellations if not c.upper().startswith("THIS")
+                        ],
                         "corrections": self.corrections,
                     },
                 }

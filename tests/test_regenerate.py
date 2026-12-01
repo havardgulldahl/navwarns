@@ -49,7 +49,6 @@ def _minimal_prip_feature(msg_id: str = "PRIP ARKHANGELSK 1/25") -> dict:
             "cancel_date": None,
             "valid_from": None,
             "valid_until": None,
-            "summary": None,
         },
     }
 
@@ -78,7 +77,6 @@ def _minimal_navwarn_feature(
             "cancel_date": None,
             "valid_from": None,
             "valid_until": None,
-            "summary": None,
         },
     }
 

@@ -29,6 +29,9 @@ jobs:
       - name: List files
         run: ls -lR current
 
+      - name: Attribute cancellations before filtering bulletins
+        run: python scripts/update_cancellation_metadata.py current history/$(date -u +%Y)
+
       - name: Remove stale no-expiry warnings
         run: python scripts/cleanup.py --stale 90
 

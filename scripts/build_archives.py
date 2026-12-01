@@ -23,11 +23,12 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from parser import FROM_TO_PERIOD_PATTERN  # noqa: E402
+from parser import FROM_TO_PERIOD_PATTERN, parse_cancellations  # noqa: E402
+from scraper import xml_canceller  # noqa: E402
 from status_bulletins import audit_bulletins, published_features  # noqa: E402
 from scraper_andoya import (
     parse_active_period as parse_andoya_active_period,
@@ -646,6 +647,7 @@ def _enrich_properties(
     props: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Add valid_from / valid_until if missing."""
+    previous_end = props.get("valid_until")
     _apply_andoya_active_period(props)
     if "valid_from" not in props or props["valid_from"] is None:
         props["valid_from"] = _compute_valid_from(props)
@@ -658,6 +660,8 @@ def _enrich_properties(
     vu = props.get("valid_until")
     if cd and vu and cd < vu:
         props["valid_until"] = cd
+    if props.get("cancelled_by") and _parse_iso_datetime(previous_end) != _parse_iso_datetime(props.get("valid_until")):
+        props["cancelled_by"] = None
     return props
 
 
@@ -1047,46 +1051,119 @@ def _backfill_last_seen_in_history_files(
     return updated
 
 
-def _resolve_cross_cancellations(features: List[Dict[str, Any]]) -> int:
-    """Propagate cross-cancel refs to set valid_until on the cancelled feature.
+def _resolve_cross_cancellations(
+    features: List[Dict[str, Any]], xml: Optional[XmlCancellations] = None
+) -> int:
+    """Resolve references before administrative bulletins are filtered out."""
+    index = cancellation_index(features, xml)
+    return sum(apply_cancellation_metadata(f, index, xml) for f in features)
 
-    When message B lists 'CANCEL HYDROARC NNN/YY' in its cancellations, the
-    valid_until of HYDROARC NNN/YY must not exceed B's valid_from.
-    Only tightens (advances) valid_until — never extends it.
-    """
-    by_id: Dict[str, List[Dict[str, Any]]] = {}
-    by_num_year: Dict[str, List[Dict[str, Any]]] = {}
-    for feat in features:
-        props = feat.get("properties") or {}
-        mid = props.get("msg_id") or feat.get("id") or ""
-        base_id = re.sub(r"#grp\d+$", "", mid).strip()
-        if not base_id:
-            continue
-        by_id.setdefault(base_id, []).append(feat)
-        m = re.search(r"(\d+/\d+)$", base_id)
-        if m:
-            by_num_year.setdefault(m.group(1), []).append(feat)
 
-    updated = 0
-    for feat in features:
-        props = feat.get("properties") or {}
-        cancels = props.get("cancellations") or []
-        canceller_from = props.get("valid_from")
-        if not cancels or not canceller_from:
+def _warning_id(feature: dict) -> str:
+    p = feature.get("properties") or {}
+    mid = p.get("parent_id") or p.get("msg_id") or feature.get("id") or ""
+    return re.sub(r"#grp\d+$", "", mid)
+
+
+CancellationIndex = dict[str, set[tuple[datetime, str, str]]]
+XmlCancellations = dict[tuple[str, datetime], tuple[datetime, str]]
+
+
+def xml_cancellation_index(paths: Iterable[Path]) -> XmlCancellations:
+    index = {}
+    for path in paths:
+        for ent in ET.parse(path).getroot():
+            source = xml_canceller(ent)
+            end = _parse_nga_date(ent.findtext("cancelDate") or "")
+            start = _parse_nga_date(ent.findtext("issueDate") or "")
+            number, year = ent.findtext("msgNumber"), ent.findtext("msgYear")
+            if source and start and end and start <= end and number and year:
+                region = ent.findtext("subregion")
+                mid = f"HYDROARC {number}/{year[-2:]}" + (f"({region})" if region else "")
+                index[mid, start] = (end, source)
+    return index
+
+
+def cancellation_index(
+    features: Iterable[dict], xml: Optional[XmlCancellations] = None
+) -> CancellationIndex:
+    index: CancellationIndex = {}
+    for feature in features:
+        p = feature.get("properties") or {}
+        mid = _warning_id(feature)
+        issued = _parse_iso_datetime(p.get("dtg")) or _parse_iso_datetime(p.get("valid_from"))
+        if not mid or not issued:
             continue
-        for ref in cancels:
-            if not ref or "THIS" in str(ref).upper():
-                continue  # skip self-cancel entries
-            cancelled = by_id.get(ref) or by_num_year.get(ref)
-            if not cancelled:
+        timestamp = p.get("valid_from")
+        if _parse_iso_datetime(timestamp) != issued:
+            timestamp = issued.isoformat()
+        refs = p.get("cancellations") or []
+        if (xml and (mid, issued) in xml) or ("cancellations" not in p and p.get("parent_id")):
+            # Legacy XML features sometimes put the incoming XML ID in this
+            # outgoing list. Only trust the bulletin text in that case.
+            refs = parse_cancellations((p.get("body") or "").upper())
+        family = re.fullmatch(r"(.+) \d+/\d+", mid)
+        for ref in refs:
+            if not isinstance(ref, str):
                 continue
-            for cfeat in cancelled:
-                cp = cfeat.get("properties") or {}
-                existing = cp.get("valid_until")
-                if existing is None or canceller_from < existing:
-                    cp["valid_until"] = canceller_from
-                    updated += 1
-    return updated
+            if re.fullmatch(r"\d+/\d+", ref):
+                if not family:
+                    continue
+                ref = f"{family[1]} {ref}"
+            if ref != mid and re.search(r"\d+/\d+", ref):
+                index.setdefault(ref, set()).add((issued, mid, timestamp))
+    return index
+
+
+def apply_cancellation_metadata(
+    feature: dict, index: CancellationIndex, xml: Optional[XmlCancellations] = None
+) -> bool:
+    """Attribute only the effective end, never a later scheduled cancellation."""
+    p = feature["properties"]
+    p.pop("summary", None)
+    end = _parse_iso_datetime(p.get("valid_until"))
+    original_end = end
+    issued_at = _parse_iso_datetime(p.get("dtg"))
+    valid_from = _parse_iso_datetime(p.get("valid_from"))
+    start = max(filter(None, (issued_at, valid_from)), default=None)
+    if start and end and end < start:
+        p["cancelled_by"] = None
+        return False
+    target = _warning_id(feature)
+    structured = xml.get((target, issued_at)) if xml and issued_at else None
+    if structured and start and structured[0] < start:
+        structured = None
+    if structured and (end is None or structured[0] <= end):
+        instant, source = structured
+        p["cancelled_by"] = source
+        if instant != end:
+            p["valid_until"] = instant.isoformat()
+        end = instant
+    elif structured and p.get("cancelled_by") == structured[1]:
+        p["cancelled_by"] = None
+    for issued, mid, timestamp in sorted(index.get(target, ())):
+        if start and issued < start:
+            continue
+        if structured and issued == end == structured[0]:
+            break
+        if end is None or issued <= end:
+            p["cancelled_by"] = mid
+            if issued != end:
+                p["valid_until"] = timestamp
+            return issued != original_end
+        break
+    # A previous build may have observed a canceller no longer in this batch.
+    if not p.get("cancelled_by"):
+        self_end = _extract_self_cancel_datetime(p) if end else None
+        if self_end and start and self_end < start and any(
+            c.get("code") == "self_cancel_before_valid_from"
+            and _parse_iso_datetime(c.get("before")) == self_end
+            and _parse_iso_datetime(c.get("after")) == end
+            for c in p.get("corrections") or []
+        ):
+            self_end = end
+        p["cancelled_by"] = "self" if end and self_end == end else None
+    return end != original_end
 
 
 def collect_features(year_dir: Path) -> List[Dict[str, Any]]:
@@ -1183,7 +1260,8 @@ def build_archive(
     for d in cancel_dirs:
         if d.is_dir():
             extra_cancellers.extend(collect_features(d))
-    n = _resolve_cross_cancellations(features + extra_cancellers)
+    xml = xml_cancellation_index(HISTORY_DIR.glob(f"broadcast-warn*msgYear={year}&output=xml.xml"))
+    n = _resolve_cross_cancellations(features + extra_cancellers, xml)
     if n:
         print(f"  {year}: cross-cancel resolved valid_until for {n} features")
 

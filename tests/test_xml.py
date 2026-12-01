@@ -148,6 +148,7 @@ def test_broadcast_warn_polygon_geometry():
     assert len(feats) == 1
     feat = feats[0]
     assert feat["geometry"]["type"] == "Polygon"
+    assert feat["properties"]["cancelled_by"] == "self"
     ring = feat["geometry"]["coordinates"][0]
     # Ring should be closed
     assert ring[0][0] == pytest.approx(ring[-1][0], abs=1e-6)
@@ -199,6 +200,7 @@ def test_broadcast_warn_inforce_parsing():
     assert len(msg.coordinates) == 0
     assert msg.cancel_date == "2022-06-24T13:48:00+00:00"
     assert "HYDROARC 1613/22" not in msg.cancellations
+    assert msg.to_geojson_feature()["properties"]["cancelled_by"] == "HYDROARC 1613/22"
 
     assert msg.inforce_warnings is not None
     assert len(msg.inforce_warnings) == 11

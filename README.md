@@ -40,6 +40,13 @@ the Python archive builder checks their explicit references against inferred war
 dates and logs conflicts and missing records. An omission from a list does not change
 a warning's expiry.
 
+The GeoJSON property `cancelled_by` identifies what ended the warning: `"self"`
+for an explicit self-expiry, or the ID of the bulletin that cancelled it. An
+earlier external cancellation takes precedence over a later scheduled expiry.
+`null` means no cancelling bulletin is known, even if `valid_until` is set
+(for example from an activity window or last sighting). Popups show the
+attribution only when known. The former `summary` property is no longer emitted.
+
 Kystverket NAVAREA XIX and NAVCO responses are kept as raw JSON snapshots in
 `history/<year>/NAVAREAXIX/` and `history/<year>/NAVCO/`. A changed response on
 the same day is saved separately; existing snapshots are not overwritten.

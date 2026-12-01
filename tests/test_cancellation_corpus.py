@@ -172,6 +172,7 @@ class TestHydroarc6126GeoJSON:
 
     def test_single_feature(self, features: list) -> None:
         assert len(features) == 1
+        assert features[0]["properties"]["cancelled_by"] == "self"
 
     def test_geometry_type_polygon(self, features: list) -> None:
         assert features[0]["geometry"]["type"] == "Polygon"
