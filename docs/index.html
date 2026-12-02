@@ -538,6 +538,9 @@
             accident: '#4575b4',
             navigation: '#fc8d59',
             cable: '#8c510a',
+            'Rig list': '#007c83',
+            'Distress/SAR': '#b21871',
+            'Marine Operations': '#5363a5',
             other: '#1a9850',
             default: '#6a3d9a'
         };
@@ -1266,7 +1269,7 @@
         }
 
         function addLegend() {
-            const mainCategories = ['military', 'accident', 'navigation', 'cable', 'other'];
+            const mainCategories = ['military', 'accident', 'Distress/SAR', 'navigation', 'cable', 'Marine Operations', 'Rig list', 'other'];
 
             const tsFiles = [
                 { file: 'scrape_timestamp_HYDROARC.txt', label: 'HYDRO/ARC' },

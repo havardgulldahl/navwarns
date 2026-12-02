@@ -7,6 +7,10 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .parser import refresh_topic_labels
+else:
+    from parser import refresh_topic_labels
 
 REFERENCE = r"\d+(?:/(?:\d{4}|\d{2}))?"
 LIST = rf"{REFERENCE}(?:(?:,\s*(?:AND )?| AND ){REFERENCE})*"
@@ -131,7 +135,10 @@ def audit_bulletins(features: list, year: int, archives: Path) -> None:
 
 
 def published_features(features: list) -> list:
-    return [f for f in features if parse_status_bulletin(f) is None]
+    published = [f for f in features if parse_status_bulletin(f) is None]
+    for feature in published:
+        refresh_topic_labels(feature.get("properties") or {})
+    return published
 
 
 def recent_bulletin_refs(feature: dict, cutoff: datetime, now: datetime) -> set[str]:

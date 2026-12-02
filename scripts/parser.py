@@ -1850,12 +1850,70 @@ def parse_cancellations(body: str) -> List[str]:
 from typing import Optional
 
 
+_DISTRESS = re.compile(
+    r"\b(?:DISTRESS\s+(?:SIGNAL|ALERT|BEACON)\s+RECEIVED|DISABLED\s+AND\s+ADRIFT|"
+    r"(?:MAN|PERSONS?)\s+OVERBOARD|PERSONS?\s+(?:REPORTED\s+)?MISSING|"
+    r"REQUESTING\s+ASSISTANCE|IN\s+NEED\s+OF\s+ASSISTANCE|RED\s+FLARE\s+SIGHTED|"
+    r"CAPSIZED\s+AND\s+ADRIFT|SEARCH\s+AND\s+RESCUE\s+(?:OPERATION|MISSION)S?)\b", re.I
+)
+_DRILL = re.compile(r"\b(?:EXERCISES?|DRILLS?)\b(?!\s+(?:(?:EXTREME\s+)?CAUTION|RIG)\b)", re.I)
+_MARINE_WORK = re.compile(
+    r"\b(?:(?:SEISMIC|GEOPHYSICAL|GEOPHISICAL|GEOTECHNICAL|HYDROGRAPHIC|UNDERWATER)\s+SURVE(?:Y|RY)S?|"
+    r"(?:SURVEY|HYDROGRAPHIC|GEOTECHNICAL|UNDERWATER|DIVING|DREDGING)\s+(?:OPERATIONS?|WORKS?)|"
+    r"DREDGING\s+(?:IN|VESSELS?|MAINTENANCE)|GEOPHYSICAL\s+WORKS|"
+    r"(?:ВОДОЛАЗНЫЕ|ДНОУГЛУБИТЕЛЬНЫЕ|ГИДРОТЕХНИЧЕСКИЕ|ГЕОФИЗИЧЕСКИЕ|СЕЙСМОРАЗВЕДОЧНЫЕ)\s+РАБОТЫ)\b", re.I
+)
+_CABLE_WORK = re.compile(
+    r"\b(?:(?:CABLE|PIPELINE)[\s-]+(?:LAYING|REPAIR|SURVEY|INSTALLATION|OPERATIONS?)|"
+    r"(?:REPAIR|INSTALLATION|LAYING)\s+OF\s+(?:(?:A|THE|SUBSEA|SUBMARINE)\s+)*(?:CABLE|PIPELINE))\b", re.I
+)
+
+
+def _activity_hazard(text: str) -> Optional[str]:
+    text = " ".join(text.upper().split())
+    if _DISTRESS.search(text) or (
+        re.search(r"\b(?:UNREPORTED|OVERDUE|DISABLED AND ANCHORED)\b", text)
+        and re.search(r"\b(?:ASSIST IF POSSIBLE|KEEP A SHARP LOOKOUT|PERSONS? ON BOARD)\b", text)
+    ) or (
+        "ADRIFT" in text and "ASSIST IF POSSIBLE" in text and "ON BOARD" in text
+    ):
+        if not _DRILL.search(text):
+            return "distress report"
+    if _MARINE_WORK.search(text) and not _CABLE_WORK.search(text):
+        return "marine operations"
+    return None
+
+
+_TOPIC_PHRASES = [
+    (re.compile(pattern, re.I), hazard)
+    for pattern, hazard in (
+        (r"\b(?:(?:NAVAL|NAVY|MILITARY|NATO|TORPEDO|BOMBING|JAMMING|SHIP'S|SHIPS')"
+         r"\s+EXERCISES?|SHIPS\s+EXERCISES)\b", "military exercise"),
+        (r"\bAIDS?\s+RESTORED\b", "aid restored"),
+        (r"\b(?:GPS|GNSS)\s+(?:SIGNAL\s+)?INTERFERENCE\b", "positioning interference"),
+        (r"\bICEBREAKING\s+ASSISTANCE\s+(?:IS\s+)?(?:TEMPORARILY\s+)?SUSPENDED\b", "icebreaking suspended"),
+        (r"\bSPACE\s+WEATHER\b", "space weather"),
+    )
+]
+
+
+def _phrase_hazard(body: str) -> Optional[str]:
+    return next((hazard for pattern, hazard in _TOPIC_PHRASES if pattern.search(body)), None)
+
+
 def classify_hazard(body: str) -> Optional[str]:
     """Very simple keyword-based hazard classifier with Russian PRIPs keywords."""
     if not body:
         return "general"
 
+    if _RIG_LIST_HEADING.search(body):
+        return "rig list"
+
     text = body.upper()
+    if activity := _activity_hazard(text):
+        return activity
+    if re.search(r"\bVESSEL\s+ON\s+FIRE\b", text):
+        return "vessel fire"
 
     # Derelict vessel
     # EN: DERELICT, ADRIFT, VESSEL, M/V
@@ -1900,11 +1958,13 @@ def classify_hazard(body: str) -> Optional[str]:
         or "ПРИЧАЛЬНЫЙ ОГОНЬ" in text
     ) and (
         "INOPERATIVE" in text
+        or re.search(r"\bIS\s+(?:MISSING|UNRELIABLE)\b", text)
         or "UNLIT" in text
         or "DAMAGED" in text
         or "EXTINGUISHED" in text
         or "NOT OPERATIVE" in text
         or "НЕ РАБОТАЕТ" in text
+        or re.search(r"\bНЕ\s+ДЕЙСТВУ(?:ЕТ|ЮТ)\b", text)
         or "НЕИСПРАВЕН" in text
         or "НЕ ИСПРАВЕН" in text
         or "НЕ ГОРИТ" in text
@@ -2021,10 +2081,19 @@ def classify_hazard(body: str) -> Optional[str]:
     ):
         return "cable"
 
-    return "general"
+    return _phrase_hazard(body) or "general"
 
 
 _HAZARD_TO_CATEGORY: dict = {
+    "rig list": ("Rig list", "Rig list"),
+    "military exercise": ("military", "Military Exercise"),
+    "distress report": ("Distress/SAR", "Distress Report"),
+    "vessel fire": ("accident", "Vessel on Fire"),
+    "aid restored": ("navigation", "Navigation Aid Restored"),
+    "positioning interference": ("navigation", "Positioning Interference"),
+    "icebreaking suspended": ("navigation", "Icebreaking Assistance Suspended"),
+    "marine operations": ("Marine Operations", "Marine Operations"),
+    "space weather": ("navigation", "Space Weather"),
     "firing_exercises": ("military", "Firing Exercises"),
     "hazardous operations": ("military", "Hazardous Operations"),
     "derelict vessel": ("accident", "Derelict Vessel"),
@@ -2039,10 +2108,32 @@ _HAZARD_TO_CATEGORY: dict = {
 
 
 def classify_category(hazard_type: Optional[str]) -> tuple:
-    """Map hazard_type to (category, title) without calling an LLM."""
+    """Map a hazard type to its display category and title."""
     return _HAZARD_TO_CATEGORY.get(
         hazard_type or "general", ("other", "General Warning")
     )
+
+
+def refresh_topic_labels(props: dict) -> None:
+    """Apply new phrase rules to stored warnings without discarding specific labels."""
+    body = props.get("body") or ""
+    if not body and not props.get("hazard_type"):
+        return
+    if _RIG_LIST_HEADING.search(body):
+        hazard = "rig list"
+    elif props.get("hazard_type") == "firing_exercises" or str(props.get("msg_id", "")).startswith("ANDOYA_"):
+        hazard = "firing_exercises"
+    elif activity := _activity_hazard(body):
+        hazard = activity
+    elif props.get("category") in (None, "other") and props.get("hazard_type") in (None, "general"):
+        hazard = classify_hazard(body)
+        if hazard == "general" and props.get("category"):
+            return
+    else:
+        return
+    if hazard:
+        category, title = classify_category(hazard)
+        props.update(hazard_type=hazard, category=category, title=title)
 
 
 def _coastal_area_edge(body: str, coords: List[Tuple[float, float]]) -> Optional[Tuple[str, str]]:

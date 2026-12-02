@@ -1,8 +1,8 @@
 python-dateutil>=2.9.0
 requests>=2.32.0
+pydantic>=1.9,<3  # PRIP scraper
 pytest>=8.0.0  # dev / tests
-openai>=1.0.0
-pyyaml>=6.0.0
+pyyaml>=6.0.0  # workflow tests
 beautifulsoup4>=4.13.5
 shapely>=2.0.0
 openpyxl>=3.1

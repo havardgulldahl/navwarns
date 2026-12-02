@@ -2,7 +2,22 @@ import json
 from pathlib import Path
 
 from scripts.build_archives import build_archive
-from scripts.status_bulletins import parse_status_bulletin
+from scripts.status_bulletins import parse_status_bulletin, published_features
+
+
+def test_published_labels_for_stored_features():
+    features = [{"properties": {"body": body, "category": category, "hazard_type": hazard}}
+                for body, category, hazard in (
+                    ("1. RIGLIST. CORRECT AT 0600", "navigation", "shoals"),
+                    ("NAVAL EXERCISE", "other", "general"),
+                    ("CABLE SURVEY OPERATIONS", "cable", "cable"),
+                    ("SURVEY OPERATIONS TOWING CABLES", "cable", "cable"),
+                    ("DISTRESS SIGNAL RECEIVED", "accident", "distress report"),
+                    ("GENERAL NOTICE TO MARINERS", None, "general"),
+                )]
+    assert [f["properties"]["category"] for f in published_features(features)] == [
+        "Rig list", "military", "cable", "Marine Operations", "Distress/SAR", "other"
+    ]
 
 
 def test_hydroarc_summary_and_mixed_warning():

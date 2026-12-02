@@ -222,6 +222,30 @@ def test_classify_hazard_general():
     assert classify_hazard("MISC INFO") == "general"
 
 
+@pytest.mark.parametrize(("body", "category"), [
+    ("1. Rig-list: CORRECT AT 0600. SHOAL BANK.", "Rig list"),
+    ("Mooring for drilling rigs. See latest rig list.", "other"),
+    ("SOUTHEASTERN BALTIC\nSHIPS EXERCISES", "military"),
+    ("SHIPS EXERCISE CAUTION DURING SEARCH AND RESCUE EXERCISE", "other"),
+    ("DISTRESS SIGNAL\nRECEIVED ON 406 MHZ", "Distress/SAR"),
+    ("S/V OVERDUE. VESSELS REQUESTED TO KEEP A SHARP LOOKOUT.", "Distress/SAR"),
+    ("MAN OVERBOARD DRILL", "other"),
+    ("ICEBREAKING ASSISTANCE SUSPENDED. REPORT TO RESCUE SUBCENTER.", "navigation"),
+    ("ADRIFT OBJECT. KEEP A SHARP LOOKOUT. REPORT TO RESCUE SUBCENTER.", "other"),
+    ("ОГНИ НЕ ДЕЙСТВУЮТ", "navigation"),
+    ("LIGHTBUOY IS MISSING.", "navigation"),
+    ("DRIFTING VESSEL ON FIRE. CREW RESCUED.", "accident"),
+    ("CANCEL PREVIOUS MSG, AIDS RESTORED.", "navigation"),
+    ("HYDROGRAPHIC OPERATIONS IN PROGRESS", "Marine Operations"),
+    ("GEOPHYSICAL SURVEY TOWING TWO CABLES", "Marine Operations"),
+    ("ВОДОЛАЗНЫЕ РАБОТЫ", "Marine Operations"),
+    ("DIVING OPERATIONS FOR CABLE REPAIR", "cable"),
+    ("SPACE WEATHER. GPS MAY BE DISRUPTED.", "navigation"),
+])
+def test_warning_topic_phrases(body, category):
+    assert classify_category(classify_hazard(body))[0] == category
+
+
 def test_classify_hazard_cable_en():
     assert classify_hazard("CABLE LAID ALONG LINE") == "cable"
     assert classify_hazard("PIPELINE CONSTRUCTION UNDERWAY") == "cable"
