@@ -1893,6 +1893,8 @@ _TOPIC_PHRASES = [
         (r"\b(?:GPS|GNSS)\s+(?:SIGNAL\s+)?INTERFERENCE\b", "positioning interference"),
         (r"\bICEBREAKING\s+ASSISTANCE\s+(?:IS\s+)?(?:TEMPORARILY\s+)?SUSPENDED\b", "icebreaking suspended"),
         (r"\bSPACE\s+WEATHER\b", "space weather"),
+        (r"\b(?:ЗАПРЕТН(?:ЫЕ|ЫЙ)\s+ПЛАВАНИЯ\s+ВСЕХ\s+СУДОВ|"
+         r"ПЛАВАНИЕ\s+ЗАПРЕЩЕНО)\b", "navigation restriction"),
     )
 ]
 
@@ -2094,6 +2096,7 @@ _HAZARD_TO_CATEGORY: dict = {
     "icebreaking suspended": ("navigation", "Icebreaking Assistance Suspended"),
     "marine operations": ("Marine Operations", "Marine Operations"),
     "space weather": ("navigation", "Space Weather"),
+    "navigation restriction": ("navigation", "Navigation Restriction"),
     "firing_exercises": ("military", "Firing Exercises"),
     "hazardous operations": ("military", "Hazardous Operations"),
     "derelict vessel": ("accident", "Derelict Vessel"),

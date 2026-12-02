@@ -241,6 +241,11 @@ def test_classify_hazard_general():
     ("ВОДОЛАЗНЫЕ РАБОТЫ", "Marine Operations"),
     ("DIVING OPERATIONS FOR CABLE REPAIR", "cable"),
     ("SPACE WEATHER. GPS MAY BE DISRUPTED.", "navigation"),
+    ("1.ЗАПРЕТНЫЕ ПЛАВАНИЯ ВСЕХ СУДОВ 23 НОЯБ ПО 22 ДЕК", "navigation"),
+    ("ЗАПРЕТНЫЙ ПЛАВАНИЯ\nВСЕХ СУДОВ", "navigation"),
+    ("ПЛАВАНИЕ ЗАПРЕЩЕНО В РАЙОНЕ", "navigation"),
+    ("ПЛАВАНИЕ ЗАПРЕЩЕНО. РАКЕТНЫЕ СТРЕЛЬБЫ.", "military"),
+    ("ПЛАВАНИЕ НЕ ЗАПРЕЩЕНО", "other"),
 ])
 def test_warning_topic_phrases(body, category):
     assert classify_category(classify_hazard(body))[0] == category
