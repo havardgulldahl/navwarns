@@ -590,6 +590,7 @@
             if (id.startsWith('HYDROARC')) return 'NGA HYDROARC';
             if (/^NAVAREA [A-E]\b/.test(id)) return 'NGA NAVAREA';
             if (id.startsWith('NAVAREA XIX')) return 'Kystverket NAVAREA XIX';
+            if (id.startsWith('NAVAREA I ')) return 'UKHO NAVAREA I';
             if (id.startsWith('NAVAREA XX')) return 'Rosatom NAVAREA XX';
             if (id.startsWith('PRIP MURMANSK')) return 'MAPM PRIP Murmansk';
             if (id.startsWith('PRIP ARKHANGELSK')) return 'MAPM PRIP Arkhangelsk';
@@ -1271,6 +1272,7 @@
                 { file: 'scrape_timestamp_HYDROARC.txt', label: 'HYDRO/ARC' },
                 { file: 'scrape_timestamp_NAVAREAXX.txt', label: 'NAVAREA XX' },
                 { file: 'scrape_timestamp_NAVAREAXIX.txt', label: 'NAVAREA XIX' },
+                { file: 'scrape_timestamp_NAVAREAI.txt', label: 'NAVAREA I' },
                 { file: 'scrape_timestamp_PRIP.txt', label: 'PRIP' },
                 { file: 'scrape_timestamp_NAVCO.txt', label: 'NAVCO' },
                 { file: 'scrape_timestamp_NAVTEX_SE.txt', label: 'NAVTEX Sweden' },

@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from parser import FROM_TO_PERIOD_PATTERN, parse_cancellations  # noqa: E402
 from feature_json import feature_json  # noqa: E402
 from scraper import xml_canceller  # noqa: E402
+import scraper_navareai  # noqa: E402
 from status_bulletins import audit_bulletins, published_features  # noqa: E402
 from scraper_andoya import (
     parse_active_period as parse_andoya_active_period,
@@ -876,6 +877,23 @@ def _scan_daily_presence(
             last_seen_cancelled.update(
                 (mid, date) for mid, date in source_last.items() if date < final_date
             )
+    latest = ""
+    admiralty_last: Dict[str, str] = {}
+    for path in sorted((year_dir / "NAVAREAI").glob("NAVAREAI_*.html")):
+        date = path.stem.removeprefix("NAVAREAI_")
+        try:
+            table = scraper_navareai.warning_table(path.read_bytes())
+            records_by_id = scraper_navareai.extract_warnings(table)
+        except (ValueError, OSError) as exc:
+            print(f"  SKIP (bad Admiralty snapshot): {path}: {exc}", file=sys.stderr)
+            continue
+        latest = date
+        for mid in records_by_id:
+            first_seen.setdefault(mid, date)
+            admiralty_last[mid] = date
+    last_seen_cancelled.update(
+        (mid, date) for mid, date in admiralty_last.items() if date < latest
+    )
     return first_seen, last_seen_cancelled
 
 
