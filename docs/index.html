@@ -1039,6 +1039,15 @@
                     });
                 },
                 onEachFeature: (feature, layer) => {
+                    const color = getCategoryColor(feature.properties?.category);
+                    function stylePolygon(part) {
+                        if (part instanceof L.Polygon) {
+                            part.setStyle({ color, fillColor: color });
+                        } else if (part instanceof L.LayerGroup) {
+                            part.eachLayer(stylePolygon);
+                        }
+                    }
+                    stylePolygon(layer);
                     layer.on('click', function (e) {
                         L.DomEvent.stopPropagation(e);
                         const overlapping = findFeaturesAtPoint(e.latlng);
