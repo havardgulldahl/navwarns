@@ -5,7 +5,40 @@ import logging
 import re
 import shutil
 from pathlib import Path
-from typing import List, Set
+from typing import Iterable, List, Set
+
+if __package__:
+    from .status_bulletins import recent_bulletin_refs
+else:
+    from status_bulletins import recent_bulletin_refs
+
+
+def record_in_force(current: Path, source: str, ids: Iterable[str],
+                    observed: datetime.datetime) -> None:
+    """Replace this source's positive evidence only after a successful scrape."""
+    current.mkdir(parents=True, exist_ok=True)
+    path = current / f".in_force_{source}"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"observed": observed.isoformat(), "ids": sorted(set(ids))},
+                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def recent_in_force(current: Path, cutoff: datetime.datetime, now: datetime.datetime) -> set[str]:
+    confirmed: set[str] = set()
+    for path in current.glob(".in_force_*"):
+        if path.suffix == ".tmp":
+            continue
+        record = json.loads(path.read_bytes())
+        if cutoff < datetime.datetime.fromisoformat(record["observed"]) <= now:
+            confirmed.update(record["ids"])
+    return confirmed
+
+
+def warning_id(feature: dict) -> str:
+    props = feature.get("properties") or {}
+    identity = props.get("parent_id") or props.get("msg_id") or feature.get("id")
+    return identity if isinstance(identity, str) else ""
 
 
 def identify_year(filename: str) -> str:
@@ -83,26 +116,33 @@ def cleanup(
             move_to_history(filename, current_dir, history_dir_base)
 
 
-def _read_first_props(path: Path) -> dict:
-    """Return properties dict from a Feature or first feature of a Collection."""
+def _read_features(path: Path) -> list:
     try:
         d = json.loads(path.read_text())
-    except Exception:
-        return {}
+    except (ValueError, OSError) as exc:
+        logging.warning("Skipping unreadable warning %s: %s", path, exc)
+        return []
     if not isinstance(d, dict):
-        return {}
+        return []
     if d.get("type") == "Feature":
-        props = d.get("properties")
+        return [d]
     elif d.get("type") == "FeatureCollection":
         feats = d.get("features") or []
-        if not isinstance(feats, list) or not feats:
-            return {}
-        if not isinstance(feats[0], dict):
-            return {}
-        props = feats[0].get("properties")
-    else:
-        return {}
-    return props if isinstance(props, dict) else {}
+        return feats if isinstance(feats, list) else []
+    return []
+
+
+def _past_stale_cutoff(props: dict, cutoff: datetime.datetime) -> bool:
+    start = props.get("valid_from")
+    if props.get("valid_until") is not None or not isinstance(start, str):
+        return False
+    try:
+        stamp = datetime.datetime.fromisoformat(start.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=datetime.timezone.utc)
+    return stamp <= cutoff
 
 
 def remove_stale_no_expiry(
@@ -115,35 +155,28 @@ def remove_stale_no_expiry(
 
     Returns list of paths that were moved (or would be moved in dry-run).
     """
-    cutoff = datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(
-        days=max_age_days
-    )
+    now = datetime.datetime.now(tz=datetime.timezone.utc)
+    cutoff = now - datetime.timedelta(days=max_age_days)
     moved: List[Path] = []
 
     for current_dir in current_dirs:
         if not current_dir.exists():
             continue
+        confirmed = recent_in_force(current_dir.parent, cutoff, now)
+        candidates: dict[Path, set[str]] = {}
         for file_path in sorted(current_dir.glob("*.json")):
-            props = _read_first_props(file_path)
-            if props.get("valid_until") is not None:
-                continue  # has explicit expiry; not stale
-            valid_from = props.get("valid_from")
-            if not isinstance(valid_from, str) or not valid_from:
-                continue  # no date info; skip conservatively
-            try:
-                vf_dt = datetime.datetime.fromisoformat(
-                    valid_from.replace("Z", "+00:00")
-                )
-                if vf_dt.tzinfo is None:
-                    vf_dt = vf_dt.replace(tzinfo=datetime.timezone.utc)
-            except ValueError:
+            features = _read_features(file_path)
+            if not features:
                 continue
-            if vf_dt < cutoff:
-                logging.info(
-                    "Stale no-expiry: %s (valid_from=%s)",
-                    file_path.name,
-                    valid_from,
-                )
+            for feature in features:
+                if isinstance(feature, dict) and isinstance(feature.get("properties"), dict):
+                    confirmed.update(recent_bulletin_refs(feature, cutoff, now))
+            if all(isinstance(f, dict) and isinstance(f.get("properties"), dict)
+                   and _past_stale_cutoff(f["properties"], cutoff) for f in features):
+                candidates[file_path] = {warning_id(f) for f in features}
+        for file_path, ids in candidates.items():
+            if ids.isdisjoint(confirmed):
+                logging.info("Stale no-expiry: %s", file_path.name)
                 if not dry_run:
                     move_to_history(file_path.name, current_dir, history_dir_base)
                 moved.append(file_path)

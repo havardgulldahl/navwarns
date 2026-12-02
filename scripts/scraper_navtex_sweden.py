@@ -333,6 +333,8 @@ def main() -> None:
     )
 
     # Write scrape timestamp
+    cleanup.record_in_force(CURRENT_DIR, "NAVTEX_SE", (w["msg_id"] for w in warnings),
+                            datetime.datetime.now(datetime.timezone.utc))
     ts_file = CURRENT_DIR / ".scrape_timestamp_NAVTEX_SE"
     with open(ts_file, "w", encoding="utf-8") as f:
         f.write(

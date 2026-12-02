@@ -472,20 +472,27 @@ def main(argv: list[str] | None = None) -> int:
         written = 0
         root = ET.fromstring(xml_text)
         if root.tag == "broadcast-warn":
+            messages = parse_broadcast_warn_xml(xml_text)
+            confirmed = {m.msg_id for m in messages if m.msg_id and not m.cancel_date}
             active_files = store_messages(
-                parse_broadcast_warn_xml(xml_text), force=args.force
+                messages, force=args.force
             )
             written = len(active_files)
             cleanup.cleanup(active_files, OUTPUT_DIR, "HYDROARC_*.json")
         else:
             all_active = set()
+            confirmed = set()
             for block in extract_msg_text_blocks(xml_text):
+                messages = navparser.parse_navwarns(block)
+                confirmed.update(m.msg_id for m in messages if m.msg_id)
                 active_files = store_messages(
-                    navparser.parse_navwarns(block), force=args.force
+                    messages, force=args.force
                 )
                 written += len(active_files)
                 all_active.update(active_files)
             cleanup.cleanup(all_active, OUTPUT_DIR, "HYDROARC_*.json")
+        cleanup.record_in_force(CURRENT_DIR, "HYDROARC", confirmed,
+                                datetime.datetime.now(datetime.timezone.utc))
         print(f"Wrote {written} new/updated message files")
         if written > 0:
             with open(

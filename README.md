@@ -4,6 +4,7 @@ Scraping, parsing, interpreting and mapping NAVWARN (navigational warning) bulle
 
 Current data sources:
 
+* [UK Hydrographic Office NAVAREA I warnings](https://msi.admiralty.co.uk/RadioNavigationalWarnings#navarea1) (excludes UK Coastal/WZ warnings)
 * Navigational warnings for the Barents, White and Kara seas by Rosatom
 * Coastal warnings for Murmansk, Arkhangelsk 
 * HYDROARC warnings by Norway and Canada 
@@ -40,11 +41,23 @@ the Python archive builder checks their explicit references against inferred war
 dates and logs conflicts and missing records. An omission from a list does not change
 a warning's expiry.
 
+Run `python -m scripts.scraper_navareai` to refresh NAVAREA I. The scraper
+archives the daily Admiralty table under `history/<year>/NAVAREAI/` and moves
+withdrawn features to history. Only NAVAREA I references listed as warnings,
+not references mentioned inside their text, count as sightings.
+
 The daily pull and regeneration use the same live-map builder. It deduplicates
 by warning ID and body and excludes warnings whose expiry has passed. Without
 an expiry, a warning stays on the live map if its start is less than 90 days
-old or unknown. ISO timestamps may include fractional seconds. This cutoff
-does not remove records from history. To rebuild just the live map, run
+old, is unknown, or the issuing source has confirmed that warning in the last
+90 days. Both stale-file cleanup and map publication use the same per-source
+confirmation lists under `current/.in_force_*`. These record individual IDs
+from active feeds (NGA, Admiralty, Swedish NAVTEX), explicitly active
+Kystverket records, and the dated PRIP in-force rosters. Both checks also accept
+explicit active references in recognized, recently issued status bulletins,
+not every warning mentioned in text or still present on a website. A failed fetch does
+not refresh confirmation. Confirmations never override a known expiry or
+prevent a scraper from archiving a withdrawn warning. To rebuild the live map, run
 `python -m scripts.regenerate --live-map-only`.
 
 Scraping and regeneration write individual warning files as UTF-8 JSON with
@@ -134,6 +147,20 @@ ranges can define a rectangle: `73 N to 78 N and 018 E to 025 E`, or
 `68° and 70,5° north, and 013° and 019° east`. Distinct rectangles stay
 separate even if they overlap. One-sided, degenerate, pole-touching or
 ambiguous antimeridian bounds are not converted.
+
+## Nightly scrape schedule
+
+| Time (UTC) | Sources |
+| --- | --- |
+| 01:00 | HYDROARC, Rosatom (NAVAREA XX), PRIP |
+| 04:00 | Kystverket (NAVAREA XIX and NAVCO), NAVTEX Sweden, NAVAREA I, Andøya |
+
+Use **Actions → Fetch NAVWARNs → Run workflow** to run both batches. Scheduled
+and manual batches share a writer queue: each starts from the latest default
+branch, attributes cancellations, cleans stale warnings, rebuilds the live map
+and current-year archive, then commits the results together. A failed source
+does not stop other scrapers. Each batch copies only its sources' recorded
+timestamps; a missing timestamp leaves the published value unchanged.
 
 ## Run it yourself
 

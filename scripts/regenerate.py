@@ -33,12 +33,14 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional
 try:
     from . import parser as navparser  # type: ignore
     from . import build_archives  # type: ignore
-    from .status_bulletins import published_features
+    from .cleanup import recent_in_force, warning_id
+    from .status_bulletins import published_features, recent_bulletin_refs
     from .feature_json import feature_json
 except ImportError:  # running as a script
     import importlib.util
     import pathlib
-    from status_bulletins import published_features
+    from status_bulletins import published_features, recent_bulletin_refs
+    from cleanup import recent_in_force, warning_id
     from feature_json import feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
@@ -128,6 +130,9 @@ def _live_features(features: List[dict], now: datetime) -> List[dict]:
 
     live = []
     cutoff = now - timedelta(days=90)
+    confirmed = recent_in_force(CURRENT_DIR, cutoff, now)
+    for feat in unique.values():
+        confirmed.update(recent_bulletin_refs(feat, cutoff, now))
     for feat in unique.values():
         props = feat.get("properties") or {}
         field = "valid_until" if props.get("valid_until") is not None else "valid_from"
@@ -136,7 +141,9 @@ def _live_features(features: List[dict], now: datetime) -> List[dict]:
             if stamp is None:
                 logging.warning("Excluding %s from live map: invalid %s", feat.get("id"), field)
                 continue
-            if stamp <= (now if field == "valid_until" else cutoff):
+            if field == "valid_until" and stamp <= now:
+                continue
+            if field == "valid_from" and stamp <= cutoff and warning_id(feat) not in confirmed:
                 continue
         live.append(feat)
     return published_features(live)

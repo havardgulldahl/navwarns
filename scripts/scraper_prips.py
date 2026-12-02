@@ -128,6 +128,44 @@ def extract_prips_from_html(html: bytes) -> List[Prip]:
     return prips
 
 
+def record_roster(html: bytes) -> None:
+    """Only the dated roster confirms a PRIP; older texts remain on these pages."""
+    soup = BeautifulSoup(html, "html.parser")
+    regions = {"МУРМАНСК": "MURMANSK", "АРХАНГЕЛЬСК": "ARKHANGELSK", "ЗАПАД": "WEST"}
+    for header in soup.find_all("b"):
+        m = re.fullmatch(r"ДЕЙСТВУЮЩИЕ ПРИП (\w+) НА (\d{6}) (\w+) (\d{4}) ГОДА",
+                         " ".join(header.get_text().upper().split()))
+        if not m or m[1] not in regions:
+            continue
+        month = navparser._ru_month_to_en(m[3][:3])
+        block = header.find_next_sibling("pre")
+        if not month or not block:
+            break
+        observed = datetime.datetime.strptime(f"{m[2]} {month} {m[4]}", "%d%H%M %b %Y")
+        region = regions[m[1]]
+        roster = block.get_text().partition("=")[0]
+        ids = set()
+        series_year = None
+        for line in roster.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            series = re.fullmatch(r"(\d{4})\s+ГОД\s+([\d,\s]+)", line)
+            if series:
+                series_year, line = series.groups()
+            if series_year and re.fullmatch(r"[\d,\s]+", line):
+                ids.update(f"PRIP {region} {int(n)}/{series_year[-2:]}"
+                           for n in re.findall(r"\d+", line))
+            elif series_year:
+                break
+        if ids:
+            cleanup.record_in_force(CURRENT_DIR, f"PRIP_{region}", ids,
+                                    observed.replace(tzinfo=datetime.timezone.utc))
+            return
+        break
+    logging.warning("No dated in-force roster recognized on PRIP page")
+
+
 def serialize_message(msg: Any) -> dict:
     if hasattr(msg, "to_geojson_feature"):
         return msg.to_geojson_feature()
@@ -166,6 +204,7 @@ def main(parse_files: List = []):
                 resp = fetch(url)
                 save_content(resp.content, filename_from_url(url))
                 raw_prips.extend(extract_prips_from_html(resp.content))
+                record_roster(resp.content)
             except Exception as e:
                 logging.error("Failed to download %s: %s", url, e)
 

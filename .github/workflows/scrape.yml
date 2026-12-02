@@ -2,63 +2,21 @@ name: Fetch NAVWARNs
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # every day at 01 am
+    - cron: "0 1 * * *"
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  scrape:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write  # to allow pushing changes
-    steps:
-      - name: Checkout
-        run: git clone $GITHUB_SERVER_URL/$GITHUB_REPOSITORY .
-      - run: pip install -r requirements.txt
-      - run: python scripts/scraper.py
-        continue-on-error: true
-      - run: python scripts/scraper_rosatom.py
-        continue-on-error: true
-      - run: python scripts/scraper_prips.py
-        continue-on-error: true
-      - run: python scripts/scraper_navareaxix_api.py --source all
-        continue-on-error: true
-      - run: python scripts/scraper_navtex_sweden.py
-        continue-on-error: true
-      - run: python scripts/scraper_andoya.py
-        continue-on-error: true
-      - name: List files
-        run: ls -lR current
-
-      - name: Attribute cancellations before filtering bulletins
-        run: python scripts/update_cancellation_metadata.py current history/$(date -u +%Y)
-
-      - name: Remove stale no-expiry warnings
-        run: python scripts/cleanup.py --stale 90
-
-      - name: Merge individual features into navwarns.geojson
-        run: python -m scripts.regenerate --live-map-only
-
-      - name: Rebuild current-year archive
-        run: python scripts/build_archives.py $(date -u +%Y)
-
-      - name: Commit and push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for source in HYDROARC NAVAREAXX PRIP NAVAREAXIX NAVCO NAVTEX_SE ANDOYA; do
-            timestamp="current/.scrape_timestamp_${source}"
-            if [ -f "$timestamp" ]; then
-              cp "$timestamp" "docs/scrape_timestamp_${source}.txt"
-            else
-              printf '::warning::No scrape timestamp for %s; keeping previous timestamp.\n' "$source"
-            fi
-          done
-          if [ -f current/navwarns.geojson ]; then
-            cp current/navwarns.geojson docs/navwarns.geojson
-          fi
-          git add -- current history docs
-          git commit -m "Update NavWARNs" || echo "No changes"
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
-          git push
+  early:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * *'
+    uses: ./.github/workflows/scrape-batch.yml
+    with:
+      batch: early
+  late:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 4 * * *'
+    uses: ./.github/workflows/scrape-batch.yml
+    with:
+      batch: late

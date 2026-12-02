@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -19,6 +20,18 @@ NGA_FOOTER = (
     r"THE COMPLETE TEXT OF ALL IN-FORCE HYDROARC BROADCAST WARNINGS ARE AVAILABLE "
     r"ON THE NGA MARITIME SAFETY INFORMATION WEBSITE AT: MSI\.NGA\.MIL/NAVWARNINGS\.?"
     r"(?: ALTERNATIVELY, THESE MAY BE REQUESTED BY E-MAIL FROM NGA AT NAVSAFETY@NGA\.MIL\.?)?"
+)
+UKHO_NOTES = (
+    r"NOTES: A\. TEXTS OF NAVAREA I WARNINGS ISSUED EACH WEEK ARE PUBLISHED IN WEEKLY "
+    r"EDITIONS OF THE ADMIRALTY NOTICES TO MARINERS BULLETIN \(ANMB\)\. "
+    r"B\. NAVAREA I WARNINGS LESS THAN 42 DAYS OLD \(\d+/\d+ ONWARD\) ARE PROMULGATED "
+    r"VIA ENHANCED GROUP CALL \(EGC\) AND/OR RELEVANT NAVTEX TRANSMITTERS\. "
+    r"C\. THE COMPLETE TEXTS OF ALL IN-FORCE NAVAREA I WARNINGS, INCLUDING THOSE WHICH "
+    r"ARE NO LONGER BEING BROADCAST, ARE REPRINTED IN SECTION III OF ANMB IN WEEKS "
+    r"1, 13, 26 AND 39 AND ARE ALSO AVAILABLE FROM THE UKHO WEBSITE AT: "
+    r"HTTPS://MSI\.ADMIRALTY\.CO\.UK/RADIONAVIGATIONALWARNINGS\. "
+    r"ALTERNATIVELY, THESE MAY BE REQUESTED BY E-MAIL FROM NAVAREA I CO-ORDINATOR AT: "
+    r"NAVWARNINGS@UKHO\.GOV\.UK"
 )
 
 
@@ -56,6 +69,8 @@ def parse_status_bulletin(feature: dict) -> dict[str, set[str]] | None:
     )
     text, matched = re.subn(heading, "", text)
     if matched:
+        if family == "NAVAREA I":
+            text = re.sub(UKHO_NOTES, "", text)
         text = text.removeprefix("ALL THE INFORCE WARNINGS ARE LISTED HERE.")
         text = re.sub(NGA_FOOTER, "", text).replace("SEE LATEST BULLETINS FOR DETAILS.", "")
         text = re.sub(rf"(\d{{4}}) SERIES:\s*({LIST})", lambda m: collect(m[2], active, m[1]), text)
@@ -117,6 +132,23 @@ def audit_bulletins(features: list, year: int, archives: Path) -> None:
 
 def published_features(features: list) -> list:
     return [f for f in features if parse_status_bulletin(f) is None]
+
+
+def recent_bulletin_refs(feature: dict, cutoff: datetime, now: datetime) -> set[str]:
+    """A dated in-force list is positive evidence even if it is not published."""
+    props = feature.get("properties") or {}
+    stamp = props.get("dtg") or props.get("valid_from")
+    if not isinstance(stamp, str):
+        return set()
+    try:
+        issued = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        return set()
+    if issued.tzinfo is None:
+        issued = issued.replace(tzinfo=timezone.utc)
+    if cutoff < issued <= now and (refs := parse_status_bulletin(feature)):
+        return refs["active"]
+    return set()
 
 
 if __name__ == "__main__":

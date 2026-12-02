@@ -8,12 +8,12 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Tag
 
 if __package__:
-    from .cleanup import cleanup
+    from .cleanup import cleanup, record_in_force
     from .parser import parse_navwarns
     from .scraper_navareaxix_api import write_features
     from .scraper_navtex_sweden import fetch
 else:
-    from cleanup import cleanup
+    from cleanup import cleanup, record_in_force
     from parser import parse_navwarns
     from scraper_navareaxix_api import write_features
     from scraper_navtex_sweden import fetch
@@ -80,6 +80,7 @@ def run(html: bytes, current: Path, history: Path) -> None:
     out = current / "navwarns"
     active = write_features(features, out)
     cleanup(active, out, "NAVAREA_I_*.json", history)
+    record_in_force(current, "NAVAREAI", warnings, now)
     (current / ".scrape_timestamp_NAVAREAI").write_text(now.isoformat() + "\n")
     logging.info("Processed %d NAVAREA I warnings", len(warnings))
 

@@ -360,6 +360,11 @@ def run_source(
     cleanup.cleanup(active, out_dir, source.cleanup_glob, history_dir)
 
     current_dir.mkdir(parents=True, exist_ok=True)
+    cleanup.record_in_force(
+        current_dir, source.key,
+        (f["id"] for f in features if (f["properties"]["status"] or "").lower() == "active"),
+        datetime.datetime.now(datetime.timezone.utc),
+    )
     ts_file = current_dir / f".scrape_timestamp_{source.key}"
     ts_file.write_text(
         f"{datetime.datetime.now(datetime.timezone.utc).isoformat()}\n",
