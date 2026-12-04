@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 474/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      9.693668,
+      63.849888
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-02T23:30:00",
+    "raw_dtg": "022330Z DEC 26",
+    "msg_id": "NAVCO 474/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "HALDORHAMN LIGHT 63-50.99N 009-41.62E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-02T23:30:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 870532,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-03T00:45:06.783458+00:00",
+    "source": "kystverket-api",
+    "location": "Haldorhamn",
+    "norwegianchart": "43",
+    "fdv_objectid": 2423.0,
+    "message_no": "HALDORHAMN LYKT 63-50.99N 009-41.62E ER SLUKKET"
+  }
+}

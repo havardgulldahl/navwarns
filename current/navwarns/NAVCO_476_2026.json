@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 476/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      23.661712,
+      70.666293
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-03T13:41:00",
+    "raw_dtg": "031341Z DEC 26",
+    "msg_id": "NAVCO 476/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "FUGLENES MOLO LIGHT 70-39.98N 023-39.70E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-03T13:41:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 870564,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-03T14:45:04.620349+00:00",
+    "source": "kystverket-api",
+    "location": "Fuglenes molo",
+    "norwegianchart": "98",
+    "fdv_objectid": 4158.0,
+    "message_no": "FUGLENES MOLO LANTERNE 70-39.98N 023-39.70E ER SLUKKET"
+  }
+}

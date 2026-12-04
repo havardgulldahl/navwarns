@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "id": "LITHUANIAN NAV WARN 092/26",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      21.0485,
+      55.731
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-02T09:30:00",
+    "raw_dtg": "020930Z DEC 26",
+    "msg_id": "LITHUANIAN NAV WARN 092/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "general",
+    "category": "other",
+    "title": "General Warning",
+    "geometry_kind": "point",
+    "invalid_geometries": [
+      "LITHUANIAN NAV WARN 092/26: omitted coordinate 55-43.50N 21-05.95E (lon:invalid_format)"
+    ],
+    "radius_nm": null,
+    "body": "[South-eastern Baltic] LITHUANIAN NAV WARN 092/26\nSOUTH-EASTERN BALTIC. SEAPORT OF KLAIPEDA – RADAR BEACON\n1. A RADAR BEACON, RACON MO(P), HAS BEEN REMOVED\nFROM PSN: 55-43.86N 021-02.91E.\n2. A RADAR BEACON, RACON MO(P), HAS BEEN ESTABLISHED\nON THE “ĮPLAUKOS PIRMINIS” (0008.1, C3335) ISO.R.3S,\nIN PSN: 55-43.50N 21-05.95E.\nCANCEL LITHUANIAN NAV WARN 074(T)/26.",
+    "cancel_date": null,
+    "valid_from": "2026-12-02T09:30:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": []
+  }
+}

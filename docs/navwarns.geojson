@@ -40,8 +40,8 @@
         ]
       },
       "properties": {
-        "dtg": "2026-12-01T16:51:23.268038+00:00",
-        "raw_dtg": "011651Z DEC 26",
+        "dtg": "2026-12-04T04:55:28.992705+00:00",
+        "raw_dtg": "040455Z DEC 26",
         "msg_id": "ANDOYA_Nordmela",
         "year": 2026,
         "cancellations": [],
@@ -51,7 +51,7 @@
         "body": "27222: ''ANDOYASPACE SJO START'' for påmelding- ''ANDOYASPACE SJO STOPP'' for avmelding Name: Nordmela Description: Andøya Space is planning an operational activity on the sea west from Andøya, from 08.12.2026 to 12.12.2026. Activ launch window between 17:00 - 01:00 UTC. The danger area is indicated in yellow prior to activation and red when activated. Andøya Space requests that no vessels are present in the area during this period. The danger area is deactivated and goes back to yellow as soon as the activity is finished. Should there be a need for transit or use of the area, this can be coordinated with Andøya Space. The operations centre is staffed during the launch window 15:00 to 01:00 UTC. Contact us on phone 94 07 59 44, or on maritime channel 16/14 with call sign ''Andøya Space''. Outside the launch window, inquiries can be sent to mso@andoyaspace.no or call phone 94 07 59 44. For SMS-notification, send to 27222: ''ANDOYASPACE SJO START'' to subscribe. ''ANDOYASPACE SJO STOPP'' to unsubscribe.",
         "cancel_date": null,
         "cancelled_by": null,
-        "valid_from": "2026-12-01T16:51:23.268038+00:00",
+        "valid_from": "2026-12-04T04:55:28.992705+00:00",
         "valid_until": null,
         "source": "BarentsWatch/Andoya",
         "area_name": "Nordmela",
@@ -79,6 +79,36 @@
         "body": "[Western Baltic] BALTIC SEA NAV WARN 030/26\nSOUTHERN, SOUTHEASTERN, CENTRAL AND NORTHERN BALTIC, GULF OF FINLAND, GULF OF RIGA AND SEA OF AALAND.\nGNSS, AIS, RADAR AND DGPS INTERFERENCE OBSERVED IN AREA.\nMARINERS ADVISED TO EXERCISE CAUTION\nAND BE PREPARED FOR NAVIGATION IMPACTS.",
         "cancel_date": null,
         "valid_from": "2026-10-12T09:12:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DANISH NAV WARN 469/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.021666666666667,
+          54.99166666666667
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T19:15:00",
+        "raw_dtg": "031915Z DEC 26",
+        "msg_id": "DANISH NAV WARN 469/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[The Belts] DANISH NAV WARN 469/26\nDENMARK. GREAT BELT. LANGELAND BELT.\nSAFE WATER LIGHT BUOY \"4\" 54-59.5N\n011-01.3E OFF STATION.",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T19:15:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -1240,6 +1270,36 @@
     },
     {
       "type": "Feature",
+      "id": "LATVIAN NAV WARN 029/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.883333333333333,
+          56.71666666666667
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T08:57:00",
+        "raw_dtg": "030857Z DEC 26",
+        "msg_id": "LATVIAN NAV WARN 029/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "hazardous operations",
+        "category": "military",
+        "title": "Hazardous Operations",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Central Baltic] LATVIAN NAV WARN 029/26\n030900 UTC DEC\nLATVIAN NAV WARN 029/26\nCENTRAL BALTIC\nLIEPAJA NORTHWARDS.\nFIRING EXERCISE IN PROGRESS\nDEC 07 FROM 0800-1500 UTC\nDEC 08 FROM 0800-1300 UTC\nIN M2 AREA WITH A RADIUS OF 9 NM FROM CENTER PSN 56-43.00N 020-53.00E\nAREA CLOSED FOR NAVIGATION DURING EXERCISE\nWIDE BERTH REQUESTED\nINFORMATION ON RESTRICTIONS ON VHF CH 16\nCANCEL THIS MSG ON 081300 UTC DEC",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T08:57:00+00:00",
+        "valid_until": "2026-12-08T13:00:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
       "id": "LITHUANIAN NAV WARN 075/26",
       "geometry": {
         "type": "Polygon",
@@ -1295,6 +1355,39 @@
         "body": "[South-eastern Baltic] LITHUANIAN NAV WARN 075/26\nSOUTH-EASTERN BALTIC\nSEAPORT OF SVENTOJI – DREDGING AND CONSTRUCTION WORKS\nDREDGING AND CONSTRUCTION WORKS ARE TAKING PLACE IN THE AREA\nBOUNDED BY THE FOLLOWING POSITIONS:\n56-01.98N 021-04.29E\n56-01.96N 021-03.95E\n56-02.01N 021-03.91E\n56-02.02N 021-03.87E\n56-01.96N 021-03.78E\n56-01.83N 021-03.83E\n56-01.77N 021-04.02E\nVESSELS ARE ADVISED TO NAVIGATE WITH CAUTION IN THIS AREA.",
         "cancel_date": null,
         "valid_from": "2026-10-27T10:04:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LITHUANIAN NAV WARN 092/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0485,
+          55.731
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T09:30:00",
+        "raw_dtg": "020930Z DEC 26",
+        "msg_id": "LITHUANIAN NAV WARN 092/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "invalid_geometries": [
+          "LITHUANIAN NAV WARN 092/26: omitted coordinate 55-43.50N 21-05.95E (lon:invalid_format)"
+        ],
+        "radius_nm": null,
+        "body": "[South-eastern Baltic] LITHUANIAN NAV WARN 092/26\nSOUTH-EASTERN BALTIC. SEAPORT OF KLAIPEDA – RADAR BEACON\n1. A RADAR BEACON, RACON MO(P), HAS BEEN REMOVED\nFROM PSN: 55-43.86N 021-02.91E.\n2. A RADAR BEACON, RACON MO(P), HAS BEEN ESTABLISHED\nON THE “ĮPLAUKOS PIRMINIS” (0008.1, C3335) ISO.R.3S,\nIN PSN: 55-43.50N 21-05.95E.\nCANCEL LITHUANIAN NAV WARN 074(T)/26.",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T09:30:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -1669,53 +1762,57 @@
     },
     {
       "type": "Feature",
-      "id": "NAVAREA XIX 138/26",
+      "id": "NAVAREA XIX 142/26",
       "geometry": {
         "type": "MultiPoint",
         "coordinates": [
           [
             5.303333,
-            67.026667
+            67.026833
           ],
           [
-            6.658333,
-            65.088333
+            6.659833,
+            65.087833
           ],
           [
-            7.353333,
-            65.368333
+            7.354667,
+            65.3695
           ],
           [
-            20.126667,
-            72.39
+            7.54,
+            65.932833
+          ],
+          [
+            20.1255,
+            72.3905
           ]
         ]
       },
       "properties": {
-        "dtg": "2026-11-23T06:30:00",
-        "raw_dtg": "230630Z NOV 26",
-        "msg_id": "NAVAREA XIX 138/26",
+        "dtg": "2026-12-02T18:30:00",
+        "raw_dtg": "021830Z DEC 26",
+        "msg_id": "NAVAREA XIX 142/26",
         "year": 2026,
         "inforce_warnings": [],
         "cancellations": [
-          "NAVAREA XIX 137/26"
+          "NAVAREA XIX 138/26"
         ],
         "hazard_type": "rig list",
         "category": "Rig list",
         "title": "Rig list",
         "geometry_kind": "multipoint",
         "radius_nm": null,
-        "body": "Navarea XIX 138/26. Riglist. Correct at 221849 UTC Nov 26\nNorwegian Sea: North of 65N, east of 5W.\n72-23.43N 020-07.61E - Transocean Enabler\n67-01.65N 005-18.22E - Transocean Norge\n65-22.17N 007-21.28E - Transocean Encourage\n65-05.30N 006-39.57E - Island Innovator\nNotes:\nA. Rigs are protected by a 500 metre safety zone.\nB. For rigs located south of 65N, refer to Navarea I warnings or visit www.ukho.gov.uk/rnw\nCancel Navarea XIX 137/26.",
+        "body": "Navarea XIX 142/26\n1. Riglist. Correct at 021334 utc dec 26\nNorwegian Sea: north of 65n, east of 5w.\n\n72-23.43n 020-07.53e - Transocean Enabler\n67-01.61n 005-18.20e - Transocean Norge\n65-55.97n 007-32.40e - Deepsea Yantai\n65-22.17n 007-21.28e - Transocean Encourage\n65-05.27n 006-39.59e - Island Innovator\n\nNotes:\na. Rigs are protected by a 500 metre safety zone.\nb. For rigs located south of 65n, refer to navarea i warnings or visit www.ukho.gov.uk/rnw\n2. Cancel navarea xix 138/26",
         "cancel_date": null,
-        "valid_from": "2026-11-23T06:30:00+00:00",
+        "valid_from": "2026-12-02T18:30:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": [],
         "geometry_source": "api-wkt",
-        "eventid": 863434,
+        "eventid": 870524,
         "status": "active",
         "eventclass": "NA19",
-        "updated_at": "2026-11-22T20:00:05.772449+00:00",
+        "updated_at": "2026-12-02T14:45:12.692737+00:00",
         "source": "kystverket-api"
       }
     },
@@ -1797,46 +1894,6 @@
         "norwegianchart": "76",
         "fdv_objectid": 3665.0,
         "message_no": "NYKVÅG, NEDRE OVERETT LANTERNE 68-46.72N 014-27.88E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 464/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          5.054829,
-          61.332363
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-29T11:45:00",
-        "raw_dtg": "291145Z NOV 26",
-        "msg_id": "NAVCO 464/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "GRANESUND LIGHT 61-19.94N 005-03.29E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-11-29T11:45:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 863977,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-11-29T13:00:09.996159+00:00",
-        "source": "kystverket-api",
-        "location": "Granesund",
-        "norwegianchart": "25",
-        "fdv_objectid": 1459.0,
-        "message_no": "GRANESUND LYKT 61-19.94N 005-03.29E ER SLUKKET"
       }
     },
     {
@@ -1997,6 +2054,246 @@
         "norwegianchart": "5",
         "fdv_objectid": 100001004.0,
         "message_no": "KALVSUNDET LYSBOEYE 59-02.51N 009-44.41E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 472/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.637044,
+          68.965013
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T22:04:00",
+        "raw_dtg": "022204Z DEC 26",
+        "msg_id": "NAVCO 472/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ANDØYBRU, Ø LIGHT 68-57.90N 015-38.22E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T22:04:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870528,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-02T23:15:06.353114+00:00",
+        "source": "kystverket-api",
+        "location": "Andøybru, Ø",
+        "norwegianchart": "78",
+        "fdv_objectid": 100000112.0,
+        "message_no": "ANDØYBRU, Ø LANTERNE 68-57.90N 015-38.22E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 473/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.635047,
+          68.965592
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T22:04:00",
+        "raw_dtg": "022204Z DEC 26",
+        "msg_id": "NAVCO 473/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ANDØYBRU, V LIGHT 68-57.94N 015-38.10E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T22:04:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870530,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-02T23:15:06.353114+00:00",
+        "source": "kystverket-api",
+        "location": "Andøybru, V",
+        "norwegianchart": "78",
+        "fdv_objectid": 100000113.0,
+        "message_no": "ANDØYBRU, V LANTERNE 68-57.94N 015-38.10E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 474/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.693668,
+          63.849888
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T23:30:00",
+        "raw_dtg": "022330Z DEC 26",
+        "msg_id": "NAVCO 474/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "HALDORHAMN LIGHT 63-50.99N 009-41.62E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T23:30:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870532,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-03T00:45:06.783458+00:00",
+        "source": "kystverket-api",
+        "location": "Haldorhamn",
+        "norwegianchart": "43",
+        "fdv_objectid": 2423.0,
+        "message_no": "HALDORHAMN LYKT 63-50.99N 009-41.62E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 475/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.862239,
+          59.069587
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T08:23:00",
+        "raw_dtg": "030823Z DEC 26",
+        "msg_id": "NAVCO 475/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "GYLTEODDEN LIGHT 59-04.18N 010-51.73E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T08:23:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870539,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-03T09:30:09.390894+00:00",
+        "source": "kystverket-api",
+        "location": "Gylteodden",
+        "norwegianchart": "1",
+        "fdv_objectid": 50637.0,
+        "message_no": "GYLTEODDEN LANTERNE 59-04.18N 010-51.73E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 476/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.661712,
+          70.666293
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T13:41:00",
+        "raw_dtg": "031341Z DEC 26",
+        "msg_id": "NAVCO 476/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "FUGLENES MOLO LIGHT 70-39.98N 023-39.70E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T13:41:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870564,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-03T14:45:04.620349+00:00",
+        "source": "kystverket-api",
+        "location": "Fuglenes molo",
+        "norwegianchart": "98",
+        "fdv_objectid": 4158.0,
+        "message_no": "FUGLENES MOLO LANTERNE 70-39.98N 023-39.70E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 477/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.052,
+          61.331833
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T16:39:00",
+        "raw_dtg": "031639Z DEC 26",
+        "msg_id": "NAVCO 477/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "TEMPORARY LIGHTBUOY GRANESUNDET 61-19.91N 005-03.12E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T16:39:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870565,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-03T17:45:03.943057+00:00",
+        "source": "kystverket-api",
+        "location": null,
+        "norwegianchart": "025",
+        "fdv_objectid": null,
+        "message_no": "MIDLERTIDIG LYSBOEYE GRANSESUNDET 61-19.91N 005-03.12E ER SLUKKET"
       }
     },
     {
@@ -2255,6 +2552,149 @@
     },
     {
       "type": "Feature",
+      "id": "PETERSBURG NAV WARN 244/26",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                28.045,
+                59.471666666666664
+              ],
+              [
+                28.04139259932357,
+                59.47505481234094
+              ],
+              [
+                28.043,
+                59.474833333333336
+              ],
+              [
+                28.045,
+                59.471666666666664
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                26.954,
+                60.10316666666667
+              ],
+              [
+                26.673333333333332,
+                59.968
+              ],
+              [
+                26.673333333333332,
+                59.967666666666666
+              ],
+              [
+                26.893,
+                59.804
+              ],
+              [
+                26.9505,
+                59.79183333333334
+              ],
+              [
+                27.724166666666665,
+                59.773
+              ],
+              [
+                28.04139259932357,
+                59.47505481234094
+              ],
+              [
+                27.963166666666666,
+                59.48583333333333
+              ],
+              [
+                27.813833333333335,
+                59.54566666666667
+              ],
+              [
+                27.3875,
+                59.6525
+              ],
+              [
+                27.0555,
+                59.61866666666667
+              ],
+              [
+                26.818833333333334,
+                59.6625
+              ],
+              [
+                26.631166666666665,
+                59.82233333333333
+              ],
+              [
+                26.345883678858844,
+                59.992484844771965
+              ],
+              [
+                27.617,
+                60.321333333333335
+              ],
+              [
+                27.634,
+                60.20483333333333
+              ],
+              [
+                26.954,
+                60.10316666666667
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                26.345883678858844,
+                59.992484844771965
+              ],
+              [
+                26.3395,
+                59.990833333333335
+              ],
+              [
+                26.341666666666665,
+                59.995
+              ],
+              [
+                26.345883678858844,
+                59.992484844771965
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-02T04:27:00",
+        "raw_dtg": "020427Z DEC 26",
+        "msg_id": "PETERSBURG NAV WARN 244/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "polygon",
+        "invalid_geometries": [
+          "PETERSBURG NAV WARN 244/26: invalid Polygon before repair: Self-intersection[28.0413925993236 59.4750548123409]"
+        ],
+        "radius_nm": null,
+        "body": "[Gulf of Finland] PETERSBURG NAV WARN 244/26\nEASTERN GULF OF FINLAND\nAREA PROHIBITED FOR ALL TYPES OF VESSELS\n011700 THRU 041700 UTC DEC 59-59.45N 026-20.37E\nFURTHER ALONG THE EXTERNAL STATE BORDER OF RUSSIAN FEDERATION\nTO 60-19.28N 027-37.02E 60-12.29N 027-38.04E\n60-06.19N 026-57.24E 59-58.08N 026-40.40E\n59-58.06N 026-40.40E 59-48.24N 026-53.58E\n59-47.51N 026-57.03E 59-46.38N 027-43.45E\n59-28.30N 028-02.70E 59-28.49N 028-02.58E\n59-29.15N 027-57.79E 59-32.74N 027-48.83E\n59-39.15N 027-23.25E 59-37.12N 027-03.33E\n59-39.75N 026-49.13E 59-49.34N 026-37.87E\n59-59.70N 026-20.50E FURTHER ALONG THE EXTERNAL STATE\nBORDER OF RUSSIAN FEDERATION TO 59-59.45N 026-20.37E\nCANCEL THIS MESSAGE 041800 UTC DEC",
+        "cancel_date": null,
+        "valid_from": "2026-12-02T04:27:00+00:00",
+        "valid_until": "2026-12-04T18:00:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
       "id": "POLISH NAV WARN 311/26",
       "geometry": {
         "type": "Point",
@@ -2285,7 +2725,67 @@
     },
     {
       "type": "Feature",
-      "id": "SWEDISH NAV WARN 195/26",
+      "id": "POLISH NAV WARN 326/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.61,
+          54.653333333333336
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T08:48:00",
+        "raw_dtg": "030848Z DEC 26",
+        "msg_id": "POLISH NAV WARN 326/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "military exercise",
+        "category": "military",
+        "title": "Military Exercise",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Southern Baltic] POLISH NAV WARN 326/26\nSOUTHERN BALTIC. POLISH COAST\nDUE TO MILITARY EXERCISES ZONE IS CLOSED FOR SHIPPING AND FISHERY:\nS-6 CENTERED 54-39.2N 016-36.6E\n30 NOV - 03 DEC 0500-2259\n04 DEC - 05 DEC 0500-0300\n05 DEC 0500-2259\nTIME IN UTC.\nZONE IS CLOSED\nCANCEL THIS MSG 052259 UTC DEC",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T08:48:00+00:00",
+        "valid_until": "2026-12-05T22:59:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "POLISH NAV WARN 332/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.609833333333334,
+          54.6545
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-03T12:18:00",
+        "raw_dtg": "031218Z DEC 26",
+        "msg_id": "POLISH NAV WARN 332/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "military exercise",
+        "category": "military",
+        "title": "Military Exercise",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Southern Baltic] POLISH NAV WARN 332/26\n070500 UTC DEC\nPOLISH NAV WARN 332/26\nSOUTHERN BALTIC. POLISH COAST\nDUE TO MILITARY EXERCISES ZONE S-6\nIS CLOSED FOR SHIPPING AND FISHERY:\nCENTERED 54-39.27N 016-36.59E\n07-11 DEC  05:00-22:59 UTC\n12 DEC 07:00-13:00 UTC\nCANCEL THIS MSG 121300 UTC DEC",
+        "cancel_date": null,
+        "valid_from": "2026-12-03T12:18:00+00:00",
+        "valid_until": "2026-12-12T13:00:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SWEDISH NAV WARN 210/26",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2294,9 +2794,9 @@
         ]
       },
       "properties": {
-        "dtg": "2026-11-17T16:42:00",
-        "raw_dtg": "171642Z NOV 26",
-        "msg_id": "SWEDISH NAV WARN 195/26",
+        "dtg": "2026-12-03T14:33:00",
+        "raw_dtg": "031433Z DEC 26",
+        "msg_id": "SWEDISH NAV WARN 210/26",
         "year": 2026,
         "inforce_warnings": [],
         "cancellations": [],
@@ -2305,9 +2805,9 @@
         "title": "General Warning",
         "geometry_kind": "point",
         "radius_nm": null,
-        "body": "[Northern Baltic] SWEDISH NAV WARN 195/26\nNORTHERN BALTIC.\nDGPS  'NYNÄSHAMN' IS OUT OF ORDER.\nPSN 58-56.7N 017-57.3E.",
+        "body": "[Northern Baltic] SWEDISH NAV WARN 210/26\nNORTHERN BALTIC.\nDGPS  'NYNÄSHAMN' IS OUT OF ORDER.\nPSN 58-56.7N 017-57.3E.",
         "cancel_date": null,
-        "valid_from": "2026-11-17T16:42:00+00:00",
+        "valid_from": "2026-12-03T14:33:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
