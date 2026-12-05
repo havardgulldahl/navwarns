@@ -1,17 +1,17 @@
 {
   "type": "Feature",
-  "id": "NAVCO 470/2026",
+  "id": "NAVCO 479/2026",
   "geometry": {
     "type": "Point",
     "coordinates": [
-      9.740237,
-      59.041794
+      10.862239,
+      59.069587
     ]
   },
   "properties": {
-    "dtg": "2026-12-01T00:12:00",
-    "raw_dtg": "010012Z DEC 26",
-    "msg_id": "NAVCO 470/2026",
+    "dtg": "2026-12-04T14:14:00",
+    "raw_dtg": "041414Z DEC 26",
+    "msg_id": "NAVCO 479/2026",
     "year": 2026,
     "inforce_warnings": [],
     "cancellations": [],
@@ -20,21 +20,21 @@
     "title": "Aid to Navigation Outage",
     "geometry_kind": "point",
     "radius_nm": null,
-    "body": "KALVSUNDET LIGHTBUOY 59-02.51N 009-44.41E IS UNLIT.",
+    "body": "GYLTEODDEN LIGHT 59-04.18N 010-51.73E IS UNLIT.",
     "cancel_date": null,
-    "valid_from": "2026-12-01T00:12:00+00:00",
+    "valid_from": "2026-12-04T14:14:00+00:00",
     "valid_until": null,
     "cancelled_by": null,
     "corrections": [],
     "geometry_source": "api-wkt",
-    "eventid": 864011,
+    "eventid": 870585,
     "status": "active",
     "eventclass": "NAVCO",
-    "updated_at": "2026-12-01T01:15:04.041405+00:00",
+    "updated_at": "2026-12-04T15:15:04.621196+00:00",
     "source": "kystverket-api",
-    "location": "Kalvsundet",
-    "norwegianchart": "5",
-    "fdv_objectid": 100001004.0,
-    "message_no": "KALVSUNDET LYSBOEYE 59-02.51N 009-44.41E ER SLUKKET"
+    "location": "Gylteodden",
+    "norwegianchart": "1",
+    "fdv_objectid": 50637.0,
+    "message_no": "GYLTEODDEN LANTERNE 59-04.18N 010-51.73E ER SLUKKET"
   }
 }

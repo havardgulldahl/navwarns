@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "id": "ESTONIAN NAV WARN 195/26",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      26.366666666666667,
+      59.63333333333333
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-04T08:16:00",
+    "raw_dtg": "040816Z DEC 26",
+    "msg_id": "ESTONIAN NAV WARN 195/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [
+      "071300 UTC DEC"
+    ],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "[Gulf of Finland] ESTONIAN NAV WARN 195/26\n040743 UTC DEC\nESTONIAN NAV WARN 195/26\nGULF OF FINLAND\n070600-071300 UTC DEC\nFIRING PRACTICE AREAS 4B AND 4A\nCENTRED 59-38.0N 026-22.0E\nFIRING EXERCISES IN PROGRESS\nOTHER VESSELS MUST AVOID\nENTRY INTO THE AREA\nSTANDING BY VHF CH 61\nCANCEL 071300 UTC DEC",
+    "cancel_date": null,
+    "valid_from": "2026-12-04T08:16:00+00:00",
+    "valid_until": "2026-12-07T13:00:00+00:00",
+    "cancelled_by": "self",
+    "corrections": []
+  }
+}
