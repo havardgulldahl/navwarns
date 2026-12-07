@@ -40,8 +40,8 @@
         ]
       },
       "properties": {
-        "dtg": "2026-12-06T12:47:34.574478+00:00",
-        "raw_dtg": "061247Z DEC 26",
+        "dtg": "2026-12-07T14:29:49.790257+00:00",
+        "raw_dtg": "071429Z DEC 26",
         "msg_id": "ANDOYA_Nordmela",
         "year": 2026,
         "cancellations": [],
@@ -51,7 +51,7 @@
         "body": "27222: ''ANDOYASPACE SJO START'' for påmelding- ''ANDOYASPACE SJO STOPP'' for avmelding Name: Nordmela Description: Andøya Space is planning an operational activity on the sea west from Andøya, from 08.12.2026 to 12.12.2026. Activ launch window between 17:00 - 01:00 UTC. The danger area is indicated in yellow prior to activation and red when activated. Andøya Space requests that no vessels are present in the area during this period. The danger area is deactivated and goes back to yellow as soon as the activity is finished. Should there be a need for transit or use of the area, this can be coordinated with Andøya Space. The operations centre is staffed during the launch window 15:00 to 01:00 UTC. Contact us on phone 94 07 59 44, or on maritime channel 16/14 with call sign ''Andøya Space''. Outside the launch window, inquiries can be sent to mso@andoyaspace.no or call phone 94 07 59 44. For SMS-notification, send to 27222: ''ANDOYASPACE SJO START'' to subscribe. ''ANDOYASPACE SJO STOPP'' to unsubscribe.",
         "cancel_date": null,
         "cancelled_by": null,
-        "valid_from": "2026-12-06T12:47:34.574478+00:00",
+        "valid_from": "2026-12-07T14:29:49.790257+00:00",
         "valid_until": null,
         "source": "BarentsWatch/Andoya",
         "area_name": "Nordmela",
@@ -79,6 +79,30 @@
         "body": "[Western Baltic] BALTIC SEA NAV WARN 030/26\nSOUTHERN, SOUTHEASTERN, CENTRAL AND NORTHERN BALTIC, GULF OF FINLAND, GULF OF RIGA AND SEA OF AALAND.\nGNSS, AIS, RADAR AND DGPS INTERFERENCE OBSERVED IN AREA.\nMARINERS ADVISED TO EXERCISE CAUTION\nAND BE PREPARED FOR NAVIGATION IMPACTS.",
         "cancel_date": null,
         "valid_from": "2026-10-12T09:12:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BALTIC SEA NAV WARN 039/26",
+      "geometry": null,
+      "properties": {
+        "dtg": "2026-12-07T08:51:00",
+        "raw_dtg": "070851Z DEC 26",
+        "msg_id": "BALTIC SEA NAV WARN 039/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Western Baltic] BALTIC SEA NAV WARN 039/26\nLOW SEA LEVEL\nWESTERN BALTIC: LATE MONDAY EVENING AND NIGHT TOWARDS TUESDAY -50 TO -60 CM BELOW BALTIC SEA CHART DATUM.",
+        "cancel_date": null,
+        "valid_from": "2026-12-07T08:51:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -116,18 +140,18 @@
     },
     {
       "type": "Feature",
-      "id": "DANISH NAV WARN 470/26",
+      "id": "DANISH NAV WARN 473/26",
       "geometry": {
         "type": "Point",
         "coordinates": [
-          9.756666666666666,
-          55.54333333333334
+          10.991666666666667,
+          55.95666666666666
         ]
       },
       "properties": {
-        "dtg": "2026-12-05T10:25:00",
-        "raw_dtg": "051025Z DEC 26",
-        "msg_id": "DANISH NAV WARN 470/26",
+        "dtg": "2026-12-06T19:06:00",
+        "raw_dtg": "061906Z DEC 26",
+        "msg_id": "DANISH NAV WARN 473/26",
         "year": 2026,
         "inforce_warnings": [],
         "cancellations": [],
@@ -136,9 +160,9 @@
         "title": "Aid to Navigation Outage",
         "geometry_kind": "point",
         "radius_nm": null,
-        "body": "[The Belts] DANISH NAV WARN 470/26\n051015 UTC DEC\nDANISH NAV WARN 470/26\nDENMARK. LITTLE BELT. STRIB.\nLIGHT STRIB FYR 55-32.6N 009-45.4E\nUNLIT.",
+        "body": "[Kattegat] DANISH NAV WARN 473/26\n061903 UTC DEC 26\nDANISH NAV WARN 473/26\nDENMARK. KATTEGAT. SJAELLANDS REV.\nSTARBOARD HAND LIGHT BUOY NO 15\n55-57.4N 010-59.5E UNLIT.",
         "cancel_date": null,
-        "valid_from": "2026-12-05T10:25:00+00:00",
+        "valid_from": "2026-12-06T19:06:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -191,38 +215,6 @@
         "valid_from": "2026-11-15T10:04:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "ESTONIAN NAV WARN 195/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          26.366666666666667,
-          59.63333333333333
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-04T08:16:00",
-        "raw_dtg": "040816Z DEC 26",
-        "msg_id": "ESTONIAN NAV WARN 195/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [
-          "071300 UTC DEC"
-        ],
-        "hazard_type": "hazardous operations",
-        "category": "military",
-        "title": "Hazardous Operations",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Gulf of Finland] ESTONIAN NAV WARN 195/26\n040743 UTC DEC\nESTONIAN NAV WARN 195/26\nGULF OF FINLAND\n070600-071300 UTC DEC\nFIRING PRACTICE AREAS 4B AND 4A\nCENTRED 59-38.0N 026-22.0E\nFIRING EXERCISES IN PROGRESS\nOTHER VESSELS MUST AVOID\nENTRY INTO THE AREA\nSTANDING BY VHF CH 61\nCANCEL 071300 UTC DEC",
-        "cancel_date": null,
-        "valid_from": "2026-12-04T08:16:00+00:00",
-        "valid_until": "2026-12-07T13:00:00+00:00",
-        "cancelled_by": "self",
         "corrections": []
       }
     },
@@ -1362,68 +1354,6 @@
     },
     {
       "type": "Feature",
-      "id": "LITHUANIAN NAV WARN 075/26",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              21.0715,
-              56.033
-            ],
-            [
-              21.065833333333334,
-              56.032666666666664
-            ],
-            [
-              21.065166666666666,
-              56.0335
-            ],
-            [
-              21.0645,
-              56.03366666666667
-            ],
-            [
-              21.063,
-              56.032666666666664
-            ],
-            [
-              21.063833333333335,
-              56.0305
-            ],
-            [
-              21.067,
-              56.0295
-            ],
-            [
-              21.0715,
-              56.033
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-10-27T10:04:00",
-        "raw_dtg": "271004Z OCT 26",
-        "msg_id": "LITHUANIAN NAV WARN 075/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "[South-eastern Baltic] LITHUANIAN NAV WARN 075/26\nSOUTH-EASTERN BALTIC\nSEAPORT OF SVENTOJI – DREDGING AND CONSTRUCTION WORKS\nDREDGING AND CONSTRUCTION WORKS ARE TAKING PLACE IN THE AREA\nBOUNDED BY THE FOLLOWING POSITIONS:\n56-01.98N 021-04.29E\n56-01.96N 021-03.95E\n56-02.01N 021-03.91E\n56-02.02N 021-03.87E\n56-01.96N 021-03.78E\n56-01.83N 021-03.83E\n56-01.77N 021-04.02E\nVESSELS ARE ADVISED TO NAVIGATE WITH CAUTION IN THIS AREA.",
-        "cancel_date": null,
-        "valid_from": "2026-10-27T10:04:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "LITHUANIAN NAV WARN 092/26",
       "geometry": {
         "type": "Point",
@@ -1615,7 +1545,7 @@
     },
     {
       "type": "Feature",
-      "id": "NAVAREA I 257/26",
+      "id": "NAVAREA I 259/26",
       "geometry": {
         "type": "MultiPoint",
         "coordinates": [
@@ -1636,16 +1566,16 @@
             53.108333333333334
           ],
           [
-            4.081666666666667,
-            53.24166666666667
-          ],
-          [
             3.9833333333333334,
             53.358333333333334
           ],
           [
             1.345,
             53.465
+          ],
+          [
+            3.305,
+            53.571666666666665
           ],
           [
             6.36,
@@ -1700,8 +1630,8 @@
             58.416666666666664
           ],
           [
-            2.665,
-            58.79833333333333
+            2.5883333333333334,
+            58.723333333333336
           ],
           [
             1.7433333333333334,
@@ -1714,6 +1644,10 @@
           [
             2.6016666666666666,
             59.25333333333333
+          ],
+          [
+            2.685,
+            59.35333333333333
           ],
           [
             2.4116666666666666,
@@ -1732,10 +1666,6 @@
             60.50666666666667
           ],
           [
-            2.1483333333333334,
-            61.02
-          ],
-          [
             1.1283333333333334,
             61.03333333333333
           ],
@@ -1748,16 +1678,16 @@
             61.135
           ],
           [
+            3.3083333333333336,
+            61.2
+          ],
+          [
             3.955,
             61.34
           ],
           [
             1.9566666666666666,
             61.445
-          ],
-          [
-            3.9466666666666668,
-            61.555
           ],
           [
             1.495,
@@ -1786,29 +1716,28 @@
         ]
       },
       "properties": {
-        "dtg": "2026-11-30T04:55:00",
-        "raw_dtg": "300455Z NOV 26",
-        "msg_id": "NAVAREA I 257/26",
+        "dtg": "2026-12-07T04:33:00",
+        "raw_dtg": "070433Z DEC 26",
+        "msg_id": "NAVAREA I 259/26",
         "year": 2026,
         "inforce_warnings": [],
         "cancellations": [
-          "NAVAREA I 254/26"
+          "NAVAREA I 257/26"
         ],
         "hazard_type": "rig list",
         "category": "Rig list",
         "title": "Rig list",
         "geometry_kind": "multipoint",
         "invalid_geometries": [
-          "NAVAREA I 257/26: omitted coordinate SOUTHERN NORTH SEA: 51N TO 55N (missing_or_malformed_rig_position)",
-          "NAVAREA I 257/26: omitted coordinate 60N 5W (lat:invalid_format; lon:invalid_format)",
-          "NAVAREA I 257/26: omitted coordinate 65N 5W (lat:invalid_format; lon:invalid_format)",
-          "NAVAREA I 257/26: omitted coordinate NEW KRISTIANSUND       DEEPSEA YANTAI (missing_or_malformed_rig_position)",
-          "NAVAREA I 257/26: omitted coordinate SOUTH AND WEST OF GREAT BRITAIN (missing_or_malformed_rig_position)"
+          "NAVAREA I 259/26: omitted coordinate SOUTHERN NORTH SEA: 51N TO 55N (missing_or_malformed_rig_position)",
+          "NAVAREA I 259/26: omitted coordinate 60N 5W (lat:invalid_format; lon:invalid_format)",
+          "NAVAREA I 259/26: omitted coordinate 65N 5W (lat:invalid_format; lon:invalid_format)",
+          "NAVAREA I 259/26: omitted coordinate SOUTH AND WEST OF GREAT BRITAIN (missing_or_malformed_rig_position)"
         ],
         "radius_nm": null,
-        "body": "NAVAREA I 257/26\n1. RIGLIST. CORRECT AT 300430 UTC NOV 2026.\n\n    SOUTHERN NORTH SEA: 51N TO 55N\n    52-07.7N 003-56.4E SEAFOX 4 ACP P18-A\n    52-52.2N 004-12.5E SWIFT 10\n    53-03.7N 003-32.3E SHELF DRILLING WINNER ACP K17-FA-1\nNEW 53-06.5N 002-04.0E ENSCO 92 ACP LEMAN GAS FIELD\n    53-14.5N 004-04.9E TRITON 10 (EX NOBLE REACHER) ACP L13-FI-1\n    53-21.5N 003-59.0E NOBLE RESOLUTE ACP K12-G\n    53-27.9N 001-20.7E HAEVA ACP EXCALIBUR GAS FIELD\n    53-41.1N 006-21.6E PROSPECTOR 1 ACP N05-A\n    54-12.1N 001-06.9E NOBLE INTREPID\n    54-34.2N 002-17.6E VALARIS NORWAY ACP CYGNUS GAS FIELD\n    54-35.7N 000-25.8E VALARIS 122 ACP BREAGH PLATFORM\n\n    NORTH SEA: 55N TO 60N, EAST OF 5W\n    56-15.0N 003-20.9E NOBLE INTEGRATOR ACP HUGIN A\n    56-16.5N 003-24.0E NOBLE INTERCEPTOR ACP VALHALL PLATFORM\n    56-32.9N 003-12.8E LINUS ACP EKOFISK COMPLEX\n    57-00.8N 001-50.5E SHELF DRILLING FORTRESS ACP ELGIN GAS FIELD\n    57-00.8N 001-50.4E VALARIS STAVANGER ACP ELGIN GAS FIELD\n    57-48.9N 004-32.0E MAERSK INSPIRER ACP YME OIL FIELD\n    57-54.2N 000-01.9E WELL SAFE GUARDIAN\n    58-13.5N 001-05.2E PAUL B LOYD JR\n    58-25.0N 001-42.9E WEST ELARA ACP SLEIPNER B 15/9-B\nNEW 58-47.9N 002-39.9E DEEPSEA BERGEN\n    58-50.6N 001-44.6E SHELF DRILLING BARSK ACP GUDRUN OIL AND GAS FIELD\n    58-55.3N 002-11.9E NOBLE INVINCIBLE ACP IVAR AASEN\n    59-15.2N 002-36.1E DEEPSEA ABERDEEN\n    59-53.6N 002-24.7E DEEPSEA NORDKAPP\n\n    NORWEGIAN SEA: 60N TO 65N, EAST OF 5W\n    60-00.1N 002-22.2E SCARABEO 8\n    60-06.7N 002-35.5E DEEPSEA STAVANGER ACP MUNIN\n    60-30.4N 002-02.5E ASKEPOTT\n    61-01.2N 002-08.9E COSL INNOVATOR\n    61-02.0N 001-07.7E NOBLE PATRIOT\n    61-03.8N 003-42.3W DEEPSEA ATLANTIC\n    61-08.1N 002-00.9E ASKELADDEN\nNEW KRISTIANSUND       DEEPSEA YANTAI\n    61-20.4N 003-57.3E COSL PIONEER\nNEW 61-26.7N 001-57.4E COSL PROMOTER\n    61-33.3N 003-56.8E COSL PROSPECTOR\n    61-37.8N 001-29.7E STENA DON\n    64-50.7N 006-33.1E TRANSOCEAN SPITSBERGEN\n\n    SOUTH AND WEST OF GREAT BRITAIN\n    53-32.3N 003-34.5W VALARIS 121 ACP DOUGLAS OIL FIELD\n    53-37.6N 003-40.3W VALARIS 72 ACP CONWY\n    53-37.9N 003-09.7W VALARIS 120\n    53-38.8N 003-28.6W SEAFOX 7 ACP HAMILTON NORTH\n\nNOTES:\nA. RIGS ARE PROTECTED BY A 500 METRE SAFETY ZONE.\nB. ACP - ADJACENT TO CHARTED PLATFORM.\nC. FOR RIGS LOCATED NORTH OF 65N, EAST OF 5W, REFER TO NAVAREA XIX WARNINGS OR VISIT WWW.NAVAREA-XIX.NO\n\n2. CANCEL NAVAREA I 254/26.",
+        "body": "NAVAREA I 259/26\n1. RIGLIST. CORRECT AT 070430 UTC DEC 2026.\n\n    SOUTHERN NORTH SEA: 51N TO 55N\n    52-07.7N 003-56.4E SEAFOX 4 ACP P18-A\n    52-52.2N 004-12.5E SWIFT 10\n    53-03.7N 003-32.3E SHELF DRILLING WINNER ACP K17-FA-1\n    53-06.5N 002-04.0E ENSCO 92 ACP LEMAN GAS FIELD\n    53-21.5N 003-59.0E NOBLE RESOLUTE ACP K12-G\n    53-27.9N 001-20.7E HAEVA ACP EXCALIBUR GAS FIELD\nNEW 53-34.3N 003-18.3E TRITON 10 (EX NOBLE REACHER) ACP NAM FIELD\n    53-41.1N 006-21.6E PROSPECTOR 1 ACP N05-A\n    54-12.1N 001-06.9E NOBLE INTREPID\n    54-34.2N 002-17.6E VALARIS NORWAY ACP CYGNUS GAS FIELD\n    54-35.7N 000-25.8E VALARIS 122 ACP BREAGH PLATFORM\n\n    NORTH SEA: 55N TO 60N, EAST OF 5W\n    56-15.0N 003-20.9E NOBLE INTEGRATOR ACP HUGIN A\n    56-16.5N 003-24.0E NOBLE INTERCEPTOR ACP VALHALL PLATFORM\n    56-32.9N 003-12.8E LINUS ACP EKOFISK COMPLEX\n    57-00.8N 001-50.5E SHELF DRILLING FORTRESS ACP ELGIN GAS FIELD\n    57-00.8N 001-50.4E VALARIS STAVANGER ACP ELGIN GAS FIELD\n    57-48.9N 004-32.0E MAERSK INSPIRER ACP YME OIL FIELD\n    57-54.2N 000-01.9E WELL SAFE GUARDIAN\n    58-13.5N 001-05.2E PAUL B LOYD JR\n    58-25.0N 001-42.9E WEST ELARA ACP SLEIPNER B 15/9-B\nNEW 58-43.4N 002-35.3E DEEPSEA BERGEN\n    58-50.6N 001-44.6E SHELF DRILLING BARSK ACP GUDRUN OIL AND GAS FIELD\n    58-55.3N 002-11.9E NOBLE INVINCIBLE ACP IVAR AASEN\n    59-15.2N 002-36.1E DEEPSEA ABERDEEN\nNEW 59-21.2N 002-41.1E COSL INNOVATOR\n    59-53.6N 002-24.7E DEEPSEA NORDKAPP\n\n    NORWEGIAN SEA: 60N TO 65N, EAST OF 5W\n    60-00.1N 002-22.2E SCARABEO 8\n    60-06.7N 002-35.5E DEEPSEA STAVANGER ACP MUNIN\n    60-30.4N 002-02.5E ASKEPOTT\n    61-02.0N 001-07.7E NOBLE PATRIOT\n    61-03.8N 003-42.3W DEEPSEA ATLANTIC\n    61-08.1N 002-00.9E ASKELADDEN\nNEW 61-12.0N 003-18.5E COSL PROSPECTOR\n    61-20.4N 003-57.3E COSL PIONEER\n    61-26.7N 001-57.4E COSL PROMOTER\n    61-37.8N 001-29.7E STENA DON\n    64-50.7N 006-33.1E TRANSOCEAN SPITSBERGEN\n\n    SOUTH AND WEST OF GREAT BRITAIN\n    53-32.3N 003-34.5W VALARIS 121 ACP DOUGLAS OIL FIELD\n    53-37.6N 003-40.3W VALARIS 72 ACP CONWY\n    53-37.9N 003-09.7W VALARIS 120\nNEW 53-38.8N 003-28.6W SEAFOX 7 ACP HAMILTON NORTH GAS FIELD\n\nNOTES:\nA. RIGS ARE PROTECTED BY A 500 METRE SAFETY ZONE.\nB. ACP - ADJACENT TO CHARTED PLATFORM.\nC. FOR RIGS LOCATED NORTH OF 65N, EAST OF 5W, REFER TO NAVAREA XIX WARNINGS OR VISIT WWW.NAVAREA-XIX.NO\n\n2. CANCEL NAVAREA I 257/26.",
         "cancel_date": null,
-        "valid_from": "2026-11-30T04:55:00+00:00",
+        "valid_from": "2026-12-07T04:33:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
