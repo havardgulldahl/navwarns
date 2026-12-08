@@ -295,6 +295,10 @@ def regenerate_navwarn_file(
         return []
 
     props = feat.get("properties", {})
+    # Keep the FOIA export's geometry, original text, dates, and attribution together.
+    if props.get("source") == "Kystverket FOIA":
+        logging.info("Preserving Kystverket FOIA archive record %s", path)
+        return []
     # OLEX route vertices aren't in the warning body. Older records lack a source tag.
     feature_id = feat.get("id")
     if props.get("source") == "BarentsWatch/Andoya" or (
