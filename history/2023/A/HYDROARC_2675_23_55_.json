@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 2675/23(55)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      107.95,
+      3.61
+    ]
+  },
   "properties": {
     "dtg": "2023-11-21T14:17:00",
     "raw_dtg": "211417Z NOV 23",
@@ -11,9 +17,9 @@
     "cancellations": [
       "HYDROARC 2690/23"
     ],
-    "hazard_type": "general",
-    "category": "other",
-    "title": "General Warning",
+    "hazard_type": "distress report",
+    "category": "Distress/SAR",
+    "title": "Distress Report",
     "geometry_kind": "point",
     "radius_nm": null,
     "body": "SOUTH CHINA SEA.\nINDONESIA.\nDNC 11.\nDISTRESS SIGNAL RECEIVED FROM VESSEL\nIN VICINITY 03-36.6 N 107-57.0 E.\nVESSELS IN VICINITY REQUESTED TO KEEP\nA SHARP LOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC SINGAPORE,\nTELEX: 20021, PHONE: 656 226 5539,\nFAX: 656 227 9971,\nEMAIL: POCC@MPA.GOV.SG.",
