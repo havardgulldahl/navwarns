@@ -80,6 +80,24 @@ def test_incomplete_prefixed_perimeter_remains_open_and_flagged():
     assert len(feature["geometry"]["coordinates"]) == 3
     assert "D. N70-XX" in feature["properties"]["invalid_geometries"][0]
 
+
+@pytest.mark.parametrize("intro", [
+    "STAY OUTSIDE THE FOLLOWING DANGER AREA:",
+    "STAY OUTSIDE THE FOLLOWING DANGER AREA\nDURING THE ANNOUNCED TIME PERIODS:",
+])
+def test_lettered_danger_area_is_one_polygon(intro):
+    msg = NavwarnMessage.from_text("", f"""{intro}
+A. 69-00N 015-00E
+B. 69-30N 015-00E
+C. 69-30N 015-30E
+D. 69-00N 015-00E""")
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"] == {
+        "type": "Polygon",
+        "coordinates": [[[15, 69], [15, 69.5], [15.5, 69.5], [15, 69]]],
+    }
+
+
 MULTI_MESSAGE_TEXT = """
 192359Z AUG 25
 HYDROARC 136/25(15).

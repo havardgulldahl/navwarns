@@ -1602,8 +1602,13 @@ def _anchored_ship_groups(body: str) -> List[List[Tuple[float, float]]]:
 
 
 def _stated_perimeter(body: str) -> List[List[Tuple[float, float]]]:
-    intro = re.search(r"\b(?:STAY OUTSIDE\s+T?THE FOLLOWING COORDINATES|"
-                      r"THE FOLLOWING COORDINATES SHOWS? THE DANGER AREA)\b", body, re.I)
+    intro = re.search(
+        r"\b(?:STAY OUTSIDE\s+T?THE FOLLOWING COORDINATES\b|"
+        r"THE FOLLOWING COORDINATES SHOWS? THE DANGER AREA\b|"
+        r"STAY OUTSIDE\s+THE FOLLOWING DANGER AREA\b"
+        r"(?:\s+DURING\s+THE\s+ANNOUNCED\s+TIME\s+PERIODS?)?\s*:)",
+        body, re.I,
+    )
     if not intro:
         return []
     section = body[intro.end():].split("<", 1)[0]
