@@ -59,6 +59,10 @@ _SPACED_SUFFIX_DM = re.compile(
     r"(?<![\w.,-])(\d{2})[ \t]+(\d{2}(?:[.,]\d+)?[NS])[ \t]+"
     r"(\d{3})[ \t]+(\d{2}(?:[.,]\d+)?[EW])\b", re.I
 )
+_SPACED_SUFFIX_HEMISPHERES = re.compile(
+    rf"(?<![\w.,-])({_LAT_PART})[ \t]*([NS])[ \t]+"
+    rf"({_LON_PART})[ \t]*([EW])(?!\w|[.,-]\d)", re.I
+)
 _SPACED_PREFIX_PAIR = re.compile(
     r"\b([NS])(\d{2})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)[^\S\r\n]+"
     r"([EW])(\d{3})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)(?!\w|[.,-]\d)", re.I
@@ -1142,6 +1146,7 @@ def _normalize_coordinate_pairs(body: str) -> str:
 
     body = _PREFIX_DM.sub(prefix_dm, body)
     body = _SPACED_SUFFIX_DM.sub(r"\1-\2 \3-\4", body)
+    body = _SPACED_SUFFIX_HEMISPHERES.sub(r"\1\2 \3\4", body)
     body = _SPACED_PREFIX_PAIR.sub(r"\1\2-\3 \4\5-\6", body)
     body = _PREFIX_COORD_PAIR.sub(lambda m: f"{m[2]}{m[1].upper()} {m[4]}{m[3].upper()}", body)
     if _NUMBERED_SHAPE_HEADER.search(body) and re.search(r"\b(?:STAGE|CIRCLE WITH)\b", body, re.I):

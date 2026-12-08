@@ -98,6 +98,22 @@ D. 69-00N 015-00E""")
     }
 
 
+def test_lettered_danger_area_with_spaced_hemispheres_is_one_polygon():
+    msg = NavwarnMessage.from_text("", """STAY OUTSIDE THE FOLLOWING DANGER AREA
+DURING THE ANNOUNCED TIME PERIODS:
+A. 69-01,8 N 015-29,7 E
+B. 69-03,5 N 014-32,0 E
+C. 69-29,0 N 014-32,0 E
+D. 69-29,0 N 015-45,5 E
+E. 69-11,6 N 015-49,6 E
+F. 69-01,8 N 015-29,7 E""")
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    assert len(feature["geometry"]["coordinates"][0]) == 6
+    assert feature["geometry"]["coordinates"][0][0] == pytest.approx([15.495, 69.03])
+    assert feature["geometry"]["coordinates"][0][-1] == pytest.approx([15.495, 69.03])
+
+
 MULTI_MESSAGE_TEXT = """
 192359Z AUG 25
 HYDROARC 136/25(15).
