@@ -40,8 +40,8 @@
         ]
       },
       "properties": {
-        "dtg": "2026-12-07T14:29:49.790257+00:00",
-        "raw_dtg": "071429Z DEC 26",
+        "dtg": "2026-12-08T15:03:01.194756+00:00",
+        "raw_dtg": "081503Z DEC 26",
         "msg_id": "ANDOYA_Nordmela",
         "year": 2026,
         "cancellations": [],
@@ -51,7 +51,7 @@
         "body": "27222: ''ANDOYASPACE SJO START'' for påmelding- ''ANDOYASPACE SJO STOPP'' for avmelding Name: Nordmela Description: Andøya Space is planning an operational activity on the sea west from Andøya, from 08.12.2026 to 12.12.2026. Activ launch window between 17:00 - 01:00 UTC. The danger area is indicated in yellow prior to activation and red when activated. Andøya Space requests that no vessels are present in the area during this period. The danger area is deactivated and goes back to yellow as soon as the activity is finished. Should there be a need for transit or use of the area, this can be coordinated with Andøya Space. The operations centre is staffed during the launch window 15:00 to 01:00 UTC. Contact us on phone 94 07 59 44, or on maritime channel 16/14 with call sign ''Andøya Space''. Outside the launch window, inquiries can be sent to mso@andoyaspace.no or call phone 94 07 59 44. For SMS-notification, send to 27222: ''ANDOYASPACE SJO START'' to subscribe. ''ANDOYASPACE SJO STOPP'' to unsubscribe.",
         "cancel_date": null,
         "cancelled_by": null,
-        "valid_from": "2026-12-07T14:29:49.790257+00:00",
+        "valid_from": "2026-12-08T15:03:01.194756+00:00",
         "valid_until": null,
         "source": "BarentsWatch/Andoya",
         "area_name": "Nordmela",
@@ -86,30 +86,6 @@
     },
     {
       "type": "Feature",
-      "id": "BALTIC SEA NAV WARN 039/26",
-      "geometry": null,
-      "properties": {
-        "dtg": "2026-12-07T08:51:00",
-        "raw_dtg": "070851Z DEC 26",
-        "msg_id": "BALTIC SEA NAV WARN 039/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Western Baltic] BALTIC SEA NAV WARN 039/26\nLOW SEA LEVEL\nWESTERN BALTIC: LATE MONDAY EVENING AND NIGHT TOWARDS TUESDAY -50 TO -60 CM BELOW BALTIC SEA CHART DATUM.",
-        "cancel_date": null,
-        "valid_from": "2026-12-07T08:51:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "DANISH NAV WARN 469/26",
       "geometry": {
         "type": "Point",
@@ -133,36 +109,6 @@
         "body": "[The Belts] DANISH NAV WARN 469/26\nDENMARK. GREAT BELT. LANGELAND BELT.\nSAFE WATER LIGHT BUOY \"4\" 54-59.5N\n011-01.3E OFF STATION.",
         "cancel_date": null,
         "valid_from": "2026-12-03T19:15:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "DANISH NAV WARN 473/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          10.991666666666667,
-          55.95666666666666
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-06T19:06:00",
-        "raw_dtg": "061906Z DEC 26",
-        "msg_id": "DANISH NAV WARN 473/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Kattegat] DANISH NAV WARN 473/26\n061903 UTC DEC 26\nDANISH NAV WARN 473/26\nDENMARK. KATTEGAT. SJAELLANDS REV.\nSTARBOARD HAND LIGHT BUOY NO 15\n55-57.4N 010-59.5E UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-06T19:06:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -1324,36 +1270,6 @@
     },
     {
       "type": "Feature",
-      "id": "LATVIAN NAV WARN 029/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          20.883333333333333,
-          56.71666666666667
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-03T08:57:00",
-        "raw_dtg": "030857Z DEC 26",
-        "msg_id": "LATVIAN NAV WARN 029/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "hazardous operations",
-        "category": "military",
-        "title": "Hazardous Operations",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[Central Baltic] LATVIAN NAV WARN 029/26\n030900 UTC DEC\nLATVIAN NAV WARN 029/26\nCENTRAL BALTIC\nLIEPAJA NORTHWARDS.\nFIRING EXERCISE IN PROGRESS\nDEC 07 FROM 0800-1500 UTC\nDEC 08 FROM 0800-1300 UTC\nIN M2 AREA WITH A RADIUS OF 9 NM FROM CENTER PSN 56-43.00N 020-53.00E\nAREA CLOSED FOR NAVIGATION DURING EXERCISE\nWIDE BERTH REQUESTED\nINFORMATION ON RESTRICTIONS ON VHF CH 16\nCANCEL THIS MSG ON 081300 UTC DEC",
-        "cancel_date": null,
-        "valid_from": "2026-12-03T08:57:00+00:00",
-        "valid_until": "2026-12-08T13:00:00+00:00",
-        "cancelled_by": "self",
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "LITHUANIAN NAV WARN 092/26",
       "geometry": {
         "type": "Point",
@@ -1989,7 +1905,7 @@
         "eventid": 863526,
         "status": "active",
         "eventclass": "NAVCO",
-        "updated_at": "2026-11-25T12:24:30.146526+00:00",
+        "updated_at": "2026-12-08T10:00:09.646520+00:00",
         "source": "kystverket-api",
         "location": "Nykvåg, nedre",
         "norwegianchart": "76",
@@ -2119,86 +2035,6 @@
     },
     {
       "type": "Feature",
-      "id": "NAVCO 472/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.637044,
-          68.965013
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-02T22:04:00",
-        "raw_dtg": "022204Z DEC 26",
-        "msg_id": "NAVCO 472/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "ANDØYBRU, Ø LIGHT 68-57.90N 015-38.22E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-02T22:04:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870528,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-02T23:15:06.353114+00:00",
-        "source": "kystverket-api",
-        "location": "Andøybru, Ø",
-        "norwegianchart": "78",
-        "fdv_objectid": 100000112.0,
-        "message_no": "ANDØYBRU, Ø LANTERNE 68-57.90N 015-38.22E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 473/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.635047,
-          68.965592
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-02T22:04:00",
-        "raw_dtg": "022204Z DEC 26",
-        "msg_id": "NAVCO 473/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "ANDØYBRU, V LIGHT 68-57.94N 015-38.10E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-02T22:04:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870530,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-02T23:15:06.353114+00:00",
-        "source": "kystverket-api",
-        "location": "Andøybru, V",
-        "norwegianchart": "78",
-        "fdv_objectid": 100000113.0,
-        "message_no": "ANDØYBRU, V LANTERNE 68-57.94N 015-38.10E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "NAVCO 476/2026",
       "geometry": {
         "type": "Point",
@@ -2235,86 +2071,6 @@
         "norwegianchart": "98",
         "fdv_objectid": 4158.0,
         "message_no": "FUGLENES MOLO LANTERNE 70-39.98N 023-39.70E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 477/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          5.052,
-          61.331833
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-03T16:39:00",
-        "raw_dtg": "031639Z DEC 26",
-        "msg_id": "NAVCO 477/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "TEMPORARY LIGHTBUOY GRANESUNDET 61-19.91N 005-03.12E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-03T16:39:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870565,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-03T17:45:03.943057+00:00",
-        "source": "kystverket-api",
-        "location": null,
-        "norwegianchart": "025",
-        "fdv_objectid": null,
-        "message_no": "MIDLERTIDIG LYSBOEYE GRANSESUNDET 61-19.91N 005-03.12E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 479/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          10.862239,
-          59.069587
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-04T14:14:00",
-        "raw_dtg": "041414Z DEC 26",
-        "msg_id": "NAVCO 479/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "GYLTEODDEN LIGHT 59-04.18N 010-51.73E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-04T14:14:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870585,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-04T15:15:04.621196+00:00",
-        "source": "kystverket-api",
-        "location": "Gylteodden",
-        "norwegianchart": "1",
-        "fdv_objectid": 50637.0,
-        "message_no": "GYLTEODDEN LANTERNE 59-04.18N 010-51.73E ER SLUKKET"
       }
     },
     {
@@ -2427,6 +2183,46 @@
         "norwegianchart": "081",
         "fdv_objectid": null,
         "message_no": "ANDOYA SPACE HAR OPERATIV AKTIVITET MELLOM 1700 TIL 0100 UTC I PERIODEN 08 DES TIL 12 DES.FARE OMRAADE:A: 68-59.96N 015-22.62E\nB: 69-14.30N 015-50.35E\nC: 69-17.33N 015-35.07E\nD: 69-17.30N 015-18.38E\nE: 69-09.80N 015-03.45E\nF: 69-04.20N 015-11.00E\nG: 68-59.96N 015-22.62E\nAKTIVITETEN VIL OGSAA PUBLISERER I KART I BARENTSWATCH.REF EFS 22/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 482/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.464456,
+          68.778234
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-08T08:52:00",
+        "raw_dtg": "080852Z DEC 26",
+        "msg_id": "NAVCO 482/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "NYKVÅG, ØVRE LEADING LIGHT 68-46.69N 014-27.87E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-08T08:52:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 870615,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-08T10:00:09.646520+00:00",
+        "source": "kystverket-api",
+        "location": "Nykvåg, øvre",
+        "norwegianchart": "76",
+        "fdv_objectid": 3666.0,
+        "message_no": "NYKVÅG, ØVRE OVERETT LANTERNE 68-46.69N 014-27.87E ER SLUKKET"
       }
     },
     {

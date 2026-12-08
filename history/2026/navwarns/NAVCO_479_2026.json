@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 479/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      10.862239,
+      59.069587
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-04T14:14:00",
+    "raw_dtg": "041414Z DEC 26",
+    "msg_id": "NAVCO 479/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "GYLTEODDEN LIGHT 59-04.18N 010-51.73E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-04T14:14:00+00:00",
+    "valid_until": "2026-12-07T23:59:59+00:00",
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 870585,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-04T15:15:04.621196+00:00",
+    "source": "kystverket-api",
+    "location": "Gylteodden",
+    "norwegianchart": "1",
+    "fdv_objectid": 50637.0,
+    "message_no": "GYLTEODDEN LANTERNE 59-04.18N 010-51.73E ER SLUKKET"
+  }
+}
