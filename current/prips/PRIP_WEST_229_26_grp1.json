@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "id": "PRIP WEST 229/26#grp1",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      124.99166666666666,
+      77.06833333333333
+    ]
+  },
+  "properties": {
+    "parent_id": "PRIP WEST 229/26",
+    "group_index": 1,
+    "invalid_geometries": [
+      "PRIP WEST 229/26: omitted coordinate 76-64.1N 124-59.5E (lat:minutes_out_of_range)",
+      "PRIP WEST 229/26: omitted coordinate 76-64.1N 124-59.5E (lat:minutes_out_of_range)"
+    ],
+    "parse_issues": [
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "76-64.1N 124-59.5E",
+        "message": "lat:minutes_out_of_range"
+      },
+      {
+        "severity": "warning",
+        "type": "coordinate_parse",
+        "token": "76-64.1N 124-59.5E",
+        "message": "lat:minutes_out_of_range"
+      }
+    ],
+    "dtg": "2026-12-08T11:30:04.171763+00:00",
+    "raw_dtg": "ПРИП ЗАПАД 229/26 КАРТА 10104\r\nМОРЕ ЛАПТЕВЫХ",
+    "year": 2026,
+    "inforce_warnings": [],
+    "hazard_type": "ice and icebergs",
+    "category": "navigation",
+    "title": "Ice and Icebergs",
+    "body": "1. АЙСБЕРГ 071300 ДЕК\n76-64.1С 124-59.5В\n2. ОТМ ЭТОТ НР 101300 ДЕК=\n\nCOASTAL WARNING WEST 229/26\nLAPTEV SEA.\nCHART RUS 10104.\n1. ICEBERG AT 071300 UTC DEC IN:\n76-64.1N 124-59.5E.\n2. CANCEL THIS MSG 101300 UTC DEC 26.=\nNNNN",
+    "cancel_date": null,
+    "valid_from": "2026-12-08T11:30:04.171763+00:00",
+    "valid_until": "2026-12-10T13:00:00+00:00",
+    "cancelled_by": "self",
+    "cancellations": [],
+    "corrections": []
+  }
+}

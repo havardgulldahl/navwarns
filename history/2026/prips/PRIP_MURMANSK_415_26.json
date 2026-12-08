@@ -1,0 +1,58 @@
+{
+  "type": "Feature",
+  "id": "PRIP MURMANSK 415/26",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          31.133333333333333,
+          69.865
+        ],
+        [
+          31.49,
+          69.79166666666667
+        ],
+        [
+          31.406666666666666,
+          69.725
+        ],
+        [
+          31.05,
+          69.79833333333333
+        ],
+        [
+          31.133333333333333,
+          69.865
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2026-11-30T13:57:53.759601+00:00",
+    "raw_dtg": "ПРИП МУРМАНСК 415/26 КАРТА 12000\r\n\r\nЗАЛИВ ВАРАНГЕР-ФЬОРД",
+    "msg_id": "PRIP MURMANSK 415/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "geometry_kind": "polygon",
+    "radius_nm": null,
+    "body": "ПРИП МУРМАНСК 415 КАРТА 12000\nЗАЛИВ ВАРАНГЕР-ФЬОРД\n1. СТРЕЛЬБЫ АРТИЛЛЕРИЙСКИЕ 10 ПО 13 НОЯБ\n0600 ДО 1500 РАЙОНЕ ЗАПРЕТНОМ ДЛЯ ПЛАВАНИЯ\n69-51.9С 031-08.0В\n69-47.5С 031-29.4В\n69-43.5С 031-24.4В\n69-47.9С 031-03.0В\n2. ОТМ ЭТОТ НР 131600 НОЯБ=\n051000 МСК  ГС-",
+    "cancel_date": "2026-12-01T13:57:53.759601+00:00",
+    "valid_from": "2026-11-30T13:57:53.759601+00:00",
+    "valid_until": "2026-12-07T23:59:59+00:00",
+    "cancelled_by": null,
+    "corrections": [
+      {
+        "field": "cancel_date",
+        "code": "self_cancel_before_valid_from",
+        "before": "2026-11-13T16:00:00+00:00",
+        "after": "2026-12-01T13:57:53.759601+00:00",
+        "note": "Adjusted to valid_from + 24h due to likely source typo."
+      }
+    ]
+  }
+}
