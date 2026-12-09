@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 483/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      5.631,
+      59.0325
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-08T19:17:00",
+    "raw_dtg": "081917Z DEC 26",
+    "msg_id": "NAVCO 483/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "LIGHTBUOY HAANESHOLMEN 59-01.95N 005-37.86E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-08T19:17:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 870637,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-08T20:30:09.768793+00:00",
+    "source": "kystverket-api",
+    "location": null,
+    "norwegianchart": "455",
+    "fdv_objectid": null,
+    "message_no": "LYSBOEYE HAANESHOLMEN&nbsp;59-01.95N 005-37.86E ER SLUKKET"
+  }
+}
