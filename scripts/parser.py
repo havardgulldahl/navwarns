@@ -63,6 +63,30 @@ _SPACED_SUFFIX_HEMISPHERES = re.compile(
     rf"(?<![\w.,-])({_LAT_PART})[ \t]*([NS])[ \t]+"
     rf"({_LON_PART})[ \t]*([EW])(?!\w|[.,-]\d)", re.I
 )
+_FLEX_SUFFIX_PAIR = re.compile(
+    r"(?<![\w,-])(?<!\d\.)(\d{2,3})(?:[ \t]*[-–°º][ \t]*|[ \t]+)"
+    r"(\d{1,2}(?:[.,]\d+)?)[ \t]*['′’]?[ \t]*([NS])"
+    r"(?:[ \t,;/]+|[ \t]*-[ \t]*)"
+    r"(\d{1,3})(?:[ \t]*[-–°º][ \t]*|[ \t]+)"
+    r"(\d{1,2}(?:[.,]\d+)?)[ \t]*['′’]?[ \t]*([EW])"
+    r"(?:(?=[A-Z]\.[ \t]*\d)|(?!(?:\w|[.,-]\d)))",
+    re.I,
+)
+_COMPACT_SUFFIX_PAIR = re.compile(
+    r"(?<![\w.,-])(\d{2})([0-5]\d(?:[.,]\d+)?)[ \t]*([NS])"
+    r"[ \t]*-[ \t]*(\d{3})([0-5]\d(?:[.,]\d+)?)[ \t]*([EW])(?!\w|[.,-]\d)",
+    re.I,
+)
+_SEPARATED_SUFFIX_LON = re.compile(
+    rf"({_LAT_PART}[NS])(?:[ \t]*[.,-][ \t]*|[ \t]+)"
+    r"(\d{1,3})(?:[ \t]*[-–°º][ \t]*|[ \t]+)"
+    r"(\d{1,2}(?:[.,]\d+)?)[ \t]*([EW])(?!\w|[.,-]\d)",
+    re.I,
+)
+_COMPACT_SUFFIX_LON = re.compile(
+    rf"({_LAT_PART}[NS])[ \t]*[- ]+[ \t]*(\d{{3}})([0-5]\d(?:[.,]\d+)?)([EW])\b",
+    re.I,
+)
 _SPACED_PREFIX_PAIR = re.compile(
     r"\b([NS])(\d{2})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)[^\S\r\n]+"
     r"([EW])(\d{3})[^\S\r\n]+(\d{2}(?:[.,]\d+)?)(?!\w|[.,-]\d)", re.I
@@ -743,7 +767,7 @@ class NavwarnMessage:
         if not coords:
             return None  # null geometry for info-only
         if self.geometry == "polygon" and len(self.groups) == 1 and self.groups[0] != coords:
-            if _labelled_perimeters(self.body):
+            if _labelled_perimeters(self.body) or _published_area_groups(self.body):
                 coords = self.groups[0]
         if self.geometry == "geometrycollection":
             parts = []
@@ -760,7 +784,9 @@ class NavwarnMessage:
         )
         rings = _bare_danger_rings(self.body) if self.geometry == "polygon" and len(self.groups) == 1 else []
         name = rings[0][0] if len(rings) == 1 and rings[0][1] == coords else None
-        geom = _normalize_geom(geom, invalid, name or self.msg_id or "Source geometry", retain_ring=name is not None)
+        published = _published_area_groups(self.body) if self.geometry == "polygon" else []
+        retain_ring = name is not None or len(published) == 1 and published[0] == coords
+        geom = _normalize_geom(geom, invalid, name or self.msg_id or "Source geometry", retain_ring=retain_ring)
         if geom is None:
             return None
         return _to_geojson_lists(mapping(geom))
@@ -839,6 +865,7 @@ class NavwarnMessage:
     def _group_geometries(self):
         sections = _lettered_area_sections(self.body) if self.geometry == "geometrycollection" else []
         named_rings = _bare_danger_rings(self.body) if self.geometry == "geometrycollection" else []
+        published = _published_area_groups(self.body) if self.geometry == "geometrycollection" else []
         for idx, grp in enumerate(self.groups):
             if not grp:
                 yield idx, None, [f"Area {idx + 1}: no valid vertices; geometry omitted"]
@@ -870,7 +897,8 @@ class NavwarnMessage:
             )
             invalid: List[str] = []
             name = named_rings[idx][0] if named_rings and named_rings[idx][1] == grp else None
-            geom = _normalize_geom(geom, invalid, name or f"Area {idx + 1}", retain_ring=name is not None)
+            retain_ring = name is not None or (idx < len(published) and published[idx] == grp)
+            geom = _normalize_geom(geom, invalid, name or f"Area {idx + 1}", retain_ring=retain_ring)
             yield idx, _to_geojson_lists(mapping(geom)) if geom is not None else None, invalid
 
     def to_geojson_features(self) -> List[dict]:
@@ -1139,6 +1167,8 @@ def _auto_correct_coord_token(
 
 
 def _normalize_coordinate_pairs(body: str) -> str:
+    body = body.replace("\u00a0", " ")
+
     def prefix_dm(m: re.Match) -> str:
         return ((" " if body[m.start()-1:m.start()] == "." else "")
                 + f"{m[2]}-{m[3]}{m[1].upper()} {m[5].zfill(3)}-{m[6]}{m[4].upper()}"
@@ -1146,6 +1176,14 @@ def _normalize_coordinate_pairs(body: str) -> str:
 
     body = _PREFIX_DM.sub(prefix_dm, body)
     body = _SPACED_SUFFIX_DM.sub(r"\1-\2 \3-\4", body)
+    body = _COMPACT_SUFFIX_LON.sub(r"\1 \2-\3\4", body)
+    body = _COMPACT_SUFFIX_PAIR.sub(r"\1-\2\3 \4-\5\6", body)
+    body = _SEPARATED_SUFFIX_LON.sub(
+        lambda m: f"{m[1]} {m[2].zfill(3)}-{m[3]}{m[4]}", body
+    )
+    body = _FLEX_SUFFIX_PAIR.sub(
+        lambda m: f"{m[1]}-{m[2]}{m[3]} {m[4].zfill(3)}-{m[5]}{m[6]}", body
+    )
     body = _SPACED_SUFFIX_HEMISPHERES.sub(r"\1\2 \3\4", body)
     body = _SPACED_PREFIX_PAIR.sub(r"\1\2-\3 \4\5-\6", body)
     body = _PREFIX_COORD_PAIR.sub(lambda m: f"{m[2]}{m[1].upper()} {m[4]}{m[3].upper()}", body)
@@ -1427,8 +1465,8 @@ def _lettered_area_sections(body: str) -> List[str]:
 
 _NAMED_HAZARD_HEADER = re.compile(r"^[ \t]*HAZARD AREA \d+[ \t]+\([^) \n][^)\n]*\):", re.I | re.M)
 _SECTOR = re.compile(
-    r"TRUE\s+BEARING:\s*(\d{1,3})\s*°?\s*[-–]\s*(\d{1,3})\s*(?:°|DEGREES)?\.?\s*"
-    r"SECTOR\s+LENGTH:\s*(\d+(?:[.,]\d+)?)\s+(?:NAUTICAL\s+MILES?|NM)\b", re.I
+    r"TRUE\s+BEARING:?\s*(\d{1,3})\s*°?\s*[-–]\s*(\d{1,3})\s*(?:°|DEGREES)?\.?\s*"
+    r"SECTOR\s+LENGTH:?\s*(\d+(?:[.,]\d+)?)\s+(?:NAUTICAL\s+MILES?|NM)\b", re.I
 )
 
 
@@ -1477,7 +1515,11 @@ def _named_hazard_groups(body: str) -> List[List[Tuple[float, float]]]:
     return groups
 
 
-_NUMBERED_SHAPE_HEADER = re.compile(r"^[^\S\n]*(?:(?:HAZARD|DANGER)[ \t]+)?AREA[ \t]+(\d+)(?=:|[ \t]+[^\n]*STAGE\b)", re.I | re.M)
+_NUMBERED_SHAPE_HEADER = re.compile(
+    r"^[^\S\n]*(?:(?:HAZARD|DANGER)[ \t]+)?AREA[ \t]+(\d+)"
+    r"(?=[:.]|[ \t]+[^\n]*STAGE\b|[ \t]+(?:INNER|OUTER)\s+AREA\b|[ \t]*$)",
+    re.I | re.M,
+)
 
 
 def _numbered_shapes(body: str) -> List[List[Tuple[float, float]]]:
@@ -1493,14 +1535,14 @@ def _numbered_shapes(body: str) -> List[List[Tuple[float, float]]]:
         source.extend(points)
         if issues or not points:
             return []
-        if len(points) == 1 and re.search(r"\bA SECTOR WITH (?:ORIGIN|ORIGO)\b", section, re.I):
+        if len(points) == 1 and re.search(r"\bA SECTOR WITH (?:ORIGIN|ORIGO|ORIGON)\b", section, re.I):
             sector = _SECTOR.search(section)
             if not sector:
                 sector = re.search(r"\bHEADING\s+(\d{1,3})-(\d{1,3})\s+DEGREES\.\s*"
                                    r"SECTOR LENGTH:?\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
             ring = _sector_ring(points[0], sector) if sector else []
-        elif len(points) == 1 and re.search(r"\bA CIRCLE WITH\b", section, re.I):
-            radius = re.search(r"\bRADIUS:\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
+        elif len(points) == 1 and re.search(r"\b(?:A\s+)?CIRCLE WITH\b", section, re.I):
+            radius = re.search(r"\bRADIUS:?(?:\s+OF)?\s*(\d+(?:[.,]\d+)?)\s*NM\b", section, re.I)
             distance = float(radius[1].replace(",", ".")) if radius else 0
             ring = _arc_ring(points[0], distance) if distance else []
         elif re.search(r"(?im)^\s*(?:A|1)[.:]\s*\d", section) and len(set(points)) >= 3 and Polygon(points).is_valid:
@@ -1592,7 +1634,108 @@ def _structured_groups(body: str) -> List[List[Tuple[float, float]]]:
     return (_anchored_ship_groups(body) or _dated_range_areas(body)
             or _stated_perimeter(body)
             or _avoidance_buffers(body) or _numbered_shapes(body) or _labelled_perimeters(body)
+            or _published_area_groups(body)
             or [points for points, _ in _coastal_sections(body)])
+
+
+def _published_area_groups(body: str) -> List[List[Tuple[float, float]]]:
+    """Group complete labelled boundary lists in explicitly described areas."""
+    body = _normalize_coordinate_pairs(body)
+    body = re.sub(r"(?<=[EW])(?=[A-Z]\.[ \t]*\d)", "\n", body, flags=re.I)
+    body = re.sub(r"(?<=:)[ \t]*(?=A\.[ \t]*\d)", "\n", body, flags=re.I)
+    if not re.search(
+        r"\b(?:DANGER|HAZARD|IMPACT)\s+AREAS?\b|"
+        r"\bFOLLOWING\s+(?:TWO\s+|THREE\s+)?AREAS?\s*:|"
+        r"\bIN\s+AREAS?\s+BOUNDED\s+BY\s*:",
+        body, re.I,
+    ):
+        return []
+    if re.search(r"\b(?:SHIPS ANCHORED|ALONG (?:A |THE )?LINE|COASTAL LINE|RIG\s*LIST)\b", body, re.I):
+        return []
+    points, issues, _, _ = parse_coordinates_with_metadata(body)
+    if issues:
+        return []
+    vertex = re.compile(
+        rf"^[ \t]*([A-Z]|\d{{1,2}})\.[ \t]*({_LAT_PART}[NS])[ \t]+"
+        rf"({_LON_PART}[EW])[ \t]*[.,;]?[ \t]*$", re.I,
+    )
+    groups = []
+    current = []
+    previous_label = None
+    before_first_vertex = []
+    for line in body.splitlines():
+        match = vertex.match(line)
+        if match:
+            label = match[1].upper()
+            if current and label in {"A", "1"} and previous_label != label:
+                groups.append(current)
+                current = []
+            point = parse_coordinates(match[2] + " " + match[3])
+            if len(point) != 1:
+                return []
+            current.extend(point)
+            previous_label = label
+        elif line.strip():
+            if not groups and not current:
+                before_first_vertex.append(line)
+            if re.match(r"^[ \t]*(?:[A-Z]|\d{1,2})\.[ \t]*\d{2}[-–°]", line, re.I):
+                return []
+            if current:
+                groups.append(current)
+                current = []
+            previous_label = None
+    if current:
+        groups.append(current)
+    if not groups:
+        return []
+    source = [point for group in groups for point in group]
+    if any(len(set(group)) < 3 for group in groups):
+        return []
+    if source != points:
+        prefix = "\n".join(before_first_vertex)
+        if (len(points) != len(source) + 1 or points[1:] != source
+                or not re.search(r"\bROCKET\s+FIR(?:E?ING|ING)\s+FROM\b", prefix, re.I)
+                or parse_coordinates(prefix) != points[:1]):
+            return []
+        groups.insert(0, points[:1])
+    for width in range(1, len(groups) // 2 + 1):
+        if len(groups) % width == 0 and groups == groups[:width] * (len(groups) // width):
+            groups = groups[:width]
+            break
+    return groups
+
+
+def _api_multipoint_matches_published_area(body: str, geometry: dict) -> bool:
+    """Recognize API point sets corresponding to a single published area."""
+    if geometry.get("type") != "MultiPoint":
+        return False
+    groups = _published_area_groups(body)
+    if len(groups) != 1:
+        return False
+    points = groups[0]
+    if points[0] == points[-1]:
+        points = points[:-1]
+    if len(points) < 3 or not Polygon(points).is_valid:
+        return False
+    remaining = list(geometry.get("coordinates", []))
+    if len(remaining) != len(points):
+        return False
+    for lat, lon in points:
+        expected = (lon, lat)
+        matches = []
+        for i, point in enumerate(remaining):
+            if len(point) != 2:
+                continue
+            if all(
+                abs(actual - value) < 0.000001
+                or abs(actual - math.trunc(value * 600 + math.copysign(1e-8, value)) / 600) < 0.000001
+                for actual, value in zip(point, expected)
+            ):
+                matches.append(i)
+        if len(matches) != 1:
+            return False
+        remaining.pop(matches[0])
+    return True
 
 
 def _anchored_ship_groups(body: str) -> List[List[Tuple[float, float]]]:
@@ -1610,6 +1753,7 @@ def _stated_perimeter(body: str) -> List[List[Tuple[float, float]]]:
     intro = re.search(
         r"\b(?:STAY OUTSIDE\s+T?THE FOLLOWING COORDINATES\b|"
         r"THE FOLLOWING COORDINATES SHOWS? THE DANGER AREA\b|"
+        r"FOLLOWING HAZARD AREA\s*:|"
         r"STAY OUTSIDE\s+THE FOLLOWING DANGER AREA\b"
         r"(?:\s+DURING\s+THE\s+ANNOUNCED\s+TIME\s+PERIODS?)?\s*:)",
         body, re.I,

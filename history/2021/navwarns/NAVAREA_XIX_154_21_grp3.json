@@ -2,26 +2,35 @@
   "type": "Feature",
   "id": "NAVAREA XIX 154/21#grp3",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      15.83,
-      69.42
+      [
+        [
+          10.161666666666667,
+          71.98166666666667
+        ],
+        [
+          11.788333333333334,
+          72.28833333333333
+        ],
+        [
+          10.843333333333334,
+          72.84833333333333
+        ],
+        [
+          8.976666666666667,
+          72.51166666666667
+        ],
+        [
+          10.161666666666667,
+          71.98166666666667
+        ]
+      ]
     ]
   },
   "properties": {
     "parent_id": "NAVAREA XIX 154/21",
     "group_index": 3,
-    "invalid_geometries": [
-      "NAVAREA XIX 154/21: omitted coordinate 26.4N 016-00.0E (lat:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "26.4N 016-00.0E",
-        "message": "lat:invalid_format"
-      }
-    ],
     "dtg": "2021-11-28T13:16:00",
     "raw_dtg": "",
     "year": 2021,

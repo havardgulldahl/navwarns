@@ -21,6 +21,170 @@ MESSAGE_FILE = DATA_DIR / "test_message_XIX_rocket_debris.txt"
 EXPECTED_FILE = DATA_DIR / "test_message_XIX_rocket_debris_expected.geojson"
 
 
+def test_rocket_sector_and_numbered_danger_area():
+    msg = NavwarnMessage.from_text("", """TWO HAZARD AREAS.
+AREA 1. A SECTOR WITH ORIGIN IN POS. 69-17.64N 016-01.11E
+TRUE BEARING: 310-348. SECTOR LENGTH: 9 NM
+AREA 2. AN AREA WITHIN THE FOLLOWING COORDINATES.
+A. 69-21N 015-27E
+B. 69-30N 016-15E
+C. 70-04N 015-57E
+D. 69-21N 015-27E""")
+    sector, boundary = msg.to_geojson_features()
+    assert sector["geometry"]["type"] == "Polygon"
+    assert len(sector["geometry"]["coordinates"][0]) > 4
+    assert boundary["geometry"]["coordinates"] == [[
+        [15.45, 69.35], [16.25, 69.5], [15.95, 70 + 4 / 60], [15.45, 69.35]
+    ]]
+
+
+def test_published_area_with_unicode_and_short_longitudes_preserves_invalid_ring():
+    body = """TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING AREA:
+A. 67–19.3N 16–06.6E
+B. 70–36.2N 13–59.7E
+C. 70–39.3N 12–37.3E
+D. 70–09.4N 12–34.8E
+E. 69-15.6N 15-57.6E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    geom = feature["geometry"]
+    assert geom["type"] == "Polygon"
+    assert len(geom["coordinates"][0]) == 6
+    assert not shape(geom).is_valid
+    assert "source ring retained" in feature["properties"]["invalid_geometries"][0]
+
+
+def test_repeated_named_areas_are_not_split_into_points():
+    body = """FOLLOWING HAZARD AREAS:
+HAZARD AREA UPRANGE
+A. 69-00N 015-00E
+B. 69-30N 015-00E
+C. 69-30N 015-30E
+HAZARD AREA DOWN RANGE
+A. 70-00N 016-00E
+B. 70-30N 016-00E
+C. 70-30N 016-30E
+"""
+    features = NavwarnMessage.from_text("", body + body).to_geojson_features()
+    assert len(features) == 2
+    assert all(f["geometry"]["type"] == "Polygon" for f in features)
+    assert all(len(f["geometry"]["coordinates"][0]) == 4 for f in features)
+
+
+def test_danger_area_and_anchored_ships_remain_distinct():
+    body = """DANGER AREA:
+A. N69-00 E015-00
+B. N69-30 E015-00
+C. N69-30 E015-30
+D. N69-00 E015-00
+SHIPS ANCHORED ON THE FOLLOWING POSITIONS:
+A. N68-15 E15°30
+B. N68-30 E15°45"""
+    assert [f["geometry"]["type"] for f in NavwarnMessage.from_text("", body).to_geojson_features()] == [
+        "Polygon", "Point", "Point",
+    ]
+
+
+def test_rocket_launcher_position_is_not_an_area_vertex():
+    body = """ROCKET FIREING FROM ANDOYA ROCKET RANGE 69-17.7N 016-01.2E.
+TWO PRECAUTION AREAS ESTABLISHED.
+HAZARD AREA UPRANGE
+A. 69-00N 015-00E
+B. 69-30N 015-00E
+C. 69-30N 015-30E
+HAZARD AREA DOWN RANGE
+A. 70-00N 016-00E
+B. 70-30N 016-00E
+C. 70-30N 016-30E
+D. TO POSITION A."""
+    features = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert [f["geometry"]["type"] for f in features] == ["Point", "Polygon", "Polygon"]
+    assert features[0]["geometry"]["coordinates"] == pytest.approx([16 + 1.2 / 60, 69 + 17.7 / 60])
+
+
+def test_numbered_impact_area_accepts_nonbreaking_spaces():
+    body = """FOLLOWING PREDICTED IMPACT AREA ESTABLISHED:
+1. 69-17.00N 016-12.60E\u00a0
+2. 69-17.00N 016-22.30E\u00a0
+3. 69-06.00N 016-24.00E\u00a0
+4. 69-06.00N 016-02.50E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    assert len(feature["geometry"]["coordinates"][0]) == 5
+
+
+def test_incomplete_published_area_is_not_closed():
+    body = """FOLLOWING DANGER AREA:
+A. 69-00N 015-00E
+B. 69-30N 015-00E
+C. 69-XXN 015-30E
+D. 69-00N 015-30E"""
+    msg = NavwarnMessage.from_text("", body)
+    assert msg.geometry != "polygon"
+
+
+def test_malformed_hazard_boundary_is_an_open_line_with_diagnostic():
+    body = """FOLLOWING HAZARD AREA:
+A. 68-56.40N 014-16.50E
+B. 69-39.78N 014-57.15E
+C. 69-53.59N 015-40.83E
+D. 68-56.40N 014.16.50E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"]["type"] == "LineString"
+    assert len(feature["geometry"]["coordinates"]) == 3
+    assert "014.16.50E" in feature["properties"]["invalid_geometries"][0]
+
+
+def test_numbered_area_circle_with_compact_longitude():
+    body = """HAZARD AREAS:
+AREA 1: CIRCLE WITH CENTER 70-42.9N-01335.9E AND RADIUS 36NM.
+AREA 2: CORRIDOR WITH POSITIONS
+A. 70-10.3N 014-28.0E.
+B. 70-11.7N 014-34.7E.
+C. 69-18.7N 016-04.0E.
+D. 70-10.3N 014-28.0E."""
+    circle, corridor = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert circle["geometry"]["type"] == corridor["geometry"]["type"] == "Polygon"
+    assert len(circle["geometry"]["coordinates"][0]) > 50
+    assert len(corridor["geometry"]["coordinates"][0]) == 4
+
+
+def test_inline_danger_areas_keep_separate_boundaries():
+    body = """FOLLOWING HAZARD AREAS:
+DANGER AREA FIRST:A. 69-00.0 N 015-00.0 EB. 69-30.0 N 015-00.0 EC. 69-30.0 N 015-30.0 E
+DANGER AREA SECOND:A. 70-00.0 N 016-00.0 EB. 70-30.0 N 016-00.0 EC. 70-30.0 N 016-30.0 E"""
+    features = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert len(features) == 2
+    assert all(f["geometry"]["type"] == "Polygon" for f in features)
+
+
+def test_bounded_areas_remain_distinct():
+    body = """IN AREAS BOUNDED BY:
+A. 69-00N 015-00E
+B. 69-30N 015-00E
+C. 69-30N 015-30E
+A. 70-00N 016-00E
+B. 70-30N 016-00E
+C. 70-30N 016-30E"""
+    assert [f["geometry"]["type"] for f in NavwarnMessage.from_text("", body).to_geojson_features()] == [
+        "Polygon", "Polygon",
+    ]
+
+
+def test_compact_coordinates_and_separated_circle_center():
+    area = """FOLLOWING HAZARD AREA:
+1. 6901.5N - 01529.4E
+2. 6903.3N - 01432.0E
+3. 6929.0N - 01432.0E"""
+    feature, = NavwarnMessage.from_text("", area).to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    circle = """FOLLOWING HAZARD AREAS:
+AREA 1: CIRCLE WITH CENTER IN POSITION 77-25.0N. 009-00.0E. WITH A RADIUS OF 30 NM.
+AREA 2: CIRCLE WITH RADIUS OF 21 NM WITH CENTER 69-47.9N 015-10.6E"""
+    features = NavwarnMessage.from_text("", circle).to_geojson_features()
+    assert len(features) == 2
+    assert all(f["geometry"]["type"] == "Polygon" for f in features)
+
+
 def test_navarea_xix_155_22_lettered_points_form_one_hazard_area():
     msg, = parse_navwarns("""NAVAREA XIX 155/22
 MARITIME TRAFFIC IS REQUESTED TO BE AWARE OF AND AVOID FOLLOWING HAZARD AREA

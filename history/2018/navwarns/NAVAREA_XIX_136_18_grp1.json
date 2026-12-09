@@ -2,26 +2,39 @@
   "type": "Feature",
   "id": "NAVAREA XIX 136/18#grp1",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      16.016666666666666,
-      69.29333333333334
+      [
+        [
+          16.016666666666666,
+          69.29333333333334
+        ],
+        [
+          15.85,
+          69.4
+        ],
+        [
+          15.766666666666667,
+          69.83333333333333
+        ],
+        [
+          16.166666666666668,
+          69.83333333333333
+        ],
+        [
+          16.166666666666668,
+          69.4
+        ],
+        [
+          16.016666666666666,
+          69.29333333333334
+        ]
+      ]
     ]
   },
   "properties": {
     "parent_id": "NAVAREA XIX 136/18",
     "group_index": 1,
-    "invalid_geometries": [
-      "NAVAREA XIX 136/18: omitted coordinate 69-50.0N 46.0E (lon:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "69-50.0N 46.0E",
-        "message": "lon:invalid_format"
-      }
-    ],
     "dtg": "2018-11-30T14:20:00",
     "raw_dtg": "",
     "year": 2018,

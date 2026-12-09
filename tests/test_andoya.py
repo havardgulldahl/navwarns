@@ -1,6 +1,7 @@
 """Tests for the Andøya OLX danger-zone scraper/parser."""
 
 import gzip
+import json
 from pathlib import Path
 
 import pytest
@@ -15,9 +16,34 @@ from scripts.scraper_andoya import (
     parse_olx,
     route_to_geojson_feature,
 )
+from scripts.rebuild_andoya_history import restore_missing_geometries
 
 TEST_DATA = Path(__file__).parent / "test_data"
 OLX_GZ_PATH = TEST_DATA / "andoya_danger_zones.olx.gz"
+
+
+def test_restore_missing_geometry_requires_unambiguous_matching_source(tmp_path, routes, caplog):
+    source = route_to_geojson_feature(routes[0])
+    target_dir = tmp_path / "2026" / "navwarns"
+    target_dir.mkdir(parents=True)
+    target = target_dir / "ANDOYA_test.json"
+    original = {
+        **source,
+        "geometry": None,
+        "properties": {**source["properties"], "geometry_kind": "point", "valid_from": "2026-01-01"},
+    }
+    target.write_text(json.dumps(original), encoding="utf-8")
+    other = {**source, "geometry": route_to_geojson_feature(routes[1])["geometry"]}
+    assert restore_missing_geometries(tmp_path, [source, other]) == 0
+    assert json.loads(target.read_text()) == original
+    assert "2 matching source polygons" in caplog.text
+    assert restore_missing_geometries(tmp_path, [source, source], dry_run=True) == 1
+    assert json.loads(target.read_text()) == original
+    assert restore_missing_geometries(tmp_path, [source, source]) == 1
+    restored = json.loads(target.read_text())
+    assert restored["geometry"] == json.loads(json.dumps(source["geometry"]))
+    assert restored["properties"]["valid_from"] == "2026-01-01"
+    assert restored["properties"]["geometry_kind"] == "polygon"
 
 
 # ---- Fixture: decompress and read the .olx.gz test file ----

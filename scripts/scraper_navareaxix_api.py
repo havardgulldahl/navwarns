@@ -6,10 +6,10 @@ Covers two endpoints on https://api.kystverket.no:
   * ``/data/navigationwarnings/navareaxix/`` -- NAVAREA XIX warnings
   * ``/data/navigationwarnings/coastal/``    -- Norwegian coastal warnings (NAVCO)
 
-Both return structured records with a WKT ``position`` field, so geometry no
-longer has to be regex-extracted from the message text.  The message body is
-still fed through the shared parser to derive hazard type, cancellations and
-validity dates, keeping the output schema compatible with the other scrapers.
+Both return structured records with a WKT ``position`` field, normally used as
+the geometry. A matching multipoint for a published area is instead interpreted
+using its text boundary, with the original geometry retained in the properties.
+The shared parser also derives hazard type, cancellations and validity dates.
 
 Replaces the HTML scraping in ``scraper_navareaxix.py``.
 """
@@ -282,7 +282,11 @@ def record_to_feature(record: dict, source: SourceConfig) -> dict:
     props["body"] = message_body(record)
 
     api_geom = wkt_to_geojson(record.get("position"))
-    if api_geom:
+    if api_geom and navparser._api_multipoint_matches_published_area(msg.body, api_geom):
+        props["geometry_source"] = "parsed-text"
+        props["source_geometry"] = api_geom
+        logging.warning("Using published area boundary instead of API multipoint for %s", msg.msg_id)
+    elif api_geom:
         feature["geometry"] = api_geom
         props["geometry_kind"] = GEOM_KIND_MAP.get(
             api_geom.get("type", ""), props.get("geometry_kind")

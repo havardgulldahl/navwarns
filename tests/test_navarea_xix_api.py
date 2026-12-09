@@ -88,6 +88,34 @@ class TestWktGeometry:
 
 
 class TestNavareaXixFeatures:
+    def test_api_multipoint_matching_published_area_uses_boundary(self):
+        body = """ANDOEYA SPACE OPERATION.
+DANGER AREA
+A. 69-10.97N 014-38.51E
+B. 69-22.55N 015-22.36E
+C. 69-14.24N 015-53.60E
+D. 68-59.02N 015-25.85E"""
+        position = "MULTIPOINT((14.641667 69.181667),(15.371667 69.375),(15.43 68.983333),(15.893333 69.236667))"
+        feature = api.record_to_feature({"message_en": body, "position": position}, api.NAVCO)
+        assert feature["geometry"]["type"] == "Polygon"
+        assert feature["geometry"]["coordinates"][0][0] == pytest.approx([14 + 38.51 / 60, 69 + 10.97 / 60])
+        assert feature["properties"]["geometry_source"] == "parsed-text"
+        assert feature["properties"]["source_geometry"] == api.wkt_to_geojson(position)
+
+        unrelated = api.record_to_feature(
+            {"message_en": body, "position": "MULTIPOINT((1 1),(2 2),(3 3),(4 4))"},
+            api.NAVCO,
+        )
+        assert unrelated["geometry"]["type"] == "MultiPoint"
+        assert unrelated["properties"]["geometry_source"] == "api-wkt"
+        missing_vertex = api.record_to_feature(
+            {"message_en": body, "position": "MULTIPOINT((14.641667 69.181667),"
+                                           "(15.371667 69.375),(15.43 68.983333))"},
+            api.NAVCO,
+        )
+        assert missing_vertex["geometry"]["type"] == "MultiPoint"
+        assert missing_vertex["properties"]["geometry_source"] == "api-wkt"
+
     @pytest.mark.parametrize(("body", "kind", "vertices"), [
         ("ODAS BUOY IN POS N58-00 E10-00 MOVED TO POS N58-30 E010-30",
          "MultiPoint", [[10, 58], [10.5, 58.5]]),

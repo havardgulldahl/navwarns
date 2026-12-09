@@ -198,6 +198,31 @@ def test_api_parsed_text_geometry_can_be_improved(tmp_path):
     assert result["properties"]["eventid"] == 123
 
 
+def test_regeneration_corrects_matching_api_multipoint_area(tmp_path):
+    record = {
+        "warningnumber": "378/2026",
+        "position": "MULTIPOINT((14.641667 69.181667),(15.371667 69.375),"
+                    "(15.43 68.983333),(15.893333 69.236667))",
+        "message_en": "DANGER AREA\nA. 69-10.97N 014-38.51E\n"
+                      "B. 69-22.55N 015-22.36E\nC. 69-14.24N 015-53.60E\n"
+                      "D. 68-59.02N 015-25.85E",
+    }
+    original = api.record_to_feature(record, api.NAVCO)
+    original["geometry"] = api.wkt_to_geojson(record["position"])
+    original["properties"]["geometry_source"] = "api-wkt"
+    original["properties"]["geometry_kind"] = "multipoint"
+    original["properties"].pop("source_geometry")
+    path = tmp_path / "NAVCO_378_2026.json"
+    _write_json(path, original)
+
+    regenerate_navwarn_file(path, tmp_path)
+    result = json.loads(path.read_text(encoding="utf-8"))
+    assert result["geometry"]["type"] == "Polygon"
+    assert result["properties"]["geometry_kind"] == "polygon"
+    assert result["properties"]["geometry_source"] == "parsed-text"
+    assert result["properties"]["source_geometry"] == original["geometry"]
+
+
 def test_api_parsed_text_does_not_discard_previously_mapped_geometry(tmp_path, caplog):
     original = api.record_to_feature({
         "warningnumber": "1/26", "eventid": 123, "status": "active",

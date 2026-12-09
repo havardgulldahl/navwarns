@@ -7,14 +7,18 @@ valid_until into the archive GeoJSON files.
 
 Usage:
     python scripts/rebuild_andoya_history.py [--dry-run]
+    python scripts/rebuild_andoya_history.py --restore-missing [--dry-run]
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 from pathlib import Path
+
+from shapely.geometry import shape
 
 try:
     from . import scraper_andoya  # type: ignore
@@ -39,15 +43,61 @@ def _safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_]+", "_", name).strip("_")
 
 
+def restore_missing_geometries(history_dir: Path, features, *, dry_run: bool = False) -> int:
+    """Restore only unambiguous polygons with the same identifier and source text."""
+    candidates = {}
+    for feat in features:
+        geom = feat.get("geometry")
+        props = feat.get("properties") or {}
+        if not geom or geom.get("type") != "Polygon" or not shape(geom).is_valid:
+            logging.warning("Ignoring invalid OLEX polygon for %s", feat.get("id"))
+            continue
+        key = (feat.get("id"), props.get("body"))
+        candidates.setdefault(key, {})[json.dumps(geom, sort_keys=True)] = geom
+
+    restored = 0
+    for path in sorted(history_dir.glob("*/navwarns/ANDOYA_*.json")):
+        feat = json.loads(path.read_text(encoding="utf-8"))
+        if feat.get("geometry") is not None:
+            continue
+        props = feat.get("properties") or {}
+        matches = candidates.get((feat.get("id"), props.get("body")), {})
+        if len(matches) != 1:
+            logging.warning("Cannot restore %s: %d matching source polygons", path, len(matches))
+            continue
+        feat["geometry"] = next(iter(matches.values()))
+        props["geometry_kind"] = "polygon"
+        props["source"] = "BarentsWatch/Andoya"
+        if not dry_run:
+            path.write_text(feature_json(feat), encoding="utf-8")
+        logging.info("%s %s", "Would restore" if dry_run else "Restored", path)
+        restored += 1
+    return restored
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--dry-run", action="store_true", help="print actions without writing"
     )
+    ap.add_argument(
+        "--restore-missing", action="store_true",
+        help="restore missing geometries in existing records from matching OLEX snapshots",
+    )
     args = ap.parse_args()
 
     olx_files = sorted(HISTORY_DIR.rglob("ANDOYA_*.olx"))
     logging.info("Found %d OLX files", len(olx_files))
+
+    if args.restore_missing:
+        features = (
+            scraper_andoya.route_to_geojson_feature(route)
+            for path in olx_files
+            for route in scraper_andoya.parse_olx(path.read_text(encoding="latin-1"))
+        )
+        restored = restore_missing_geometries(HISTORY_DIR, features, dry_run=args.dry_run)
+        logging.info("%s %d missing geometries", "Would restore" if args.dry_run else "Restored", restored)
+        return
 
     # Collect unique features: (area_name, valid_from_date) → feature dict
     seen: dict[tuple[str, str], dict] = {}

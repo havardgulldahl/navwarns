@@ -376,7 +376,15 @@ def regenerate_navwarn_file(
         for key in ("dtg", "raw_dtg", "valid_from", "valid_until", "body"):
             if props.get(key) is not None:
                 new_feat["properties"][key] = props[key]
-        if props.get("geometry_source") == "api-wkt" or (
+        api_area = (
+            props.get("geometry_source") == "api-wkt"
+            and navparser._api_multipoint_matches_published_area(parse_body, feat.get("geometry") or {})
+        )
+        if api_area:
+            new_feat["properties"]["geometry_source"] = "parsed-text"
+            new_feat["properties"]["source_geometry"] = feat["geometry"]
+            logging.warning("Using published area boundary instead of API multipoint for %s", path)
+        elif props.get("geometry_source") == "api-wkt" or (
             new_feat["geometry"] is None and feat.get("geometry") is not None
         ):
             if props.get("geometry_source") != "api-wkt":

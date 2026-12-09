@@ -2,10 +2,34 @@
   "type": "Feature",
   "id": "NAVAREA XIX 112/22",
   "geometry": {
-    "type": "Point",
+    "type": "Polygon",
     "coordinates": [
-      15.96,
-      69.26
+      [
+        [
+          16.11,
+          67.32166666666667
+        ],
+        [
+          13.995,
+          70.60333333333334
+        ],
+        [
+          12.621666666666666,
+          70.655
+        ],
+        [
+          12.58,
+          70.15666666666667
+        ],
+        [
+          15.96,
+          69.26
+        ],
+        [
+          16.11,
+          67.32166666666667
+        ]
+      ]
     ]
   },
   "properties": {
@@ -20,12 +44,9 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
+    "geometry_kind": "polygon",
     "invalid_geometries": [
-      "NAVAREA XIX 112/22: omitted coordinate 19.3N 06.6E (lat:invalid_format; lon:invalid_format)",
-      "NAVAREA XIX 112/22: omitted coordinate 36.2N 59.7E (lat:invalid_format; lon:invalid_format)",
-      "NAVAREA XIX 112/22: omitted coordinate 39.3N 37.3E (lat:invalid_format; lon:invalid_format)",
-      "NAVAREA XIX 112/22: omitted coordinate 09.4N 34.8E (lat:invalid_format; lon:invalid_format)"
+      "NAVAREA XIX 112/22: Self-intersection[14.6340636174975 69.611752353938]; source ring retained"
     ],
     "radius_nm": null,
     "body": " NAVAREA XIX 112/22\n NORWEGIAN SEA.\n 1. ROCKET LAUNCHING SCHEDULED FROM ANDOYA SPACE OPERATIONS CENTER 1600 TO 2000 UTC\n FROM 17.AUG TO 21.AUG 22. \n\n TRAFFIC IS REQUESTED TO BE AWARE OF THE FOLLOWING AREA :\n\n A. 67–19.3N 016–06.6E\n B. 70–36.2N 013–59.7E\n C. 70–39.3N 012–37.3E\n D. 70–09.4N 012–34.8E\n E. 69-15.6N 015-57.6E\n\n 2. ANDOYA SPACE OPERATIONS CENTER CAN BE REACHED ON TEL 0047 76144426 OR VHF CHANNELS 14 AND 16. \n 3.CANCEL NAVAREA XIX 111/22\n\n  ",

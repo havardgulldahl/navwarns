@@ -2,23 +2,29 @@
   "type": "Feature",
   "id": "NAVCO 378/2026",
   "geometry": {
-    "type": "MultiPoint",
+    "type": "Polygon",
     "coordinates": [
       [
-        14.641667,
-        69.181667
-      ],
-      [
-        15.371667,
-        69.375
-      ],
-      [
-        15.43,
-        68.983333
-      ],
-      [
-        15.893333,
-        69.236667
+        [
+          14.641833333333333,
+          69.18283333333333
+        ],
+        [
+          15.372666666666667,
+          69.37583333333333
+        ],
+        [
+          15.893333333333333,
+          69.23733333333334
+        ],
+        [
+          15.430833333333334,
+          68.98366666666666
+        ],
+        [
+          14.641833333333333,
+          69.18283333333333
+        ]
       ]
     ]
   },
@@ -32,14 +38,14 @@
     "hazard_type": "general",
     "category": "other",
     "title": "General Warning",
-    "geometry_kind": "multipoint",
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "COASTAL WARNING\n\nNORWEGIAN SEA\n\nBARENTS SEA\n\n1. ANDOEYA SPACE WILL CONDUCT OPERATIONAL ACTIVITY FROM 14.OCT TO 26.OCT.26 DAILY FROM 17:00-03:00 UTC\n\nDANGER AREA\n\nA. 69-10.97N 014-38.51E\n\nB. 69-22.55N 015-22.36E\n\nC. 69-14.24N 015-53.60E\n\nD. 68-59.02N 015-25.85E\n\nFOR COORDINATION, ANDOEYA SPACE CAN BE REACHED ON.TELEPHONE +47 94 07 59 44 / +47 76 14 45 87 OR VHF CH 14/16 E-MAIL MSO@ANDOYASPACE.NO.\n\nFOR FURTHER DETAILS SEE NOTICES\n\n2. REFFERS NORWEGIAN NOTICE TO MARINER 18-2026",
     "cancel_date": null,
     "valid_from": "2026-10-14T11:56:00+00:00",
     "valid_until": "2026-10-26T23:59:59+00:00",
     "corrections": [],
-    "geometry_source": "api-wkt",
+    "geometry_source": "parsed-text",
     "eventid": 862406,
     "status": "active",
     "eventclass": "NAVCO",
@@ -49,6 +55,27 @@
     "norwegianchart": "81,311,312",
     "fdv_objectid": null,
     "message_no": "KYSTVARSEL\n\nNORWEGIAN SEA\n\nBARENTS SEA\n\n1.ANDØYA SPACE VIL GJENNOMFØRE OPERASJONELL AKTIVITET FRA 14. OKTOBER TIL 26. OKTOBER 2026, DAGLIG I TIDSROMMET 17:00–03:00 UTC.\n\nFAREOMRÅDE\n\nA. 69-10.97N 014-38.51E\n\nB. 69-22.55N 015-22.36E\n\nC. 69-14.24N 015-53.60E\n\nD. 68-59.02N 015-25.85E\n\nFOR KOORDINERING KAN ANDØYA SPACE KONTAKTES PÅ TELEFON +47 94 07 59 44 / +47 76 14 45 87, ELLER PÅ VHF KANAL 14/16.\n\nE-POST: MSO@ANDOYASPACE.NO\n\nFOR YTTERLIGERE DETALJER, SE KUNNGJØRINGER/ETTERRETNINGER.\n\n2.VISER TIL ETTERRETNINGER FOR SJØFARENDE NR. 18-2026.",
-    "cancelled_by": null
+    "cancelled_by": null,
+    "source_geometry": {
+      "type": "MultiPoint",
+      "coordinates": [
+        [
+          14.641667,
+          69.181667
+        ],
+        [
+          15.371667,
+          69.375
+        ],
+        [
+          15.43,
+          68.983333
+        ],
+        [
+          15.893333,
+          69.236667
+        ]
+      ]
+    }
   }
 }
