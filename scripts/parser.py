@@ -767,7 +767,8 @@ class NavwarnMessage:
         if not coords:
             return None  # null geometry for info-only
         if self.geometry == "polygon" and len(self.groups) == 1 and self.groups[0] != coords:
-            if _labelled_perimeters(self.body) or _published_area_groups(self.body):
+            if (_labelled_perimeters(self.body) or _published_area_groups(self.body)
+                    or _radius_area_groups(self.body)):
                 coords = self.groups[0]
         if self.geometry == "geometrycollection":
             parts = []
@@ -966,10 +967,13 @@ class NavwarnMessage:
         coords, parse_issues, corrections, extracted = parse_coordinates_with_metadata(
             body
         )
+        repeated_body = _first_repeated_warning(body, msg_id)
+        if repeated_body is not None:
+            coords, _, _, _ = parse_coordinates_with_metadata(repeated_body)
         cancels = parse_cancellations(body)
         hazard = classify_hazard(body)
         geometry, radius = analyze_geometry(body, coords)
-        groups = parse_coordinate_groups(body)
+        groups = parse_coordinate_groups(repeated_body if repeated_body is not None else body)
         year = extract_year(msg_id, dtg)
         return cls(
             dtg=dtg,
@@ -1143,6 +1147,8 @@ def _auto_correct_coord_token(
         candidates.append((token_u.replace("-,", "-"), "punctuation_cleanup"))
     if "-." in token_u:
         candidates.append((token_u.replace("-.", "-"), "punctuation_cleanup"))
+    if kind == "lat" and re.fullmatch(r"\d{2}\.\d{2}\.0+[NS]", token_u):
+        candidates.append((token_u.replace(".", "-", 1), "degree_separator_typo"))
 
     valid_candidates: List[Tuple[str, str]] = []
     for candidate, rule_id in candidates:
@@ -1344,8 +1350,39 @@ def parse_coordinates(body: str) -> List[Tuple[float, float]]:
     return coords
 
 
+def _first_repeated_warning(body: str, msg_id: Optional[str]) -> Optional[str]:
+    if _RIG_LIST_HEADING.search(body):
+        return None
+    bare_header = re.search(r"(?im)^[ \t]*(NAVAREA[ \t]+\d+/\d+)\b", body)
+    header = bare_header[1] if bare_header else msg_id
+    if not header:
+        return None
+    headers = list(re.finditer(re.escape(header) + r"(?!\d)", body, re.I))
+    if len(headers) < 2:
+        return None
+    sections = [
+        body[header.start():headers[i + 1].start() if i + 1 < len(headers) else len(body)]
+        for i, header in enumerate(headers)
+    ]
+    points = [parse_coordinates(section) for section in sections]
+    prefixes = []
+    for section in sections:
+        normalized = _normalize_coordinate_pairs(section).upper()
+        matches = list(COORD_PATTERN.finditer(normalized))
+        if not matches:
+            return None
+        prefixes.append(" ".join(normalized[:matches[-1].end()].split()))
+    if (points[0] and all(section == points[0] for section in points[1:])
+            and all(prefix == prefixes[0] for prefix in prefixes[1:])):
+        return body[:headers[1].start()]
+    return None
+
+
 _AREA_INTRO = re.compile(
     r"\b(?:AREA\s+DELIMITED\s+BY\s+(?:THE\s+)?FOLLOWING\s+POSITIONS"
+    r"|BOUNDED\s+BY\s+THE\s+FOLLOWING\s+COORDINATES\s*:"
+    r"|AREA\s+B[O0]UND(?:ED|EED|ET)?\s*(?:BY|OF)?[ \t]*[:;.]*"
+    r"(?=\s*(?:(?:[A-Z]|\d{1,2})\.[ \t]*)?\d{2,3}-)"
     r"|AN AREA WITHIN THE FOLLOWING COORDINATES:(?=\s+1\.\s+\d{2}-)"
     r"|(?:ESTABLISHED|AREA)\s+WITHIN\s+(?:THE\s+)?FOLLOWING\s+"
     r"(?:(?P<count>\d+)\s+)?POSITIONS"
@@ -1354,7 +1391,8 @@ _AREA_INTRO = re.compile(
     r"(?=\s+(?:A[.:][ \t]*|(?:A|1\.)[ \t]+)\d{2,3}-)"
     r"|FOLLOWING\s+HAZARD\s+AREA[ \t]*:?[^\S\n]*\n(?:[^\S\n]*\n)*"
     rf"(?![^\S\n]*{_LAT_PART}[NS])[^\S\n]*\S[^\n]*$(?=\s+{_LAT_PART}[NS])"
-    r"|IN[ \t]+AREA(?=[ \t]*:?[ \t]*\r?\n\s*A\.[ \t]+\d{2,3}-)"
+    r"|IN[ \t]+AREA(?=[ \t]*:?[ \t]*\r?\n\s*(?:[A-Z]|\d{1,2})\.[ \t]*\d{2,3}-)"
+    r"|(?P<survey>SEISMIC\s+SURVEY\s+IN\s+THE\s+FOLLOWING\s+POSITIONS?\s*:)"
     r"|PRACTICE\s+AREA\s*:)"
     r"|^[ \t]*DANGER[ \t]+AREA[ \t]+\S[^\n]*$"
     r"(?=\s+(?:(?:[A-Z]|\d{1,2})[.:]\s*)?\d{2,3}-)"
@@ -1397,7 +1435,8 @@ def _explicit_area_groups(body: str) -> List[List[Tuple[float, float]]]:
                 return []
             group.append((y, x))
             end = vertex.end()
-        if len(set(group)) < 3 or (intro["count"] and len(group) != int(intro["count"])):
+        if (len(set(group)) < 3 or (intro["count"] and len(group) != int(intro["count"]))
+                or (intro["survey"] and group[0] != group[-1])):
             return []
         if re.match(
             r"[\s.,;:]*(?:THEN\b|(?:[A-Z]|\d+)[.:]\s*\d|[0-9]{2}[-°])", text[end:]
@@ -1577,6 +1616,43 @@ def _avoidance_buffers(body: str) -> List[List[Tuple[float, float]]]:
     return [_arc_ring(site, distance / 1852) for site in sites]
 
 
+def _radius_area_groups(body: str) -> List[List[Tuple[float, float]]]:
+    normalized = _normalize_coordinate_pairs(body).replace("\u00a0", " ")
+    intros = list(re.finditer(
+        r"\b(?:AREAS?\s+(?:ARE\s+)?WITHIN|AREA\s+WITH)\s+"
+        r"(?:A\s+)?RADIUS\s+OF\s+(\d+(?:[.,]\d+)?)\s*"
+        r"(?:NM|NAUTICAL\s+MILES?)\s+FROM\s+"
+        r"(?:THE\s+)?(?:FOLLOWING\s+)?POSITIONS?\s*:",
+        normalized, re.I,
+    ))
+    if not intros:
+        return []
+    centers, issues, _, _ = parse_coordinates_with_metadata(body)
+    distances = {float(intro[1].replace(",", ".")) for intro in intros}
+    if issues or not centers or len(distances) != 1:
+        return []
+    distance = distances.pop()
+    vertex = re.compile(
+        rf"^[ \t]*[A-Z]\.[ \t]*({_LAT_PART}[NS])[ \t]+({_LON_PART}[EW])",
+        re.I,
+    )
+    labelled_centers = []
+    for i, intro in enumerate(intros):
+        end = intros[i + 1].start() if i + 1 < len(intros) else len(normalized)
+        started = False
+        for line in normalized[intro.end():end].splitlines():
+            if not line.strip() or (not started and re.fullmatch(r"\s*WGS\s*84\s+DATUM\s*", line, re.I)):
+                continue
+            match = vertex.match(line)
+            if not match:
+                break
+            started = True
+            labelled_centers.extend(parse_coordinates(f"{match[1]} {match[2]}"))
+    if distance <= 0 or labelled_centers != centers:
+        return []
+    return [_arc_ring(center, distance) for center in dict.fromkeys(centers)]
+
+
 def _labelled_perimeters(body: str) -> List[List[Tuple[float, float]]]:
     if not re.search(r"\bAREA DANGEROUS TO NAVIGATION\b", body, re.I):
         return []
@@ -1633,28 +1709,42 @@ def _coastal_sections(body: str) -> List[Tuple[List[Tuple[float, float]], str]]:
 def _structured_groups(body: str) -> List[List[Tuple[float, float]]]:
     return (_anchored_ship_groups(body) or _dated_range_areas(body)
             or _stated_perimeter(body)
-            or _avoidance_buffers(body) or _numbered_shapes(body) or _labelled_perimeters(body)
+            or _avoidance_buffers(body) or _radius_area_groups(body)
+            or _numbered_shapes(body) or _labelled_perimeters(body)
             or _published_area_groups(body)
             or [points for points, _ in _coastal_sections(body)])
 
 
 def _published_area_groups(body: str) -> List[List[Tuple[float, float]]]:
     """Group complete labelled boundary lists in explicitly described areas."""
-    body = _normalize_coordinate_pairs(body)
+    body = _normalize_coordinate_pairs(body).replace("\u00a0", " ")
     body = re.sub(r"(?<=[EW])(?=[A-Z]\.[ \t]*\d)", "\n", body, flags=re.I)
     body = re.sub(r"(?<=:)[ \t]*(?=A\.[ \t]*\d)", "\n", body, flags=re.I)
     if not re.search(
         r"\b(?:DANGER|HAZARD|IMPACT)\s+AREAS?\b|"
         r"\bFOLLOWING\s+(?:TWO\s+|THREE\s+)?AREAS?\s*:|"
-        r"\bIN\s+AREAS?\s+BOUNDED\s+BY\s*:",
+        r"\bIN\s+AREAS?\s+BOUNDED\s+BY\s*:|"
+        r"\bAREAS?\s+B[O0]UND(?:ED|EED|ET)?(?:\s+(?:BY|OF))?\b|"
+        r"\bAREAS?\s+BORDERED\s+BY\b|"
+        r"\bAREA\s+GIVEN\s+BY\s+THE\s+WAYPOINTS\s+BELOW\s*:|"
+        r"\bAREAS?\s+DANGEROUS\s+TO\s+NAVIGATION\b|"
+        r"\bNOTIFICATION\s+AREA\s+\d+\s*:|"
+        r"\bFOLLOWING\s+HAZARDOUS\s+ROCKET\s+DEBRIS\s+AREA\s+HAS\s+BEEN\s+DECLARED\s*:|"
+        r"\bDANGEROUS\s+AREAS\s+TO\s+NAVIGATION\b[\s\S]*?"
+        r"\bBOUNDED\s+BY\s*:[ \t]*\r?\n[ \t]*AREA[ \t]*:[ \t]*[A-Z][ \t]*(?:\r?\n|$)",
         body, re.I,
     ):
         return []
     if re.search(r"\b(?:SHIPS ANCHORED|ALONG (?:A |THE )?LINE|COASTAL LINE|RIG\s*LIST)\b", body, re.I):
         return []
-    points, issues, _, _ = parse_coordinates_with_metadata(body)
+    points, issues, corrections, _ = parse_coordinates_with_metadata(body)
     if issues:
         return []
+    for correction in corrections:
+        body = re.sub(
+            rf"(?<![\w,-])(?<!\d\.){re.escape(correction['before'])}(?![\w.,-])",
+            correction["after"], body, flags=re.I,
+        )
     vertex = re.compile(
         rf"^[ \t]*([A-Z]|\d{{1,2}})\.[ \t]*({_LAT_PART}[NS])[ \t]+"
         rf"({_LON_PART}[EW])[ \t]*[.,;]?[ \t]*$", re.I,

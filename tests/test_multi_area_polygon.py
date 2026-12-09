@@ -14,7 +14,7 @@ import pathlib
 import pytest
 from shapely.geometry import shape
 
-from scripts.parser import NavwarnMessage, parse_coordinate_groups, parse_navwarns
+from scripts.parser import NavwarnMessage, parse_coordinate_groups, parse_coordinates_with_metadata, parse_navwarns
 
 DATA_DIR = pathlib.Path(__file__).parent / "test_data"
 MESSAGE_FILE = DATA_DIR / "test_message_XIX_rocket_debris.txt"
@@ -68,6 +68,213 @@ C. 70-30N 016-30E
     assert len(features) == 2
     assert all(f["geometry"]["type"] == "Polygon" for f in features)
     assert all(len(f["geometry"]["coordinates"][0]) == 4 for f in features)
+
+
+@pytest.mark.parametrize("repeated", [False, True])
+def test_navarea_xix_18_26_lettered_areas(repeated):
+    warning = """NAVAREA XIX 18/26
+BARENTS SEA
+1.DANGEROUS AREAS TO NAVIGATION DUE TO ROCKET CARRIER ELEMENTS FALL
+02 TO 12 FEB DAILY FROM 1500 TO 2200 UTC
+BOUNDED BY:
+AREA : A
+A. 76-22.00N 021-55.00E
+B. 75-24.00N 024-43.00E
+C. 74-51.00N 021-45.00E
+D. 75-50.00N 018-50.00E
+E. 76-22.00N 021-55.00E
+
+AREA : B
+A. 70-56.00N 032-04.58E
+B. 70-10.00N 033-40.00E
+C. 69-54.00N 032-40.00E
+D. 70-08.00N 032-04.58E
+E. 70-15.00N 031-50.00E
+F. 70-30.07N 031-50.00E
+G. 70-36.22N 031-43.18E
+H. 70-56.00N 032-04.58E
+2.CANCEL THIS MSG 122200 UTC FEB 26"""
+    body = warning + (" " + warning if repeated else "") + "\n3.PREVIOUS HF WARNINGS ISSUED NAVAREA XIX 174/25"
+    msg, = parse_navwarns(body)
+    features = msg.to_geojson_features()
+    expected = [
+        [(21, 55, 76, 22), (24, 43, 75, 24), (21, 45, 74, 51),
+         (18, 50, 75, 50), (21, 55, 76, 22)],
+        [(32, 4.58, 70, 56), (33, 40, 70, 10), (32, 40, 69, 54),
+         (32, 4.58, 70, 8), (31, 50, 70, 15), (31, 50, 70, 30.07),
+         (31, 43.18, 70, 36.22), (32, 4.58, 70, 56)],
+    ]
+    assert len(features) == 2
+    for feature, vertices in zip(features, expected):
+        assert feature["geometry"]["type"] == "Polygon"
+        ring, = feature["geometry"]["coordinates"]
+        assert len(ring) == len(vertices)
+        for actual, (lon, lon_min, lat, lat_min) in zip(ring, vertices):
+            assert actual == pytest.approx([lon + lon_min / 60, lat + lat_min / 60])
+        assert feature["properties"]["body"] == body
+
+
+def test_repeated_lettered_areas_with_changed_boundary_are_not_deduplicated():
+    warning = """DANGEROUS AREAS TO NAVIGATION
+BOUNDED BY:
+AREA : A
+A. 70-00N 030-00E
+B. 70-10N 030-00E
+C. 70-00N 030-10E
+AREA : B
+A. 71-00N 031-00E
+B. 71-10N 031-00E
+C. 71-00N 031-10E
+"""
+    changed = warning.replace("70-10N 030-00E", "70-20N 030-00E")
+    features = NavwarnMessage.from_text("", warning + changed).to_geojson_features()
+    assert len(features) == 4
+    assert all(feature["geometry"]["type"] == "Polygon" for feature in features)
+    assert features[0]["geometry"] != features[2]["geometry"]
+
+
+def test_navarea_xix_114_25_bounded_area_is_one_polygon():
+    body = """NAVAREA XIX 114/25
+1. GNSS/GPS JAMMING WILL TAKE PLACE ON THE COAST OF VESTERAALEN AND IN THE ADJACENT AREA IN THE NORWEGIAN SEA. PERIOD 11 TO 19 SEP 2025, MAIN ACTIVITY WITHIN 06:00 TO 16:00 UTC
+
+2. BOUNDED BY THE FOLLOWING COORDINATES:
+\u00a0
+A. 70-00.00N 013-24.00E
+B. 70-00.00N 016-30.00E
+C. 69-15.00N 016-30.00E
+D. 68-42.00N 013-24.00E
+E. 70-00.00N 013-24.00E
+
+3. REFFERS TO NOTICE TO MARINERS/EFS 16-2025 (HTTPS://WWW.KARTVERKET.NO/EN/AT-SEA/EFS)"""
+    msg, = parse_navwarns(body)
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"] == {
+        "type": "Polygon",
+        "coordinates": [[[13.4, 70.0], [16.5, 70.0], [16.5, 69.25],
+                         [13.4, 68.7], [13.4, 70.0]]],
+    }
+    assert feature["properties"]["body"] == body
+    assert msg.parse_issues == []
+
+
+@pytest.mark.parametrize("heading", [
+    "SEISMIC SURVEY IN AREA B0UND BY.",
+    "SEISMIC SURVEY IN AREA BORDERED BY FOLLOWING POSITIONS:",
+    "SCIENTIFIC INSTRUMENTS IN THE AREA GIVEN BY THE WAYPOINTS BELOW:",
+    "AREA DANGEROUS TO NAVIGATION",
+    "NOTIFICATION AREA 1:",
+    "NAVAL EXERCISES\nIN AREA",
+])
+def test_published_area_variants_export_a_polygon(heading):
+    body = f"""{heading}
+A. 70-00N 030-00E
+B. 70-10N 030-00E
+C. 70-10N 030-10E
+D. 70-00N 030-10E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"] == {
+        "type": "Polygon",
+        "coordinates": [[[30, 70], [30, 70 + 10 / 60],
+                         [30 + 10 / 60, 70 + 10 / 60],
+                         [30 + 10 / 60, 70], [30, 70]]],
+    }
+
+
+def test_unlabelled_misspelt_bounded_area_is_a_polygon():
+    body = """SEISMIC SURVEY
+AREA BOUNDEED BY:
+73-17.3N 028-57.3E
+73-13.5N 030-52.9E
+72-21.6N 030-02.1E
+72-25.0N 028-11.9E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    assert len(feature["geometry"]["coordinates"][0]) == 5
+
+
+def test_closed_seismic_survey_boundary_is_a_polygon_but_open_list_is_not():
+    body = """SEISMIC SURVEY IN THE FOLLOWING POSITION:
+A. 70-00N 030-00E
+B. 70-10N 030-00E
+C. 70-00N 030-10E
+D. 70-00N 030-00E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    open_features = NavwarnMessage.from_text("", body.rsplit("\n", 1)[0]).to_geojson_features()
+    assert all(feature["geometry"]["type"] != "Polygon" for feature in open_features)
+
+
+def test_malformed_zero_minute_separator_is_corrected_and_reported():
+    body = """SEISMIC SURVEY IN AREA B0UND BY.
+A.66-43.0N 010-56.0E
+B.67-06.0N 009-27.0E
+C.66-44.0N 008-45.0E
+D.66-56.0N 007-57.0E
+E.66-14.0N 006-32.0E
+F.65.33.0N 008-57.0E"""
+    msg = NavwarnMessage.from_text("", body)
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    assert feature["geometry"]["coordinates"][0][-2] == pytest.approx([8.95, 65.55])
+    assert msg.corrections[0]["before"] == "65.33.0N"
+    assert msg.corrections[0]["after"] == "65-33.0N"
+    assert "corrected lat 65.33.0N" in feature["properties"]["invalid_geometries"][0]
+    assert parse_coordinates_with_metadata(body, auto_correct=False)[1]
+    assert parse_coordinates_with_metadata(body.replace("65.33.0N", "65.33.5N"))[1]
+
+
+@pytest.mark.parametrize("heading,radius", [
+    ("THE EXERCISE AREAS ARE WITHIN A RADIUS OF 10 NM FROM THE FOLLOWING POSITIONS: WGS84 DATUM", 10),
+    ("FOLLOWING DANGER AREA WITH A RADIUS OF 4NM FROM THE POSITIONS:", 4),
+])
+def test_radius_zones_cover_each_published_center(heading, radius):
+    body = f"""{heading}
+A. 70-15.0 N 014-45.0 E PRIMARY AREA
+B. 68-45.0 N 002-15.0 E SECONDARY AREA"""
+    features = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert len(features) == 2
+    for feature, (lat, lon) in zip(features, [(70.25, 14.75), (68.75, 2.25)]):
+        assert feature["geometry"]["type"] == "Polygon"
+        ring, = feature["geometry"]["coordinates"]
+        assert len(ring) == 73
+        assert ring[0] == ring[-1]
+        first_lon, first_lat = ring[0]
+        assert first_lon == pytest.approx(lon)
+        assert math.radians(first_lat - lat) * 6371008.8 == pytest.approx(radius * 1852)
+
+
+def test_single_radius_zone_and_unrelated_positions():
+    body = """DANGER AREA WITH A RADIUS OF 4NM FROM THE POSITIONS:
+A. 70-00N 030-00E"""
+    feature, = NavwarnMessage.from_text("", body).to_geojson_features()
+    assert feature["geometry"]["type"] == "Polygon"
+    assert len(feature["geometry"]["coordinates"][0]) == 73
+    for other in (body + "\nREFERENCE POSITION 69-00N 029-00E",
+                  "A. 69-00N 029-00E BUOY\n" + body,
+                  body + "\nNOTES:\nB. 69-00N 029-00E BUOY"):
+        assert all(f["geometry"]["type"] != "Polygon"
+                   for f in NavwarnMessage.from_text("", other).to_geojson_features())
+
+
+def test_repeated_bare_navarea_warning_deduplicates_but_keeps_body():
+    warning = """NAVAREA 57/19
+BARENTS SEA
+1. DRIFTING ICEBERG OBSERVED IN POS 76-02.8N 032-15.3E"""
+    body = warning + "\n2. CANCEL THIS MSG\n" + warning + "\n2. PREVIOUS HF WARNINGS ISSUED NAVAREA XIX 16/19"
+    msg = NavwarnMessage.from_text("", body)
+    feature, = msg.to_geojson_features()
+    assert feature["geometry"]["type"] == "Point"
+    assert feature["geometry"]["coordinates"] == pytest.approx([32 + 15.3 / 60, 76 + 2.8 / 60])
+    assert feature["properties"]["body"] == body
+
+
+def test_same_coordinate_in_different_warning_text_is_not_deduplicated():
+    body = """NAVAREA XIX 1/25
+FIRST BUOY 70-00N 030-00E
+NAVAREA XIX 1/25
+SECOND BUOY 70-00N 030-00E"""
+    msg = NavwarnMessage.from_text("", body)
+    assert msg.coordinates == [(70, 30), (70, 30)]
 
 
 def test_danger_area_and_anchored_ships_remain_distinct():
