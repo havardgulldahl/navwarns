@@ -3456,36 +3456,6 @@
     },
     {
       "type": "Feature",
-      "id": "PRIP ARKHANGELSK 90/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          34.95166666666667,
-          65.00833333333334
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-30T13:57:53.785709+00:00",
-        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 90/26 КАРТА 16034  ОНЕЖСКИЙ ЗАЛИВ",
-        "msg_id": "PRIP ARKHANGELSK 90/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "ПРИП АРХАНГЕЛЬСК 90 КАРТА 16034  \nОНЕЖСКИЙ ЗАЛИВ\nСВЕТЯЩИЙ БУЙ СЕВЕРНЫЙ 65-00-30.0С 034-57-06.0В\nОТСУТСТВУЕТ\n181600 МСК ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-11-30T13:57:53.785709+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "PRIP ARKHANGELSK 91/26#grp1",
       "geometry": {
         "type": "Point",
@@ -6334,6 +6304,404 @@
         "valid_from": "2026-12-08T11:30:04.162141+00:00",
         "valid_until": null,
         "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 471/26#grp1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.475,
+          69.30666666666667
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 471/26",
+        "group_index": 1,
+        "dtg": "2026-12-10T14:57:42.944269+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 471/26 КАРТА 15005 КНИГА 2103\r\nКОЛЬСКИЙ ЗАЛИВ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "body": "ОГНИ ЗНАКОВ НЕ ДЕЙСТВУЮТ\n1. ТОРОС 69-18.4С 033-28.5В НР 304\n2. СТВОРА ГУБЫ КИСЛАЯ 69-17.4С 033-23.8В НР 341 342=\n091000 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.944269+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 471/26#grp2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.39666666666667,
+          69.29
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 471/26",
+        "group_index": 2,
+        "dtg": "2026-12-10T14:57:42.944269+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 471/26 КАРТА 15005 КНИГА 2103\r\nКОЛЬСКИЙ ЗАЛИВ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "body": "ОГНИ ЗНАКОВ НЕ ДЕЙСТВУЮТ\n1. ТОРОС 69-18.4С 033-28.5В НР 304\n2. СТВОРА ГУБЫ КИСЛАЯ 69-17.4С 033-23.8В НР 341 342=\n091000 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.944269+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 472/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.84166666666667,
+          69.56833333333333
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-10T14:57:42.944111+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 472/26 КАРТА 13004 КНИГА 2103\r\nМОТОВСКИЙ ЗАЛИВ",
+        "msg_id": "PRIP MURMANSK 472/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ОГОНЬ ЗНАКА РЫБАЧИЙ-ГОРОДЕЦКИЙ 69-34.1С 032-50.5В НР 120\nДАЛЬНОСТЬ ВИДИМОСТИ 2 МИЛИ=\n091000 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.944111+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 473/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.94383333333333,
+          69.51716666666667
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-10T14:57:42.943919+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 473/26 КАРТА 12000\r\nМОТОВСКИЙ ЗАЛИВ",
+        "msg_id": "PRIP MURMANSK 473/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "navigation restriction",
+        "category": "navigation",
+        "title": "Navigation Restriction",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "1. ЗАПРЕТНЫЙ ПЛАВАНИЯ ВСЕХ СУДОВ\n11 ДЕК ПО 10 ЯНВ 2027 КРУГЛОСУТОЧНО РАЙОН\nРАДИУСОМ 1 МИЛЯ ИЗ 69-31.03С 032-56.63В\n2. ОТМ ЭТОТ НР 11 ЯНВ 2027=\n101000 МСК ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.943919+00:00",
+        "valid_until": "2027-01-11T00:00:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 474/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.50897222222222,
+          69.20797222222222
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-10T14:57:42.943743+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 474/26 КАРТА 15005\r\nСЕВЕРНАЯ ЧАСТЬ КОЛЬСКОГО ЗАЛИВА",
+        "msg_id": "PRIP MURMANSK 474/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ШВАРТОВНАЯ БОЧКА ВЫСТАВЛЕНА В 69-12-28.7С 033-30-32.3В=\n101000 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.943743+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 475/26#grp1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              33.86944444444445,
+              70.77111111111111
+            ],
+            [
+              35.22027777777778,
+              69.76361111111112
+            ],
+            [
+              33.95722222222223,
+              69.58027777777778
+            ],
+            [
+              32.61138888888889,
+              70.56555555555555
+            ],
+            [
+              33.86944444444445,
+              70.77111111111111
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 475/26",
+        "group_index": 1,
+        "dtg": "2026-12-10T14:57:42.943335+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 475/26 КАРТА 10100\r\nБАРЕНЦЕВО МОРЕ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "hazardous operations",
+        "category": "military",
+        "title": "Hazardous Operations",
+        "body": "1. ПУСКИ РАКЕТНЫЕ 11 ПО 15 ДЕК 0600 ДО 2100\nПЛАВАНИЕ ЗАПРЕЩЕНО ТЕРВОДАХ ОПАСНО\nИХ ПРЕДЕЛАМИ РАЙОНАХ\nА. 70-46-16С 033-52-10В\n   69-45-49С 035-13-13В\n   69-34-49С 033-57-26В\n   70-33-56С 032-36-41В\nБ. 73-01-32С 030-54-14В\n   71-53-10С 032-54-52В\n   71-39-33С 031-25-13В\n   72-47-11С 029-27-53В\n2. ОТМ ЭТОТ НР 152200 ДЕК=\n101030 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.943335+00:00",
+        "valid_until": "2026-12-15T22:00:00+00:00",
+        "cancelled_by": "self",
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 475/26#grp2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.903888888888886,
+              73.02555555555556
+            ],
+            [
+              32.91444444444444,
+              71.88611111111112
+            ],
+            [
+              31.42027777777778,
+              71.65916666666668
+            ],
+            [
+              29.46472222222222,
+              72.7863888888889
+            ],
+            [
+              30.903888888888886,
+              73.02555555555556
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 475/26",
+        "group_index": 2,
+        "dtg": "2026-12-10T14:57:42.943335+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 475/26 КАРТА 10100\r\nБАРЕНЦЕВО МОРЕ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "hazardous operations",
+        "category": "military",
+        "title": "Hazardous Operations",
+        "body": "1. ПУСКИ РАКЕТНЫЕ 11 ПО 15 ДЕК 0600 ДО 2100\nПЛАВАНИЕ ЗАПРЕЩЕНО ТЕРВОДАХ ОПАСНО\nИХ ПРЕДЕЛАМИ РАЙОНАХ\nА. 70-46-16С 033-52-10В\n   69-45-49С 035-13-13В\n   69-34-49С 033-57-26В\n   70-33-56С 032-36-41В\nБ. 73-01-32С 030-54-14В\n   71-53-10С 032-54-52В\n   71-39-33С 031-25-13В\n   72-47-11С 029-27-53В\n2. ОТМ ЭТОТ НР 152200 ДЕК=\n101030 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.943335+00:00",
+        "valid_until": "2026-12-15T22:00:00+00:00",
+        "cancelled_by": "self",
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 476/26",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.433888888888887,
+              69.67283333333334
+            ],
+            [
+              31.472499999999997,
+              69.66708333333334
+            ],
+            [
+              31.46,
+              69.65308333333334
+            ],
+            [
+              31.414166666666667,
+              69.65308333333334
+            ],
+            [
+              31.433888888888887,
+              69.67283333333334
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-10T14:57:42.942903+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 476/26 КАРТА 15000 \r\nБАРЕНЦЕВО МОРЕ ГУБА ПЕЧЕНГА",
+        "msg_id": "PRIP MURMANSK 476/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "polygon",
+        "radius_nm": null,
+        "body": "1. СПЕЦИАЛЬНЫЕ РАБОТЫ 13 ПО 18 ДЕК 0400 ДО 1800\nРАЙОНЕ ЗАПРЕТНОМ ДЛЯ ПЛАВАНИЯ\n69-40-22.2С 031-26-02.0В\n69-40-01.5С 031-28-21.0В\nДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n69-39-11.1С 031-27-36.0В\n69-39-11.1С 031-24-51.0В\nДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n69-40-22.2С 031-26-02.0В\n2. ОТМ ЭТОТ НР 181900 ДЕК=\n101500 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.942903+00:00",
+        "valid_until": "2026-12-18T19:00:00+00:00",
+        "cancelled_by": "self",
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 477/26#grp1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              33.093333333333334,
+              69.64166666666667
+            ],
+            [
+              33.21666666666667,
+              69.64166666666667
+            ],
+            [
+              33.21666666666667,
+              69.53333333333333
+            ],
+            [
+              32.93333333333333,
+              69.53333333333333
+            ],
+            [
+              32.93333333333333,
+              69.58166666666666
+            ],
+            [
+              33.093333333333334,
+              69.64166666666667
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 477/26",
+        "group_index": 1,
+        "dtg": "2026-12-10T14:57:42.941658+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 477/26 КАРТА 12000 \r\nВОСТОЧНЕЕ ПОЛУОСТРОВА РЫБАЧИЙ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "body": "1. СПЕЦИАЛЬНЫЕ РАБОТЫ 13 ПО 18 ДЕК 0400 ДО 1800\nРАЙОНАХ ЗАПРЕТНЫХ ДЛЯ ПЛАВАНИЯ\nА. 69-38.5С 033-05.6В\n   69-38.5С 033-13.0В\n   69-32.0С 033-13.0В\n   69-32.0С 032-56.0В\n   69-34.9С 032-56.0В\n   ДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n   69-38.5С 033-05.6В\nБ. 69-43.1С 033-19.0В\n   69-43.1С 033-31.0В\n   69-34.5С 033-31.0В\n   69-34.5С 033-19.0В\n2. ОТМ ЭТОТ НР 181900 ДЕК=\n101500 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.941658+00:00",
+        "valid_until": "2026-12-18T19:00:00+00:00",
+        "cancelled_by": "self",
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 477/26#grp2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              33.31666666666667,
+              69.71833333333333
+            ],
+            [
+              33.516666666666666,
+              69.71833333333333
+            ],
+            [
+              33.516666666666666,
+              69.575
+            ],
+            [
+              33.31666666666667,
+              69.575
+            ],
+            [
+              33.31666666666667,
+              69.71833333333333
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP MURMANSK 477/26",
+        "group_index": 2,
+        "dtg": "2026-12-10T14:57:42.941658+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 477/26 КАРТА 12000 \r\nВОСТОЧНЕЕ ПОЛУОСТРОВА РЫБАЧИЙ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "body": "1. СПЕЦИАЛЬНЫЕ РАБОТЫ 13 ПО 18 ДЕК 0400 ДО 1800\nРАЙОНАХ ЗАПРЕТНЫХ ДЛЯ ПЛАВАНИЯ\nА. 69-38.5С 033-05.6В\n   69-38.5С 033-13.0В\n   69-32.0С 033-13.0В\n   69-32.0С 032-56.0В\n   69-34.9С 032-56.0В\n   ДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n   69-38.5С 033-05.6В\nБ. 69-43.1С 033-19.0В\n   69-43.1С 033-31.0В\n   69-34.5С 033-31.0В\n   69-34.5С 033-19.0В\n2. ОТМ ЭТОТ НР 181900 ДЕК=\n101500 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-10T14:57:42.941658+00:00",
+        "valid_until": "2026-12-18T19:00:00+00:00",
+        "cancelled_by": "self",
+        "cancellations": [],
         "corrections": []
       }
     },
@@ -16064,68 +16432,6 @@
         "cancelled_by": null,
         "cancellations": [
           "190/24"
-        ],
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP WEST 230/26#grp1",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          124.99166666666666,
-          76.90166666666667
-        ]
-      },
-      "properties": {
-        "parent_id": "PRIP WEST 230/26",
-        "group_index": 1,
-        "dtg": "2026-12-09T12:10:21.234233+00:00",
-        "raw_dtg": "ПРИП ЗАПАД 230/26 КАРТА 10104 \r\nМОРЕ ЛАПТЕВЫХ",
-        "year": 2026,
-        "inforce_warnings": [],
-        "hazard_type": "ice and icebergs",
-        "category": "navigation",
-        "title": "Ice and Icebergs",
-        "body": "1.\tАЙСБЕРГ 071300 ДЕК \n76-54.1С 124-59.5В\n2.\tОТМ ЭТОТ НР 101300 ДЕК\n3.\tОТМ 229/26 И ЭТОТ ПУНКТ= \nCOASTAL WARNING WEST 230/26 LAPTEV SEA.\nCHART RUS 10104.\n1.\tICEBERG AT 071300 UTC DEC IN:\n 76-54.1N 124-59.5E.\n2.\tCANCEL THIS MSG 101300 UTC DEC 26\n3.\tCANCEL 229/26 AND THIS PARA.= \nNNNN",
-        "cancel_date": null,
-        "valid_from": "2026-12-09T12:10:21.234233+00:00",
-        "valid_until": "2026-12-10T13:00:00+00:00",
-        "cancelled_by": "self",
-        "cancellations": [
-          "229/26"
-        ],
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP WEST 230/26#grp2",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          124.99166666666666,
-          76.90166666666667
-        ]
-      },
-      "properties": {
-        "parent_id": "PRIP WEST 230/26",
-        "group_index": 2,
-        "dtg": "2026-12-09T12:10:21.234233+00:00",
-        "raw_dtg": "ПРИП ЗАПАД 230/26 КАРТА 10104 \r\nМОРЕ ЛАПТЕВЫХ",
-        "year": 2026,
-        "inforce_warnings": [],
-        "hazard_type": "ice and icebergs",
-        "category": "navigation",
-        "title": "Ice and Icebergs",
-        "body": "1.\tАЙСБЕРГ 071300 ДЕК \n76-54.1С 124-59.5В\n2.\tОТМ ЭТОТ НР 101300 ДЕК\n3.\tОТМ 229/26 И ЭТОТ ПУНКТ= \nCOASTAL WARNING WEST 230/26 LAPTEV SEA.\nCHART RUS 10104.\n1.\tICEBERG AT 071300 UTC DEC IN:\n 76-54.1N 124-59.5E.\n2.\tCANCEL THIS MSG 101300 UTC DEC 26\n3.\tCANCEL 229/26 AND THIS PARA.= \nNNNN",
-        "cancel_date": null,
-        "valid_from": "2026-12-09T12:10:21.234233+00:00",
-        "valid_until": "2026-12-10T13:00:00+00:00",
-        "cancelled_by": "self",
-        "cancellations": [
-          "229/26"
         ],
         "corrections": []
       }
