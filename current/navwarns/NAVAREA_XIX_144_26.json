@@ -1,0 +1,60 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 144/26",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          30.902333,
+          73.022
+        ],
+        [
+          32.908667,
+          71.885
+        ],
+        [
+          31.418833,
+          71.655833
+        ],
+        [
+          29.458833,
+          72.785167
+        ],
+        [
+          30.902333,
+          73.022
+        ],
+        [
+          30.902333,
+          73.022
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-10T18:30:00",
+    "raw_dtg": "101830Z DEC 26",
+    "msg_id": "NAVAREA XIX 144/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "geometry_kind": "polygon",
+    "radius_nm": null,
+    "body": "Navarea xix 144/26\nBarents sea\n1. Rocket launching scheduled 0600 to 2100 utc daily 11 to 15 dec 26. Area dangerous to navigation due to rocket carrier elements fall in area bounded by:\na: 73-01.32n 030-54.14e\nb: 71-53.10n 032-54.52e\nc: 71-39.35n 031-25.13e\nd: 72-47.11n 029-27.53e\ne: 73-01.32n 030-54.14e\n2. Cancel this msg 152200 dec 26 utc",
+    "cancel_date": null,
+    "valid_from": "2026-12-10T18:30:00+00:00",
+    "valid_until": "2026-12-15T22:00:00+00:00",
+    "cancelled_by": "self",
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 870690,
+    "status": "active",
+    "eventclass": "NA19",
+    "updated_at": "2026-12-10T10:30:05.926614+00:00",
+    "source": "kystverket-api"
+  }
+}
