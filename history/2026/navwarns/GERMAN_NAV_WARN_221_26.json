@@ -1,7 +1,23 @@
 {
   "type": "Feature",
   "id": "GERMAN NAV WARN 221/26",
-  "geometry": null,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        10.367666666666667,
+        54.4775
+      ],
+      [
+        10.361666666666666,
+        54.475833333333334
+      ],
+      [
+        10.367666666666667,
+        54.474666666666664
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2026-04-15T22:00:00",
     "raw_dtg": "152200Z APR 26",
@@ -12,12 +28,7 @@
     "hazard_type": "general",
     "category": "other",
     "title": "General Warning",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "GERMAN NAV WARN 221/26: omitted coordinate 28,65N 22,06E (lat:invalid_format; lon:invalid_format)",
-      "GERMAN NAV WARN 221/26: omitted coordinate 28,55N 21,70E (lat:invalid_format; lon:invalid_format)",
-      "GERMAN NAV WARN 221/26: omitted coordinate 28,48N 22,06E (lat:invalid_format; lon:invalid_format)"
-    ],
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": "[Western Baltic] GERMAN NAV WARN 221/26\n152200 UTC APR 26\nGERMAN NAV WARN 221/26\nBALTIC. KIEL BIGHT\nEXPLOSIVES FOUND IN POSITIONS\n54°28,65N 010°22,06E\n54°28,55N 010°21,70E\n54°28,51E 010°21,90E\n54°28,48N 010°22,06E\nANCHORING AND FISHING PROHIBITED WITHIN RADIUS OF 500M.",
     "cancel_date": null,

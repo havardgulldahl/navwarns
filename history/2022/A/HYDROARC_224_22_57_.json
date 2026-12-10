@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 224/22(57)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.643,
+      -32.328
+    ]
+  },
   "properties": {
     "dtg": "2022-01-24T13:45:00",
     "raw_dtg": "241345Z JAN 22",
@@ -15,9 +21,6 @@
     "category": "Marine Operations",
     "title": "Marine Operations",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 224/22(57): omitted coordinate 32-19.68S 00-38.58W (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "EASTERN SOUTH ATLANTIC.\nDNC 01.\nUNDERWATER OPERATIONS IN PROGRESS UNTIL FURTHER\nNOTICE BY M/V JOIDES RESOLUTION IN\n32-19.68S 00-38.58W.\nTWO MILE BERTH REQUESTED.",
     "cancel_date": "2022-04-01T13:54:00+00:00",

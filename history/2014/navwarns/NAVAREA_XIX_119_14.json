@@ -1,7 +1,39 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 119/14",
-  "geometry": null,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        23.812833333333334,
+        70.7075
+      ],
+      [
+        23.8765,
+        70.72933333333333
+      ],
+      [
+        23.815833333333334,
+        70.75633333333333
+      ],
+      [
+        23.623666666666665,
+        70.78783333333334
+      ],
+      [
+        23.118166666666667,
+        71.01716666666667
+      ],
+      [
+        22.374666666666666,
+        71.34566666666667
+      ],
+      [
+        22.2345,
+        71.31733333333334
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2014-10-05T20:11:00",
     "raw_dtg": "",
@@ -14,16 +46,7 @@
     "hazard_type": "cable",
     "category": "cable",
     "title": "Underwater Cable",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "NAVAREA XIX 119/14: omitted coordinate 70-42.45N 23-48.77E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 70-43.76N 23-52.59E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 70-45.38N 23-48.95E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 70-47.27N 23-37.42E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 71-01.03N 23-07.09E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 71-20.74N 22-22.48E (lon:invalid_format)",
-      "NAVAREA XIX 119/14: omitted coordinate 71-19.04N 22-14.07E (lon:invalid_format)"
-    ],
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": " NAVAREA XIX 119/14\n\nBARENTS SEA\n1. IN CONNECTION WITH THE GOLIAT FIELD DEVELOPMENT A SUBSEA POWER CABLE IS LAID.\n    CABLE IN THE FOLLOWING POSITIONS IS STILL UNPROTECTED (WGS84    DATUM)\n\n   70-42.45N 23-48.77E\n   70-43.76N 23-52.59E\n   70-45.38N 23-48.95E\n   70-47.27N 23-37.42E\n   \n\nAND FROM:\n\n   71-01.03N 23-07.09E\n   71-20.74N 22-22.48E\n   71-19.04N 22-14.07E\n\nTHE CABLE WILL BE UNPROTECTED IN PERIODS DURING THE INSTALLATION AND FISHING VESSELS ARE ASKED TO BE CAUTIOUS WHEN FISHING NEAR THE \n\nCABLE.\nINSTALLATION WORK WILL LAST FROM LATE JULY TILL NOVEMBER.\nFOR FURTHER INFORMATION PLEASE CONTACT GUARD VESSEL ASPER MARIA, CALL SIGN LJCQ ON VHF CH 16 OR TELEPHONE 0047 915 57 339\n\n3. CANCEL NAVAREA XIX 117/14 \n\n",
     "cancel_date": "2014-10-14T17:46:00+00:00",

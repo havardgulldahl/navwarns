@@ -1,0 +1,55 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 88/13",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          2.7216666666666667,
+          71.8
+        ],
+        [
+          3.0,
+          71.8
+        ],
+        [
+          2.7216666666666667,
+          72.21666666666667
+        ],
+        [
+          3.0,
+          72.21666666666667
+        ],
+        [
+          2.7216666666666667,
+          71.8
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2013-09-22T13:37:00",
+    "raw_dtg": "",
+    "msg_id": "NAVAREA XIX 88/13",
+    "year": 2013,
+    "inforce_warnings": [],
+    "cancellations": [
+      "NAVAREA XIX 87/13"
+    ],
+    "hazard_type": "hazardous operations",
+    "category": "military",
+    "title": "Hazardous Operations",
+    "geometry_kind": "polygon",
+    "invalid_geometries": [
+      "NAVAREA XIX 88/13: Self-intersection[2.86083333333333 72.0083333333333]; source ring retained"
+    ],
+    "radius_nm": null,
+    "body": " NAVAREA XIX 88/13\n\nNORWEGIAN SEA\n1.MISSILE FIRINGS 0200 TO 1800 UTC DAILY 24 TO 26 SEPT IN AREA \n  BOUNDED BY:\nA. 71-48.0N 002-43.3E\nB. 71-48.0N 003-00.0E\nC. 72-13.0N 002-43.3E\nD. 72-13.0N 003-00.0E\n\n2.CANCEL NAVAREA XIX 87/13\n3.CANCEL THIS MESSAGE 261900UTC SEPT 13.\n\n\n",
+    "cancel_date": "2013-09-26T19:53:00+00:00",
+    "valid_from": "2013-09-22T13:37:00+00:00",
+    "valid_until": "2013-09-26T19:53:00+00:00",
+    "cancelled_by": null,
+    "corrections": []
+  }
+}

@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 3815/19(57)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      16.866666666666667,
+      -29.266666666666666
+    ]
+  },
   "properties": {
     "dtg": "2019-12-12T19:37:00",
     "raw_dtg": "121937Z DEC 19",
@@ -15,10 +21,6 @@
     "category": "Distress/SAR",
     "title": "Distress Report",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 3815/19(57): omitted coordinate 29-16S 16-52E (lon:invalid_format)",
-      "HYDROARC 3815/19(57): omitted coordinate 22-56S 14-29E (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "EASTERN SOUTH ATLANTIC.\nNAMIBIA TO SOUTH AFRICA.\nDNC 01.\nS/V NYEMBA KHOSI, TWO PERSONS ON BOARD,\nUNREPORTED PORT NOLLOTH (29-16S 16-52E)\nTO WALVIS BAY (22-56S 14-29E).\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC CAPE TOWN,\nPHONE: 272 1938 3300,\nE-MAIL: MRCC.CT@SAMSA.ORG.ZA,\nMARITIMERADIO@IXMAIL.CO.ZA.",
     "cancel_date": "2019-12-27T12:00:00+00:00",

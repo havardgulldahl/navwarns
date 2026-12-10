@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 22/15(42,43)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          22.0,
+          76.5
+        ],
+        [
+          24.666666666666668,
+          75.33333333333333
+        ],
+        [
+          21.666666666666668,
+          74.83333333333333
+        ],
+        [
+          18.666666666666668,
+          75.83333333333333
+        ],
+        [
+          22.0,
+          76.5
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2015-02-26T01:42:00",
     "raw_dtg": "260142Z FEB 15",
@@ -14,13 +40,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 22/15(42,43): omitted coordinate 76-30N 22-00E (lon:invalid_format)",
-      "HYDROARC 22/15(42,43): omitted coordinate 75-20N 24-40E (lon:invalid_format)",
-      "HYDROARC 22/15(42,43): omitted coordinate 74-50N 21-40E (lon:invalid_format)",
-      "HYDROARC 22/15(42,43): omitted coordinate 75-50N 18-40E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "ARCTIC.\nBARENTS SEA.\nROCKETS.\nDNC 22.\n1. HAZARDOUS OPERATIONS 1100Z TO 1130Z DAILY\n   27 AND 28 FEB IN AREA BOUND BY\n   76-30N 22-00E, 75-20N 24-40E,\n   74-50N 21-40E, 75-50N 18-40E.\n2. CANCEL THIS MSG 281230Z FEB 15.",
     "cancel_date": "2015-02-28T12:30:00+00:00",

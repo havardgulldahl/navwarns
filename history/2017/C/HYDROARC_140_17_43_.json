@@ -1,7 +1,57 @@
 {
   "type": "Feature",
   "id": "HYDROARC 140/17(43)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          26.355,
+          73.0
+        ],
+        [
+          26.36,
+          72.84833333333333
+        ],
+        [
+          26.586666666666666,
+          72.80166666666666
+        ],
+        [
+          26.668333333333333,
+          72.80166666666666
+        ],
+        [
+          26.68,
+          72.23666666666666
+        ],
+        [
+          25.985,
+          72.23333333333333
+        ],
+        [
+          25.953333333333333,
+          72.8
+        ],
+        [
+          26.096666666666668,
+          72.8
+        ],
+        [
+          26.238333333333333,
+          72.84666666666666
+        ],
+        [
+          26.231666666666666,
+          73.0
+        ],
+        [
+          26.355,
+          73.0
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2017-07-12T07:28:00",
     "raw_dtg": "120728Z JUL 17",
@@ -14,19 +64,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 140/17(43): omitted coordinate 73-00.0N 26-21.3E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-50.9N 26-21.6E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-48.1N 26-35.2E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-48.1N 26-40.1E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-14.2N 26-40.8E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-14.0N 25-59.1E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-48.0N 25-57.2E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-48.0N 26-05.8E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 72-50.8N 26-14.3E (lon:invalid_format)",
-      "HYDROARC 140/17(43): omitted coordinate 73-00.0N 26-13.9E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "BARENTS SEA.\nNORWAY.\nDNC 22.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 15 AUG\n   BY M/V IVAN GUBKIN TOWING 12 8000 METER LONG\n   CABLES IN AREA BOUND BY\n   73-00.0N 26-21.3E, 72-50.9N 26-21.6E,\n   72-48.1N 26-35.2E, 72-48.1N 26-40.1E,\n   72-14.2N 26-40.8E, 72-14.0N 25-59.1E,\n   72-48.0N 25-57.2E, 72-48.0N 26-05.8E,\n   72-50.8N 26-14.3E, 73-00.0N 26-13.9E.\n   FIVE MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 16 AUG 17.",
     "cancel_date": "2017-08-16T00:00:00+00:00",

@@ -11,38 +11,6 @@
   "properties": {
     "parent_id": "HYDROARC 608/21(29)",
     "group_index": 2,
-    "invalid_geometries": [
-      "HYDROARC 608/21(29): omitted coordinate 72-29S 59-35W (lon:invalid_format)",
-      "HYDROARC 608/21(29): omitted coordinate 72-37S 59-35W (lon:invalid_format)",
-      "HYDROARC 608/21(29): omitted coordinate 69-31S 60-47W (lon:invalid_format)",
-      "HYDROARC 608/21(29): omitted coordinate 69-38S 60-22W (lon:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "72-29S 59-35W",
-        "message": "lon:invalid_format"
-      },
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "72-37S 59-35W",
-        "message": "lon:invalid_format"
-      },
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "69-31S 60-47W",
-        "message": "lon:invalid_format"
-      },
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "69-38S 60-22W",
-        "message": "lon:invalid_format"
-      }
-    ],
     "dtg": "2021-03-02T17:07:00",
     "raw_dtg": "021707Z MAR 21",
     "year": 2021,

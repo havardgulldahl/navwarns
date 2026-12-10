@@ -11,24 +11,6 @@
   "properties": {
     "parent_id": "HYDROARC 309/22(29)",
     "group_index": 3,
-    "invalid_geometries": [
-      "HYDROARC 309/22(29): omitted coordinate 71-40S 57-20W (lon:invalid_format)",
-      "HYDROARC 309/22(29): omitted coordinate 70-07S 59-50W (lon:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "71-40S 57-20W",
-        "message": "lon:invalid_format"
-      },
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "70-07S 59-50W",
-        "message": "lon:invalid_format"
-      }
-    ],
     "dtg": "2022-01-31T15:01:00",
     "raw_dtg": "311501Z JAN 22",
     "year": 2022,

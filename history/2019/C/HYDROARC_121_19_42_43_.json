@@ -1,7 +1,49 @@
 {
   "type": "Feature",
   "id": "HYDROARC 121/19(42,43)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          21.433333333333334,
+          75.98333333333333
+        ],
+        [
+          22.033333333333335,
+          75.83333333333333
+        ],
+        [
+          22.933333333333334,
+          75.51666666666667
+        ],
+        [
+          22.866666666666667,
+          75.35
+        ],
+        [
+          22.216666666666665,
+          75.25
+        ],
+        [
+          21.483333333333334,
+          75.4
+        ],
+        [
+          20.85,
+          75.6
+        ],
+        [
+          20.5,
+          75.83333333333333
+        ],
+        [
+          21.433333333333334,
+          75.98333333333333
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2019-07-08T23:21:00",
     "raw_dtg": "082321Z JUL 19",
@@ -14,17 +56,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 121/19(42,43): omitted coordinate 75-59N 21-26E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-50N 22-02E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-31N 22-56E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-21N 22-52E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-15N 22-13E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-24N 21-29E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-36N 20-51E (lon:invalid_format)",
-      "HYDROARC 121/19(42,43): omitted coordinate 75-50N 20-30E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "BARENTS SEA.\nSVALBARD.\nDNC 22.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   1600Z TO 1900Z DAILY 10 AND 11 JUL\n   IN AREA BOUND BY\n   75-59N 21-26E, 75-50N 22-02E,\n   75-31N 22-56E, 75-21N 22-52E,\n   75-15N 22-13E, 75-24N 21-29E,\n   75-36N 20-51E, 75-50N 20-30E.\n2. CANCEL THIS MSG 112000Z JUL 19.",
     "cancel_date": "2019-07-11T20:00:00+00:00",

@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 134/14",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          0.6666666666666666,
+          69.08333333333333
+        ],
+        [
+          7.333333333333333,
+          69.08333333333333
+        ],
+        [
+          7.333333333333333,
+          71.08333333333333
+        ],
+        [
+          0.6666666666666666,
+          71.08333333333333
+        ],
+        [
+          0.6666666666666666,
+          69.08333333333333
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2014-11-21T18:27:00",
     "raw_dtg": "",
@@ -12,13 +38,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "NAVAREA XIX 134/14: omitted coordinate 69-05N 00-40E (lon:invalid_format)",
-      "NAVAREA XIX 134/14: omitted coordinate 69-05N 07-20E (lon:invalid_format)",
-      "NAVAREA XIX 134/14: omitted coordinate 71-05N 07-20E (lon:invalid_format)",
-      "NAVAREA XIX 134/14: omitted coordinate 71-05N 00-40E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": " NAVAREA XIX 134/14\nNORWEGIAN SEA\nMISSILE FIRINGS 242100 TO 262100 UTC NOV\nBY NAVY IN AREA BOUNDED BY:\n69-05N 00-40E 69-05N 07-20E\n71-05N 07-20E 71-05N 00-40E\nAREA TEMPORARILY DANGEROUS TO NAVIGATION\n\n",
     "cancel_date": null,

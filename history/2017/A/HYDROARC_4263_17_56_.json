@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 4263/17(56)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      13.0,
+      33.0
+    ]
+  },
   "properties": {
     "dtg": "2017-12-31T13:01:00",
     "raw_dtg": "311301Z DEC 17",
@@ -16,9 +22,6 @@
     "category": "Distress/SAR",
     "title": "Distress Report",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 4263/17(56): omitted coordinate 33-00N 13-00E (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nLIBYA.\nDNC 09.\n1. VESSEL, NUMEROUS PERSONS ON BOARD,\n   REQUESTING ASSISTANCE IN VICINITY 33-00N 13-00E.\n   VESSELS IN VICINITY REQUESTED TO KEEP A SHARP\n   LOOKOUT, ASSIST IF POSSIBLE. REPORTS TO\n   MRCC ROME, INMARSAT-C: 424744220,\n   PHONE: 3906 5908 4527, 3906 5908 4409,\n   FAX: 390 6592 2737, 3906 5908 4793,\n   E-MAIL: ITMRCC@MIT.GOV.IT.\n2. CANCEL HYDROLANT 4258/17.",
     "cancel_date": "2018-01-20T16:48:00+00:00",

@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 24/21",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.6,
+      82.16666666666667
+    ]
+  },
   "properties": {
     "dtg": "2021-03-18T07:11:00",
     "raw_dtg": "",
@@ -13,9 +19,6 @@
     "category": "military",
     "title": "Hazardous Operations",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "NAVAREA XIX 24/21: omitted coordinate 82-10N 00-36W (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": " NAVAREA XIX 24/21\nGRENLAND SEA\nNAVIGATION IS DANGEROUS DUE TO ROCKET CARRIER ELEMENTS FALL DAILY 20 TO 23 MAR FROM 0600 TO 0730 UTCIN ELLIPSE SHAPED AREA CENTRED 82-10N 00-36W LARGE AXIS 130 MILES AND SMALL AXIS 54 MILES AZIMUTH OF LARGE AXIS 292  DEGREES\n",
     "cancel_date": "2021-03-23T16:17:00+00:00",

@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 453/19(54)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      33.025,
+      34.651666666666664
+    ]
+  },
   "properties": {
     "dtg": "2019-02-11T13:40:00",
     "raw_dtg": "111340Z FEB 19",
@@ -15,9 +21,6 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 453/19(54): omitted coordinate 34-39.1N 33-01.5E (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS.\nDNC 10.\nCHART 54440.\nNEW PORT NORTH BREAKWATER HEAD 34-39.1N 33-01.5E\nUNLIT.",
     "cancel_date": "2019-03-03T17:50:00+00:00",

@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 2540/18(11)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -87.11666666666666,
+      30.266666666666666
+    ]
+  },
   "properties": {
     "dtg": "2018-08-07T23:08:00",
     "raw_dtg": "072308Z AUG 18",
@@ -15,10 +21,6 @@
     "category": "Distress/SAR",
     "title": "Distress Report",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 2540/18(11): omitted coordinate 30-16N 87-07W (lon:invalid_format)",
-      "HYDROARC 2540/18(11): omitted coordinate 27-35N 82-41W (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "GULF OF MEXICO.\nFLORIDA.\nDNC 15.\n52 FOOT S/V CRYSTAL SPRAY, GREEN HULL, OVERDUE\nPENSACOLA (30-16N 87-07W) TO TAMPA (27-35N 82-41W)\nAT 072030 AUG.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO RCC NEW ORLEANS,\nPHONE: 504 589 6225,\nFAX: 504 589 2148,\nE-MAIL: D8COMMANDCENTER@USCG.MIL.",
     "cancel_date": "2018-08-24T10:54:00+00:00",

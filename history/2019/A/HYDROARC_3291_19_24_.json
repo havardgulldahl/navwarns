@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 3291/19(24)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -45.583333333333336,
+      -23.833333333333332
+    ]
+  },
   "properties": {
     "dtg": "2019-10-28T01:11:00",
     "raw_dtg": "280111Z OCT 19",
@@ -15,9 +21,6 @@
     "category": "Distress/SAR",
     "title": "Distress Report",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 3291/19(24): omitted coordinate 23-50S 45-35W (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL-SOUTH COAST.\nDNC 01.\nDISTRESS SIGNAL RECEIVED IN VICINITY 23-50S 45-35W.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
     "cancel_date": "2019-10-28T15:26:00+00:00",

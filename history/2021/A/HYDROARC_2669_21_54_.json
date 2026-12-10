@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 2669/21(54)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          35.06666666666667,
+          35.13333333333333
+        ],
+        [
+          35.45,
+          35.13333333333333
+        ],
+        [
+          35.45,
+          34.81666666666667
+        ],
+        [
+          35.06666666666667,
+          34.81666666666667
+        ],
+        [
+          35.06666666666667,
+          35.13333333333333
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2021-10-29T11:40:00",
     "raw_dtg": "291140Z OCT 21",
@@ -14,13 +40,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 2669/21(54): omitted coordinate 35-08N 35-04E (lon:invalid_format)",
-      "HYDROARC 2669/21(54): omitted coordinate 35-08N 35-27E (lon:invalid_format)",
-      "HYDROARC 2669/21(54): omitted coordinate 34-49N 35-27E (lon:invalid_format)",
-      "HYDROARC 2669/21(54): omitted coordinate 34-49N 35-04E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nSYRIA.\nDNC 10.\n1. HAZARDOUS OPERATIONS 0500Z TO 2100Z DAILY\n   02, 04, 09, 11, 18, 23 AND 25 NOV\n   IN AREA BOUND BY\n   35-08N 35-04E, 35-08N 35-27E,\n   34-49N 35-27E, 34-49N 35-04E.\n2. CANCEL THIS MSG 252200Z NOV 21.",
     "cancel_date": "2021-11-25T22:00:00+00:00",

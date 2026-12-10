@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 4205/17(36)",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.5616666666666665,
+      53.81666666666667
+    ]
+  },
   "properties": {
     "dtg": "2017-12-27T16:48:00",
     "raw_dtg": "271648Z DEC 17",
@@ -16,9 +22,6 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 4205/17(36): omitted coordinate 53-49.0N 03-33.7W (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "IRISH SEA.\nENGLAND.\nDNC 20.\nCHART 36025.\n1. FOG SIGNAL AT PLATFORM DP3, 53-49.0N 03-33.7W\n   UNRELIABLE.\n2. CANCEL HYDROLANT 3691/17.",
     "cancel_date": "2018-01-21T09:59:00+00:00",

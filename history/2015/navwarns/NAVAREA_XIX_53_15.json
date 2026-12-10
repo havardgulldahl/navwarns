@@ -1,7 +1,59 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 53/15",
-  "geometry": null,
+  "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+      [
+        21.195,
+        72.32166666666667
+      ],
+      [
+        20.051666666666666,
+        72.32
+      ],
+      [
+        21.801666666666666,
+        73.43333333333334
+      ],
+      [
+        23.078333333333333,
+        73.42833333333333
+      ],
+      [
+        23.841666666666665,
+        73.29833333333333
+      ],
+      [
+        24.088333333333335,
+        73.23
+      ],
+      [
+        24.648333333333333,
+        73.54333333333334
+      ],
+      [
+        24.716666666666665,
+        73.535
+      ],
+      [
+        24.151666666666667,
+        73.21166666666667
+      ],
+      [
+        24.551666666666666,
+        73.09666666666666
+      ],
+      [
+        22.795,
+        72.04166666666667
+      ],
+      [
+        21.205,
+        72.04166666666667
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2015-06-04T16:31:00",
     "raw_dtg": "",
@@ -12,21 +64,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "NAVAREA XIX 53/15: omitted coordinate 72-19.3N 21-11.7E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 72-19.2N 20-03.1E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-26.0N 21-48.1E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-25.7N 23-04.7E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-17.9N 23-50.5E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-13.8N 24-05.3E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-32.6N 24-38.9E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-32.1N 24-43.0E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-12.7N 24-09.1E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 73-05.8N 24-33.1E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 72-02.5N 22-47.7E (lon:invalid_format)",
-      "NAVAREA XIX 53/15: omitted coordinate 72-02.5N 21-12.3E (lon:invalid_format)"
-    ],
+    "geometry_kind": "multipoint",
     "radius_nm": null,
     "body": " NAVAREA XIX 53/15\nBARENTS SEA\n\n1. SRV POLAR EMPRESS WILL BE CONDUCTING A SEISMIC SURVEY AT THE FOLLOWING\nPOSITION:\n\n1 72-19.3N 21-11.7E\n2 72-19.2N 20-03.1E\n3 73-26.0N 21-48.1E\n4 73-25.7N 23-04.7E\n5 73-17.9N 23-50.5E\n6 73-13.8N 24-05.3E\n7 73-32.6N 24-38.9E\n8 73-32.1N 24-43.0E\n9 73-12.7N 24-09.1E\n10 73-05.8N 24-33.1E\n11 72-02.5N 22-47.7E\n12 72-02.5N 21-12.3E\n\n\nWITH 14 STREAMER CABLES OF  6000 METERS LONG.\nREQUEST WIDE BERTH OF 5NM ASTERN, 2NM AHEAD, AND 2NM ABEAM OF THE VESSEL.\n\nTWO SUPPORT VESSEL IN ATTENDANCE :\nSANCO SKY AND  FAXABORG\n\n",
     "cancel_date": "2015-07-02T21:02:00+00:00",

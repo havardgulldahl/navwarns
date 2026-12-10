@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "HYDROARC 1583/12",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      17.083333333333332,
+      33.166666666666664
+    ]
+  },
   "properties": {
     "dtg": "2012-07-15T23:15:00",
     "raw_dtg": "152315Z JUL 12",
@@ -16,9 +22,6 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 1583/12: omitted coordinate 33-10N 17-05E (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\n1. MUTINY ABOARD 16.8 METER F/V FATIMA II, WHITE HULL\n   WITH BLUE STRIPES, VICINITY 33-10N 17-05E AT\n   132030Z JUL. CAPTAIN KILLED AND THROWN OVERBOARD.\n   VESSELS IN    VICINITY REQUESTED TO KEEP\n   A SHARP LOOKOUT. REPORTS TO MRCC ROME,\n   INMARSAT-C: 424744220,\n   PHONE: 39 06 5908 4527, 39 06 5908 4409,\n   FAX: 39 06 592 2737, 39 06 5908 4793,\n   E-MAIL: ITMRCC@MIT.GOV.IT,\n   UFFICIO3.REPARTO3@MIT.GOV.IT,\n   CGCP3REP4@MIT.GOV.IT.\n2. CANCEL HYDROLANT 1577/12.",
     "cancel_date": "2012-09-01T10:21:00+00:00",

@@ -40,15 +40,7 @@
     "parent_id": "HYDROARC 24/12(43)",
     "group_index": 1,
     "invalid_geometries": [
-      "HYDROARC 24/12(43): omitted coordinate 69.48.0N 011-00.0E (lat:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "69.48.0N 011-00.0E",
-        "message": "lat:invalid_format"
-      }
+      "HYDROARC 24/12(43): corrected lat 69.48.0N to 69-48.0N (single deterministic punctuation repair)"
     ],
     "dtg": "2012-04-13T21:34:00",
     "raw_dtg": "132134Z APR 12",
@@ -63,6 +55,15 @@
     "valid_until": "2012-05-06T19:00:00+00:00",
     "cancelled_by": "self",
     "cancellations": [],
-    "corrections": []
+    "corrections": [
+      {
+        "axis": "lat",
+        "before": "69.48.0N",
+        "after": "69-48.0N",
+        "rule_id": "degree_separator_typo",
+        "reason": "single deterministic punctuation repair",
+        "confidence": 1.0
+      }
+    ]
   }
 }

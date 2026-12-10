@@ -4,24 +4,17 @@
   "geometry": {
     "type": "Point",
     "coordinates": [
-      -29.066666666666666,
-      -46.21666666666667
+      -29.083333333333332,
+      -46.78333333333333
     ]
   },
   "properties": {
     "parent_id": "HYDROARC 3478/16(23,29)",
     "group_index": 5,
     "invalid_geometries": [
-      "HYDROARC 3478/16(23,29): omitted coordinate 53-40S 02548W (lon:invalid_format)",
       "HYDROARC 3478/16(23,29): omitted coordinate 58-39S 0361-5W (lon:invalid_format)"
     ],
     "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "53-40S 02548W",
-        "message": "lon:invalid_format"
-      },
       {
         "severity": "warning",
         "type": "coordinate_parse",

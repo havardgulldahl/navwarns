@@ -2,10 +2,20 @@
   "type": "Feature",
   "id": "HYDROARC 1857/10",
   "geometry": {
-    "type": "Point",
+    "type": "LineString",
     "coordinates": [
-      9.2,
-      41.3
+      [
+        9.2,
+        41.3
+      ],
+      [
+        -15.4,
+        28.1
+      ],
+      [
+        10.633333333333333,
+        35.833333333333336
+      ]
     ]
   },
   "properties": {
@@ -20,10 +30,7 @@
     "hazard_type": "distress report",
     "category": "Distress/SAR",
     "title": "Distress Report",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 1857/10: omitted coordinate 28-06N 15-24W (lon:invalid_format)"
-    ],
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": "WESTERN MEDITERRANEAN SEA.\nEASTERN NORTH ATLANTIC.\nNINE METER S/V PLOUF, BLUE HULL WITH YELLOW STRIPE,\nONE PERSON ON BOARD, OVERDUE TO BONIFACIO STRAIT (41-18N 009-12E)\nOR CANARY ISLANDS (28-06N 15-24W). LAST KNOWN POSITION\nVICINITY SOUSSA, TUNISIA (35-50N 010-38E) ON 12 SEP.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO MRCC LA GARDE,\nTELEX: 430024, PHONE: 334 9461 7110, FAX: 334 9427 1149,\nE-MAIL: LAGARDE@MRCCFR.EU.",
     "cancel_date": "2010-10-01T10:22:00+00:00",

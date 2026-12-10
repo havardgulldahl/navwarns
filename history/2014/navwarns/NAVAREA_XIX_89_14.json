@@ -1,7 +1,51 @@
 {
   "type": "Feature",
   "id": "NAVAREA XIX 89/14",
-  "geometry": null,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        23.812833333333334,
+        70.7075
+      ],
+      [
+        23.8765,
+        70.72933333333333
+      ],
+      [
+        23.815833333333334,
+        70.75633333333333
+      ],
+      [
+        23.635833333333334,
+        70.79016666666666
+      ],
+      [
+        23.528666666666666,
+        70.83183333333334
+      ],
+      [
+        23.440333333333335,
+        70.86816666666667
+      ],
+      [
+        23.32133333333333,
+        70.8855
+      ],
+      [
+        23.264666666666667,
+        70.93783333333333
+      ],
+      [
+        22.374666666666666,
+        71.34566666666667
+      ],
+      [
+        22.2345,
+        71.31733333333334
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2014-07-30T12:49:00",
     "raw_dtg": "",
@@ -14,19 +58,7 @@
     "hazard_type": "cable",
     "category": "cable",
     "title": "Underwater Cable",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "NAVAREA XIX 89/14: omitted coordinate 70-42.45N 23-48.77E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-43.76N 23-52.59E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-45.38N 23-48.95E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-47.41N 23-38.15E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-49.91N 23-31.72E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-52.09N 23-26.42E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-53.13N 23-19.28E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 70-56.27N 23-15.88E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 71-20.74N 22-22.48E (lon:invalid_format)",
-      "NAVAREA XIX 89/14: omitted coordinate 71-19.04N 22-14.07E (lon:invalid_format)"
-    ],
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": " NAVAREA XIX 89/14\nBARENTS SEA\n\n1. IN CONNECTION WITH THE GOLIAT FIELD DEVELOPMENT A SUBSEA POWER CABLE WILL BE LAID JOINING THE FOLLOWING POSITIONS (WGS84 DATUM)\n\n70-42.45N 23-48.77E\n70-43.76N 23-52.59E\n70-45.38N 23-48.95E\n70-47.41N 23-38.15E\n70-49.91N 23-31.72E\n70-52.09N 23-26.42E\n70-53.13N 23-19.28E\n70-56.27N 23-15.88E\n71-20.74N 22-22.48E\n71-19.04N 22-14.07E\n\nTHE CABLE WILL BE UNPROTECTED IN PERIODS DURING THE INSTALLATION AND FISHING VESSELS ARE ASKED TO BE CAUTIOUS WHEN FISHING NEAR THE CABLE.\nINSTALLATION WORK WILL LAST FROM LATE JULY TILL NOVEMBER.\nFOR FURTHER INFORMATION PLEASE CONTACT GUARD VESSEL ASPER MARIA, CALL SIGN LJCQ ON VHF CH 16 OR TELEPHONE 0047 915 57 339\n\n2. CANCEL NAVAREA XIX 84/14\n\n",
     "cancel_date": null,

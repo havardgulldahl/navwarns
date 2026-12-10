@@ -1,7 +1,13 @@
 {
   "type": "Feature",
   "id": "POLISH NAV WARN 222/26",
-  "geometry": null,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      17.300833333333333,
+      55.05316666666667
+    ]
+  },
   "properties": {
     "dtg": "2026-09-10T13:29:00",
     "raw_dtg": "101329Z SEP 26",
@@ -13,9 +19,6 @@
     "category": "other",
     "title": "General Warning",
     "geometry_kind": "point",
-    "invalid_geometries": [
-      "POLISH NAV WARN 222/26: omitted coordinate 55-3,19N 17-18,05E (lon:invalid_format)"
-    ],
     "radius_nm": null,
     "body": "[South-eastern Baltic] POLISH NAV WARN 222/26\nSOUTHERN BALTIC. POLISH COAST\nBUOY SM-12 REMOVED FROM POSITION 55-3,19N 17-18,05E.\nPARTICULAR ATTENTION RECOMMENDED.",
     "cancel_date": null,

@@ -1,7 +1,45 @@
 {
   "type": "Feature",
   "id": "HYDROARC 3320/19(54,56)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          34.5,
+          35.11666666666667
+        ],
+        [
+          34.916666666666664,
+          34.483333333333334
+        ],
+        [
+          34.5,
+          34.083333333333336
+        ],
+        [
+          34.36666666666667,
+          33.36666666666667
+        ],
+        [
+          33.166666666666664,
+          34.083333333333336
+        ],
+        [
+          33.6,
+          34.416666666666664
+        ],
+        [
+          34.11666666666667,
+          34.6
+        ],
+        [
+          34.5,
+          35.11666666666667
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2019-10-29T12:28:00",
     "raw_dtg": "291228Z OCT 19",
@@ -14,16 +52,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 3320/19(54,56): omitted coordinate 35-07N 34-30E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 34-29N 34-55E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 34-05N 34-30E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 33-22N 34-22E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 34-05N 33-10E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 34-25N 33-36E (lon:invalid_format)",
-      "HYDROARC 3320/19(54,56): omitted coordinate 34-36N 34-07E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "EASTERN MEDITERRANEAN SEA.\nCYPRUS-SOUTH COAST.\nDNC 10.\n1. HAZARDOUS OPERATIONS 0700Z TO 1300Z DAILY\n   31 OCT AND 01 NOV IN AREA BOUND BY\n   35-07N 34-30E, 34-29N 34-55E,\n   34-05N 34-30E, 33-22N 34-22E,\n   34-05N 33-10E, 34-25N 33-36E,\n   34-36N 34-07E.\n2. CANCEL THIS MSG 011400Z NOV 19.",
     "cancel_date": "2019-11-01T14:00:00+00:00",

@@ -1,7 +1,73 @@
 {
   "type": "Feature",
   "id": "HYDROARC 844/23(24)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -38.313833333333335,
+          -12.923833333333333
+        ],
+        [
+          -38.17883333333333,
+          -12.964666666666666
+        ],
+        [
+          -38.1545,
+          -12.9845
+        ],
+        [
+          -37.98533333333334,
+          -13.203833333333334
+        ],
+        [
+          -37.913666666666664,
+          -13.185333333333332
+        ],
+        [
+          -37.89216666666667,
+          -13.2555
+        ],
+        [
+          -37.947833333333335,
+          -13.2695
+        ],
+        [
+          -37.92583333333333,
+          -13.3095
+        ],
+        [
+          -37.99166666666667,
+          -13.341333333333333
+        ],
+        [
+          -38.03,
+          -13.259666666666666
+        ],
+        [
+          -38.0545,
+          -13.238
+        ],
+        [
+          -38.21033333333333,
+          -13.0305
+        ],
+        [
+          -38.2255,
+          -13.018833333333333
+        ],
+        [
+          -38.31583333333333,
+          -12.926666666666666
+        ],
+        [
+          -38.313833333333335,
+          -12.923833333333333
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2023-04-20T03:38:00",
     "raw_dtg": "200338Z APR 23",
@@ -14,23 +80,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 844/23(24): omitted coordinate 12-55.43S 38-18.83W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 12-57.88S 38-10.73W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 12-59.07S 38-09.27W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-12.23S 37-59.12W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-11.12S 37-54.82W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-15.33S 37-53.53W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-16.17S 37-56.87W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-18.57S 37-55.55W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-20.48S 37-59.50W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-15.58S 38-01.80W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-14.28S 38-03.27W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-01.83S 38-12.62W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 13-01.13S 38-13.53W (lon:invalid_format)",
-      "HYDROARC 844/23(24): omitted coordinate 12-55.60S 38-18.95W (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "WESTERN SOUTH ATLANTIC.\nBRAZIL.\nDNC 01.\n1. UNDERWATER OPERATIONS 21 APR THRU 30 MAY\n   BY M/V ILE DE MOLENE IN AREA BOUND BY\n   12-55.43S 38-18.83W, 12-57.88S 38-10.73W,\n   12-59.07S 38-09.27W, 13-12.23S 37-59.12W,\n   13-11.12S 37-54.82W, 13-15.33S 37-53.53W,\n   13-16.17S 37-56.87W, 13-18.57S 37-55.55W,\n   13-20.48S 37-59.50W, 13-15.58S 38-01.80W,\n   13-14.28S 38-03.27W, 13-01.83S 38-12.62W,\n   13-01.13S 38-13.53W, 12-55.60S 38-18.95W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 310001Z MAY 23.",
     "cancel_date": "2023-05-31T00:01:00+00:00",

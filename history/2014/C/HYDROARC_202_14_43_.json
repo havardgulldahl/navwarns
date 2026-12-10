@@ -1,7 +1,51 @@
 {
   "type": "Feature",
   "id": "HYDROARC 202/14(43)",
-  "geometry": null,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        23.812833333333334,
+        70.7075
+      ],
+      [
+        23.8765,
+        70.72933333333333
+      ],
+      [
+        23.815833333333334,
+        70.75633333333333
+      ],
+      [
+        23.635833333333334,
+        70.79016666666666
+      ],
+      [
+        23.528666666666666,
+        70.83183333333334
+      ],
+      [
+        23.440333333333335,
+        70.86816666666667
+      ],
+      [
+        23.32133333333333,
+        70.8855
+      ],
+      [
+        23.264666666666667,
+        70.93783333333333
+      ],
+      [
+        22.374666666666666,
+        71.34566666666667
+      ],
+      [
+        22.2345,
+        71.31733333333334
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2014-09-06T07:20:00",
     "raw_dtg": "060720Z SEP 14",
@@ -15,19 +59,7 @@
     "hazard_type": "cable",
     "category": "cable",
     "title": "Underwater Cable",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 202/14(43): omitted coordinate 70-42.45N 23-48.77E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-43.76N 23-52.59E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-45.38N 23-48.95E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-47.41N 23-38.15E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-49.91N 23-31.72E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-52.09N 23-26.42E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-53.13N 23-19.28E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 70-56.27N 23-15.88E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 71-20.74N 22-22.48E (lon:invalid_format)",
-      "HYDROARC 202/14(43): omitted coordinate 71-19.04N 22-14.07E (lon:invalid_format)"
-    ],
+    "geometry_kind": "linestring",
     "radius_nm": null,
     "body": "NORWEGIAN SEA.\n1. CABLE LAYING OPERATIONS IN PROGRESS UNTIL 30 NOV\n   VICINITY OF TRACKLINE JOINING\n   70-42.45N 23-48.77E, 70-43.76N 23-52.59E,\n   70-45.38N 23-48.95E, 70-47.41N 23-38.15E,\n   70-49.91N 23-31.72E, 70-52.09N 23-26.42E,\n   70-53.13N 23-19.28E, 70-56.27N 23-15.88E,\n   71-20.74N 22-22.48E, 71-19.04N 22-14.07E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROARC 135/14\n3. CANCEL THIS MSG 01 DEC 14.",
     "cancel_date": "2014-10-04T20:00:00+00:00",

@@ -11,24 +11,6 @@
   "properties": {
     "parent_id": "HYDROARC 1140/18(23,29)",
     "group_index": 4,
-    "invalid_geometries": [
-      "HYDROARC 1140/18(23,29): omitted coordinate 63-50S 03830W (lon:invalid_format)",
-      "HYDROARC 1140/18(23,29): omitted coordinate 55-39S 04558W (lon:invalid_format)"
-    ],
-    "parse_issues": [
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "63-50S 03830W",
-        "message": "lon:invalid_format"
-      },
-      {
-        "severity": "warning",
-        "type": "coordinate_parse",
-        "token": "55-39S 04558W",
-        "message": "lon:invalid_format"
-      }
-    ],
     "dtg": "2018-04-09T06:56:00",
     "raw_dtg": "090656Z APR 18",
     "year": 2018,

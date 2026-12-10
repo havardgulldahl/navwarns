@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 3644/19(54)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          19.376166666666666,
+          40.794666666666664
+        ],
+        [
+          19.160833333333333,
+          40.672666666666665
+        ],
+        [
+          18.789,
+          40.527833333333334
+        ],
+        [
+          18.815833333333334,
+          40.5495
+        ],
+        [
+          19.376166666666666,
+          40.794666666666664
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2019-11-27T13:44:00",
     "raw_dtg": "271344Z NOV 19",
@@ -14,13 +40,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 3644/19(54): omitted coordinate 40-47.68N 19-22.57E (lon:invalid_format)",
-      "HYDROARC 3644/19(54): omitted coordinate 40-40.36N 19-09.65E (lon:invalid_format)",
-      "HYDROARC 3644/19(54): omitted coordinate 40-31.67N 18-47.34E (lon:invalid_format)",
-      "HYDROARC 3644/19(54): omitted coordinate 40-32.97N 18-48.95E (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "ADRIATIC SEA.\nALBANIA.\nDNC 09.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 10 DEC\n   IN AREA BOUND BY\n   40-47.68N 19-22.57E, 40-40.36N 19-09.65E,\n   40-31.67N 18-47.34E, 40-32.97N 18-48.95E.\n2. CANCEL THIS MSG 11 DEC 19.",
     "cancel_date": "2019-12-11T00:00:00+00:00",

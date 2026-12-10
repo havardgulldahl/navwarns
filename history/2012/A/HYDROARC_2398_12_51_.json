@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 2398/12(51)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -15.378333333333334,
+          27.143333333333334
+        ],
+        [
+          -15.371666666666666,
+          27.138333333333332
+        ],
+        [
+          -14.211666666666666,
+          27.615
+        ],
+        [
+          -13.746666666666666,
+          27.808333333333334
+        ],
+        [
+          -15.378333333333334,
+          27.143333333333334
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2012-10-13T14:11:00",
     "raw_dtg": "131411Z OCT 12",
@@ -14,13 +40,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 2398/12(51): omitted coordinate 27-08.6N 15-22.7W (lon:invalid_format)",
-      "HYDROARC 2398/12(51): omitted coordinate 27-08.3N 15-22.3W (lon:invalid_format)",
-      "HYDROARC 2398/12(51): omitted coordinate 27-36.9N 14-12.7W (lon:invalid_format)",
-      "HYDROARC 2398/12(51): omitted coordinate 27-48.5N 13-44.8W (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nCANARY ISLANDS.\n1. UNDERWATER OPERATIONS 15 THRU 17 OCT BY\n   M/V DISCOVERY GLNE IN AREA BOUND BY\n   27-08.6N 15-22.7W, 27-08.3N 15-22.3W,\n   27-36.9N 14-12.7W, 27-48.5N 13-44.8W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 18 OCT 12.",
     "cancel_date": "2012-10-18T00:00:00+00:00",

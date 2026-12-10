@@ -1,7 +1,53 @@
 {
   "type": "Feature",
   "id": "HYDROARC 1648/17(35)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -2.50405,
+          60.832766666666664
+        ],
+        [
+          -2.4245666666666668,
+          60.832766666666664
+        ],
+        [
+          -2.2884666666666664,
+          60.7625
+        ],
+        [
+          -2.3609999999999998,
+          60.69878333333333
+        ],
+        [
+          -2.409066666666667,
+          60.68396666666666
+        ],
+        [
+          -2.11825,
+          60.63936666666667
+        ],
+        [
+          -2.55355,
+          60.61655
+        ],
+        [
+          -2.60145,
+          60.64123333333333
+        ],
+        [
+          -2.72485,
+          60.69408333333333
+        ],
+        [
+          -2.50405,
+          60.832766666666664
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2017-05-26T10:43:00",
     "raw_dtg": "261043Z MAY 17",
@@ -14,18 +60,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 1648/17(35): omitted coordinate 60-49.966N 02-30.243W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-49.966N 02-25.474W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-45.750N 02-17.308W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-41.927N 02-21.660W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-41.038N 02-24.544W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-38.362N 02-07.095W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-36.993N 02-33.213W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-38.474N 02-36.087W (lon:invalid_format)",
-      "HYDROARC 1648/17(35): omitted coordinate 60-41.645N 02-43.491W (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "EASTERN NORTH ATLANTIC.\nSHETLAND ISLANDS.\nDNC 20.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 31 AUG BY\n   M/V GEOWAVE COMMANDER AND M/V OCEAN PEARL\n   IN AREA BOUND BY\n   60-49.966N 02-30.243W, 60-49.966N 02-25.474W,\n   60-45.750N 02-17.308W, 60-41.927N 02-21.660W,\n   60-41.038N 02-24.544W, 60-38.362N 02-07.095W,\n   60-36.993N 02-33.213W, 60-38.474N 02-36.087W,\n   60-41.645N 02-43.491W.\n   ONE MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 01 SEP 17.",
     "cancel_date": "2017-09-01T00:00:00+00:00",

@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 1904/10(15,38)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -57.583333333333336,
+          70.58333333333333
+        ],
+        [
+          -61.43333333333333,
+          70.53333333333333
+        ],
+        [
+          -61.11666666666667,
+          69.03333333333333
+        ],
+        [
+          -57.55,
+          69.08333333333333
+        ],
+        [
+          -57.583333333333336,
+          70.58333333333333
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2010-10-07T02:50:00",
     "raw_dtg": "070250Z OCT 10",
@@ -14,13 +40,7 @@
     "hazard_type": "marine operations",
     "category": "Marine Operations",
     "title": "Marine Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 1904/10(15,38): omitted coordinate 70-35N 57-35W (lon:invalid_format)",
-      "HYDROARC 1904/10(15,38): omitted coordinate 70-32N 61-26W (lon:invalid_format)",
-      "HYDROARC 1904/10(15,38): omitted coordinate 69-02N 61-07W (lon:invalid_format)",
-      "HYDROARC 1904/10(15,38): omitted coordinate 69-05N 57-33W (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "GREENLAND-SOUTHWEST COAST.\nDAVIS STRAIT.\n1. SEISMIC SURVEY IN PROGRESS UNTIL 04 NOV BY\n   M/V NORDIC EXPLORER TOWING 4.5 MILE LONG CABLE\n   IN AREA BOUND BY\n   70-35N 57-35W, 70-32N 61-26W,\n   69-02N 61-07W, 69-05N 57-33W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 05 NOV.",
     "cancel_date": "2010-10-30T11:38:00+00:00",

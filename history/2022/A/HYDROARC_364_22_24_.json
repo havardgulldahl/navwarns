@@ -1,7 +1,33 @@
 {
   "type": "Feature",
   "id": "HYDROARC 364/22(24)",
-  "geometry": null,
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -52.89666666666667,
+          5.391
+        ],
+        [
+          -52.89666666666667,
+          5.633666666666667
+        ],
+        [
+          -52.71483333333333,
+          5.5535
+        ],
+        [
+          -52.765,
+          5.28
+        ],
+        [
+          -52.89666666666667,
+          5.391
+        ]
+      ]
+    ]
+  },
   "properties": {
     "dtg": "2022-02-05T05:16:00",
     "raw_dtg": "050516Z FEB 22",
@@ -14,13 +40,7 @@
     "hazard_type": "hazardous operations",
     "category": "military",
     "title": "Hazardous Operations",
-    "geometry_kind": "point",
-    "invalid_geometries": [
-      "HYDROARC 364/22(24): omitted coordinate 05-23.46N 52-53.80W (lon:invalid_format)",
-      "HYDROARC 364/22(24): omitted coordinate 05-38.02N 52-53.80W (lon:invalid_format)",
-      "HYDROARC 364/22(24): omitted coordinate 05-33.21N 52-42.89W (lon:invalid_format)",
-      "HYDROARC 364/22(24): omitted coordinate 05-16.80N 52-45.90W (lon:invalid_format)"
-    ],
+    "geometry_kind": "polygon",
     "radius_nm": null,
     "body": "WESTERN NORTH ATLANTIC.\nFRENCH GUIANA.\nDNC 14.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   1535Z TO 1840Z DAILY 10 FEB THRU 12 MAR\n   IN AREA BOUND BY\n   05-23.46N 52-53.80W, 05-38.02N 52-53.80W,\n   05-33.21N 52-42.89W, 05-16.80N 52-45.90W.\n2. CANCEL THIS MSG 121940Z MAR 22.",
     "cancel_date": "2022-02-11T13:30:00+00:00",
