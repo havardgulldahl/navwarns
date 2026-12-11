@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 488/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      6.261296,
+      58.297422
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-11T08:27:00",
+    "raw_dtg": "110827Z DEC 26",
+    "msg_id": "NAVCO 488/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "REKEFJORDBOEN LIGHTBUOY 58-17.85N 006-15.68E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-11T08:27:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871721,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-11T09:30:08.253561+00:00",
+    "source": "kystverket-api",
+    "location": "Rekefjordboen",
+    "norwegianchart": "12",
+    "fdv_objectid": 50761.0,
+    "message_no": "REKEFJORDBOEN LYSBOEYE 58-17.85N 006-15.68E ER SLUKKET"
+  }
+}

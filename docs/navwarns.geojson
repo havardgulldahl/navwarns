@@ -146,6 +146,66 @@
     },
     {
       "type": "Feature",
+      "id": "DANISH NAV WARN 481/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.988333333333333,
+          55.045
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T00:11:00",
+        "raw_dtg": "110011Z DEC 26",
+        "msg_id": "DANISH NAV WARN 481/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[The Belts] DANISH NAV WARN 481/26\nDENMARK. GREAT BELT. LANGELANDSBAELT.\nRACON ON LIGHT BØSTRUP E 55-02.7N\n010-59.3E INOPERATIVE.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T00:11:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DANISH NAV WARN 482/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.201666666666666,
+          56.10166666666667
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T16:20:00",
+        "raw_dtg": "111620Z DEC 26",
+        "msg_id": "DANISH NAV WARN 482/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Kattegat] DANISH NAV WARN 482\nDANISH NAV WARN 482/26\nDENMARK. KATTEGAT. SJÆLLANDS REV.\nSECTOR LIGHT SJÆLLANDS REV N 56-06.1N 011-12.1E UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T16:20:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
       "id": "ESTONIAN NAV WARN 188/26",
       "geometry": {
         "type": "Polygon",
@@ -251,6 +311,36 @@
         "body": "[Western Baltic] GERMAN NAV WARN 580/26\nWESTERN BALTIC.FEHMARN. PROHIBITED AREA.\n'SPERR-G.1' LIGHTBUOY 54-31,5N 011-18,5E TEMPORARILY WITHDRAWN.\nCANCEL NAV WARN 516/26.",
         "cancel_date": null,
         "valid_from": "2026-10-14T10:14:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GERMAN NAV WARN 661/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.766666666666667,
+          54.88
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T07:15:00",
+        "raw_dtg": "110715Z DEC 26",
+        "msg_id": "GERMAN NAV WARN 661/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "marine operations",
+        "category": "Marine Operations",
+        "title": "Marine Operations",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "[Southern Baltic] GERMAN NAV WARN 661/26\nSOUTHERN BALTIC. NORTHWEST OF 'BALTIC EAGLE' OFFSHORE WIND FARM.\nGEOTECHNICAL OPERATIONS BY MV 'NG DRILLER', CS 'ICEA'\nAROUND POSITION 54-52,8N 013-46,0E.\nA SAFETY DISTANCE OF 0,5 NM IS REQUIRED.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T07:15:00+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -1930,86 +2020,6 @@
     },
     {
       "type": "Feature",
-      "id": "NAVAREA XIX 143/26",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -5.0,
-              65.0
-            ],
-            [
-              -5.0,
-              75.0
-            ],
-            [
-              -35.0,
-              75.0
-            ],
-            [
-              -35.0,
-              90.0
-            ],
-            [
-              30.0,
-              90.0
-            ],
-            [
-              30.0,
-              71.0
-            ],
-            [
-              31.7167,
-              70.3667
-            ],
-            [
-              31.1033,
-              69.9744
-            ],
-            [
-              30.8211,
-              69.7947
-            ],
-            [
-              30.0,
-              65.0
-            ],
-            [
-              -5.0,
-              65.0
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-04T18:30:00",
-        "raw_dtg": "041830Z DEC 26",
-        "msg_id": "NAVAREA XIX 143/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "NAVAREA XIX (143): List of NAVAREA XIX warnings in effect as of 041303 UTC on December 26. 2026 series: 114, 142, 143. NAVAREA XIX 140/26 is cancelled.",
-        "cancel_date": null,
-        "valid_from": "2026-12-04T18:30:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870582,
-        "status": "active",
-        "eventclass": "NA19",
-        "updated_at": "2026-12-04T14:15:08.522086+00:00",
-        "source": "kystverket-api"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "NAVAREA XIX 144/26",
       "geometry": {
         "type": "Polygon",
@@ -2466,6 +2476,166 @@
         "norwegianchart": "67",
         "fdv_objectid": 60221.0,
         "message_no": "ØSTRE TØRRBÅEN LYSBOEYE 67-47.28N 014-30.90E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 485/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.608484,
+          63.742278
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T07:02:00",
+        "raw_dtg": "110702Z DEC 26",
+        "msg_id": "NAVCO 485/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "GAMMØYTAREN LIGHT 63-44.54N 008-36.51E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T07:02:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871715,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-11T08:15:07.070661+00:00",
+        "source": "kystverket-api",
+        "location": "Gammøytaren",
+        "norwegianchart": "41",
+        "fdv_objectid": 2339.0,
+        "message_no": "GAMMØYTAREN LANTERNE 63-44.54N 008-36.51E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 487/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.350572,
+          68.690846
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T08:23:00",
+        "raw_dtg": "110823Z DEC 26",
+        "msg_id": "NAVCO 487/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "YTRE RØRFALL LIGHTBUOY 68-41.45N 014-21.03E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T08:23:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871719,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-11T09:30:08.253561+00:00",
+        "source": "kystverket-api",
+        "location": "Ytre Rørfall",
+        "norwegianchart": "76",
+        "fdv_objectid": 40341.0,
+        "message_no": "YTRE RØRFALL LYSBOEYE 68-41.45N 014-21.03E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 488/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.261296,
+          58.297422
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T08:27:00",
+        "raw_dtg": "110827Z DEC 26",
+        "msg_id": "NAVCO 488/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "REKEFJORDBOEN LIGHTBUOY 58-17.85N 006-15.68E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T08:27:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871721,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-11T09:30:08.253561+00:00",
+        "source": "kystverket-api",
+        "location": "Rekefjordboen",
+        "norwegianchart": "12",
+        "fdv_objectid": 50761.0,
+        "message_no": "REKEFJORDBOEN LYSBOEYE 58-17.85N 006-15.68E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 489/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.978836,
+          69.651098
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-11T09:07:00",
+        "raw_dtg": "110907Z DEC 26",
+        "msg_id": "NAVCO 489/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "TROMSØ BRU&nbsp;LIGHTS 69-39.07N 018-58.73E ARE&nbsp;UNRELIABLE.",
+        "cancel_date": null,
+        "valid_from": "2026-12-11T09:07:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871723,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-11T10:15:09.070819+00:00",
+        "source": "kystverket-api",
+        "location": "Tromsø Bru Sør",
+        "norwegianchart": "87",
+        "fdv_objectid": 59363.0,
+        "message_no": "TROMSØ BRU&nbsp;LANTERNER 69-39.07N 018-58.73E ER UREGELMESSIGE."
       }
     },
     {
@@ -5727,56 +5897,6 @@
         "cancel_date": null,
         "valid_from": "2026-12-02T22:15:05.008033+00:00",
         "valid_until": "2026-12-31T19:00:00+00:00",
-        "cancelled_by": "self",
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP MURMANSK 461/26",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              33.63333333333333,
-              69.96666666666667
-            ],
-            [
-              34.8,
-              69.96666666666667
-            ],
-            [
-              34.8,
-              69.575
-            ],
-            [
-              33.63333333333333,
-              69.575
-            ],
-            [
-              33.63333333333333,
-              69.96666666666667
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-02T22:15:05.007681+00:00",
-        "raw_dtg": "ПРИП МУРМАНСК 461/26 КАРТА 10100\r\nБАРЕНЦЕВО МОРЕ",
-        "msg_id": "PRIP MURMANSK 461/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "hazardous operations",
-        "category": "military",
-        "title": "Hazardous Operations",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "1. СТРЕЛЬБЫ АРТИЛЛЕРИЙСКИЕ 07 ПО 11 ДЕК\n0500 ДО 1900 ПЛАВАНИЕ ЗАПРЕЩЕНО\nТЕРВОДАХ ОПАСНО ИХ ПРЕДЕЛАМИ РАЙОНЕ\n69-58.0С 033-38.0В\n69-58.0С 034-48.0В\n69-34.5С 034-48.0В\n69-34.5С 033-38.0В\n2. ОТМ ЭТОТ НР 112000 ДЕК=\n021000 МСК  ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-12-02T22:15:05.007681+00:00",
-        "valid_until": "2026-12-11T20:00:00+00:00",
         "cancelled_by": "self",
         "corrections": []
       }

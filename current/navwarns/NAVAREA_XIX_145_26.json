@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "id": "NAVAREA XIX 143/26",
+  "id": "NAVAREA XIX 145/26",
   "geometry": {
     "type": "Polygon",
     "coordinates": [
@@ -53,9 +53,9 @@
     ]
   },
   "properties": {
-    "dtg": "2026-12-04T18:30:00",
-    "raw_dtg": "041830Z DEC 26",
-    "msg_id": "NAVAREA XIX 143/26",
+    "dtg": "2026-12-12T06:30:00",
+    "raw_dtg": "120630Z DEC 26",
+    "msg_id": "NAVAREA XIX 145/26",
     "year": 2026,
     "inforce_warnings": [],
     "cancellations": [],
@@ -64,17 +64,17 @@
     "title": "General Warning",
     "geometry_kind": "polygon",
     "radius_nm": null,
-    "body": "NAVAREA XIX (143): List of NAVAREA XIX warnings in effect as of 041303 UTC on December 26. 2026 series: 114, 142, 143. NAVAREA XIX 140/26 is cancelled.",
+    "body": "NAVAREA XIX 145/26\nAt 1119 UTC on December 26, 2026, the following NAVAREA XIX warnings are in force: 114, 142, 144, and 145.\nNAVAREA XIX 143/26 is cancelled.",
     "cancel_date": null,
-    "valid_from": "2026-12-04T18:30:00+00:00",
+    "valid_from": "2026-12-12T06:30:00+00:00",
     "valid_until": null,
     "cancelled_by": null,
     "corrections": [],
     "geometry_source": "api-wkt",
-    "eventid": 870582,
+    "eventid": 871733,
     "status": "active",
     "eventclass": "NA19",
-    "updated_at": "2026-12-04T14:15:08.522086+00:00",
+    "updated_at": "2026-12-11T20:15:05.359099+00:00",
     "source": "kystverket-api"
   }
 }

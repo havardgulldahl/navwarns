@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 485/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      8.608484,
+      63.742278
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-11T07:02:00",
+    "raw_dtg": "110702Z DEC 26",
+    "msg_id": "NAVCO 485/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "GAMMØYTAREN LIGHT 63-44.54N 008-36.51E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-11T07:02:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871715,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-11T08:15:07.070661+00:00",
+    "source": "kystverket-api",
+    "location": "Gammøytaren",
+    "norwegianchart": "41",
+    "fdv_objectid": 2339.0,
+    "message_no": "GAMMØYTAREN LANTERNE 63-44.54N 008-36.51E ER SLUKKET"
+  }
+}
