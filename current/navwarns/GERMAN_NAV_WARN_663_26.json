@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "GERMAN NAV WARN 663/26",
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        12.728333333333333,
+        54.61333333333333
+      ],
+      [
+        12.536666666666667,
+        54.571666666666665
+      ],
+      [
+        12.396666666666667,
+        54.50666666666667
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-14T06:10:00",
+    "raw_dtg": "140610Z DEC 26",
+    "msg_id": "GERMAN NAV WARN 663/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "cable",
+    "category": "cable",
+    "title": "Underwater Cable",
+    "geometry_kind": "linestring",
+    "radius_nm": null,
+    "body": "[Western Baltic] GERMAN NAV WARN 663/26\nWESTERN BALTIC.NORTH WEST OF DARSS.\nCABLELAYER OPERATIONS BY\nMV 'ATALANTI', CS 'SVDM5'\nIN THE VICINITY ALONG THE JOINING-LINE\n54-36,8N 12-43,7E\n54-34,3N 12-32,2E AND\n54-30,4N 12-23,8E.\nRESTRICTED MANOEVRABILITY DURING OPERATIONS.\nSAFETY DISTANCE OF 500 M REQUESTED.",
+    "cancel_date": null,
+    "valid_from": "2026-12-14T06:10:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": []
+  }
+}

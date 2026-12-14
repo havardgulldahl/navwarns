@@ -21,9 +21,17 @@
     "body": "NAVAREA I 261/26\nGMDSS.\nENGLAND AND SCOTLAND EAST COAST, INCLUDING THE NORTH SEA AND THE SHETLAND ISLANDS.\n1. CULLERCOATS NAVTEX STATION (G) 55-04N 001-28W OFF AIR BETWEEN 140930 AND 141700 UTC DEC.\n2. BROADCASTS TRANSMITTED FROM PORTPATRICK 54-51N 005-07W.\n3. CANCEL THIS MSG 141800 UTC DEC 2026.",
     "cancel_date": null,
     "valid_from": "2026-12-13T16:01:00+00:00",
-    "valid_until": "2020-12-14T18:00:00+00:00",
+    "valid_until": "2026-12-13T23:59:59+00:00",
     "cancelled_by": null,
     "cancellations": [],
-    "corrections": []
+    "corrections": [
+      {
+        "field": "cancel_date",
+        "code": "self_cancel_before_valid_from",
+        "before": "2020-12-14T18:00:00+00:00",
+        "after": "2026-12-14T16:01:00+00:00",
+        "note": "Adjusted to valid_from + 24h due to likely source typo."
+      }
+    ]
   }
 }
