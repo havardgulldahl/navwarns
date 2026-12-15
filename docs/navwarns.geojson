@@ -3218,60 +3218,6 @@
     },
     {
       "type": "Feature",
-      "id": "PRIP ARKHANGELSK 151/26",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              37.266666666666666,
-              65.26666666666667
-            ],
-            [
-              38.38333333333333,
-              65.26666666666667
-            ],
-            [
-              38.38333333333333,
-              64.95
-            ],
-            [
-              37.733333333333334,
-              64.95
-            ],
-            [
-              37.266666666666666,
-              65.12666666666667
-            ],
-            [
-              37.266666666666666,
-              65.26666666666667
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-09T12:10:21.231843+00:00",
-        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 151/26 КАРТА 12007\r\nДВИНСКИЙ ЗАЛИВ",
-        "msg_id": "PRIP ARKHANGELSK 151/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "hazardous operations",
-        "category": "military",
-        "title": "Hazardous Operations",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "ПРИП АРХАНГЕЛЬСК 151 КАРТА 12007\nДВИНСКИЙ ЗАЛИВ\n1. СТРЕЛЬБЫ РАКЕТНЫЕ 11 ПО 15 ДЕК 0600 ДО 1700\nРАЙОНЕ ЗАПРЕТНОМ ДЛЯ ПЛАВАНИЯ\n65-16.0С 037-16.0В\n65-16.0С 038-23.0В\n64-57.0С 038-23.0В\n64-57.0С 037-44.0В ДАЛЕЕ ПО БЕРЕГОВОЙ ЛИНИИ ДО\n65-07.6С 037-16.0В\n2. ОТМ ЭТОТ НР 151800 ДЕК=\n081500 МСК ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-12-09T12:10:21.231843+00:00",
-        "valid_until": "2026-12-15T18:00:00+00:00",
-        "cancelled_by": "self",
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "PRIP ARKHANGELSK 153/26",
       "geometry": {
         "type": "Polygon",
@@ -3336,6 +3282,64 @@
     },
     {
       "type": "Feature",
+      "id": "PRIP ARKHANGELSK 155/26#grp1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.385666666666665,
+          66.13333333333334
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP ARKHANGELSK 155/26",
+        "group_index": 1,
+        "dtg": "2026-12-15T19:56:44.233117+00:00",
+        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 155/26 КАРТА 14011\r\nЮЖНАЯ ЧАСТЬ БЕЛОГО МОРЯ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "body": "ПРИП АРХАНГЕЛЬСК 155 КАРТА 14011\nЮЖНАЯ ЧАСТЬ БЕЛОГО МОРЯ\nРЕЙДОВОЕ ОБОРУДОВАНИЕ ВЫСТАВЛЕНО В\n1. 66-08.00С 035-23.14В\n2. 66-07.81С 035-22.86В=\t\n151500 МСК ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-15T19:56:44.233117+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP ARKHANGELSK 155/26#grp2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.381,
+          66.13016666666667
+        ]
+      },
+      "properties": {
+        "parent_id": "PRIP ARKHANGELSK 155/26",
+        "group_index": 2,
+        "dtg": "2026-12-15T19:56:44.233117+00:00",
+        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 155/26 КАРТА 14011\r\nЮЖНАЯ ЧАСТЬ БЕЛОГО МОРЯ",
+        "year": 2026,
+        "inforce_warnings": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "body": "ПРИП АРХАНГЕЛЬСК 155 КАРТА 14011\nЮЖНАЯ ЧАСТЬ БЕЛОГО МОРЯ\nРЕЙДОВОЕ ОБОРУДОВАНИЕ ВЫСТАВЛЕНО В\n1. 66-08.00С 035-23.14В\n2. 66-07.81С 035-22.86В=\t\n151500 МСК ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-15T19:56:44.233117+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "cancellations": [],
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
       "id": "PRIP ARKHANGELSK 3/26",
       "geometry": null,
       "properties": {
@@ -3353,56 +3357,6 @@
         "body": "ПРИП АРХАНГЕЛЬСК 3 КНИГА 3003\nБАРЕНЦЕВО МОРЕ\nККС МДПС КАНИНСКИЙ НР 1210 СНИЖЕНИЕ ДАЛЬНОСТИ ДО 150 КМ С 22 НОЯБ 2023 =\n141000 МСК ГС-",
         "cancel_date": null,
         "valid_from": "2026-11-30T13:57:53.794291+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP ARKHANGELSK 44/26",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              34.3465,
-              66.63133333333333
-            ],
-            [
-              34.3535,
-              66.63133333333333
-            ],
-            [
-              34.3535,
-              66.63016666666667
-            ],
-            [
-              34.3465,
-              66.63016666666667
-            ],
-            [
-              34.3465,
-              66.63133333333333
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-30T13:57:53.792258+00:00",
-        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 44/26 КАРТА 14020 КАНДАЛАКШСКИЙ ЗАЛИВ",
-        "msg_id": "PRIP ARKHANGELSK 44/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "ПРИП АРХАНГЕЛЬСК 44 КАРТА 14020\nКАНДАЛАКШСКИЙ ЗАЛИВ\nРАЙОНЕ ОГРАНИЧЕННОМ РЕЙДОВЫМИ БОЧКАМИ\n66-37.88С 034-20.79В \n66-37.88С 034-21.21В \n66-37.81С 034-21.21В \n66-37.81С 034-20.79В\nПОСТАНОВКА НА ЯКОРЬ ЗАПРЕЩЕНА=\n031700 МСК ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-11-30T13:57:53.792258+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
@@ -3496,64 +3450,6 @@
         "body": "ПРИП АРХАНГЕЛЬСК 4 КАРТA 19030\nПОРТ АРХАНГЕЛЬСК\nВИРТУАЛЬНЫЕ СНО СПЕЦИАЛЬНОГО НАЗНАЧЕНИЯ \nВВЕДЕНЫ В ДЕЙСТВИЕ\n1.64-35-22.3С 040-30-05.0В\n2.64-35-20.9С 040-29-47.5В=\n141000 МСК ГС-",
         "cancel_date": null,
         "valid_from": "2026-11-30T13:57:53.793923+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "cancellations": [],
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP ARKHANGELSK 5/26#grp1",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          34.8155,
-          66.521
-        ]
-      },
-      "properties": {
-        "parent_id": "PRIP ARKHANGELSK 5/26",
-        "group_index": 1,
-        "dtg": "2026-11-30T13:57:53.793559+00:00",
-        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 5/26 карта 19045",
-        "year": 2026,
-        "inforce_warnings": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "body": "ПРИП АРХАНГЕЛЬСК 5 КАРТА 19045 \nКАНДАЛАКШСКИЙ ЗАЛИВ\nБУИ ВЫСТАВЛЕНЫ\n1. 66-31.26С 034-48.93В \n2. 66-31.14С 034-48.86В=\n141000 МСК ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-11-30T13:57:53.793559+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "cancellations": [],
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "PRIP ARKHANGELSK 5/26#grp2",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          34.81433333333333,
-          66.519
-        ]
-      },
-      "properties": {
-        "parent_id": "PRIP ARKHANGELSK 5/26",
-        "group_index": 2,
-        "dtg": "2026-11-30T13:57:53.793559+00:00",
-        "raw_dtg": "ПРИП АРХАНГЕЛЬСК 5/26 карта 19045",
-        "year": 2026,
-        "inforce_warnings": [],
-        "hazard_type": "general",
-        "category": "other",
-        "title": "General Warning",
-        "body": "ПРИП АРХАНГЕЛЬСК 5 КАРТА 19045 \nКАНДАЛАКШСКИЙ ЗАЛИВ\nБУИ ВЫСТАВЛЕНЫ\n1. 66-31.26С 034-48.93В \n2. 66-31.14С 034-48.86В=\n141000 МСК ГС-",
-        "cancel_date": null,
-        "valid_from": "2026-11-30T13:57:53.793559+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "cancellations": [],
@@ -6088,6 +5984,36 @@
         "body": "1. ОТМ 412/26\n2. ОТМ ЭТОТ НР=\n140830 МСК  ГС-",
         "cancel_date": null,
         "valid_from": "2026-12-14T15:03:10.096125+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PRIP MURMANSK 484/26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.0,
+          69.74166666666666
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-15T19:56:44.226049+00:00",
+        "raw_dtg": "ПРИП МУРМАНСК 484/26 КАРТА 13004 БАРЕНЦЕВО МОРЕ",
+        "msg_id": "PRIP MURMANSK 484/26",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "general",
+        "category": "other",
+        "title": "General Warning",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ШВАРТОВНАЯ БОЧКА В 69-44.5С 034-00.0В=\n151000 МСК  ГС-",
+        "cancel_date": null,
+        "valid_from": "2026-12-15T19:56:44.226049+00:00",
         "valid_until": null,
         "cancelled_by": null,
         "corrections": []
