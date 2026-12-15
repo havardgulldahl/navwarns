@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 492/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      5.940083,
+      62.55017
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-15T07:28:00",
+    "raw_dtg": "150728Z DEC 26",
+    "msg_id": "NAVCO 492/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "ERKNA BIFYR LIGHTHOUSE 62-33.01N 005-56.40E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-15T07:28:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871752,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-15T08:30:09.147372+00:00",
+    "source": "kystverket-api",
+    "location": "Erkna bifyr",
+    "norwegianchart": "31",
+    "fdv_objectid": 100001177.0,
+    "message_no": "ERKNA BIFYR FYR 62-33.01N 005-56.40E ER SLUKKET"
+  }
+}

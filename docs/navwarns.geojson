@@ -116,66 +116,6 @@
     },
     {
       "type": "Feature",
-      "id": "DANISH NAV WARN 480/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          10.991666666666667,
-          55.95666666666666
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-10T05:05:00",
-        "raw_dtg": "100505Z DEC 26",
-        "msg_id": "DANISH NAV WARN 480/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[The Belts] DANISH NAV WARN 480/26\nDENMARK. GREAT BELT. SEJERØ.\nSTARBOARD HAND LIGHT BUOY TANGO 15\n55-57.4N 010-59.5E UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-10T05:05:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "DANISH NAV WARN 481/26",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          10.988333333333333,
-          55.045
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-11T00:11:00",
-        "raw_dtg": "110011Z DEC 26",
-        "msg_id": "DANISH NAV WARN 481/26",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "[The Belts] DANISH NAV WARN 481/26\nDENMARK. GREAT BELT. LANGELANDSBAELT.\nRACON ON LIGHT BØSTRUP E 55-02.7N\n010-59.3E INOPERATIVE.",
-        "cancel_date": null,
-        "valid_from": "2026-12-11T00:11:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": []
-      }
-    },
-    {
-      "type": "Feature",
       "id": "ESTONIAN NAV WARN 188/26",
       "geometry": {
         "type": "Polygon",
@@ -2132,46 +2072,6 @@
     },
     {
       "type": "Feature",
-      "id": "NAVCO 460/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          14.464686,
-          68.778678
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-25T09:20:00",
-        "raw_dtg": "250920Z NOV 26",
-        "msg_id": "NAVCO 460/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "NYKVÅG, NEDRE LEADING LIGHT 68-46.72N 014-27.88E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-11-25T09:20:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 863526,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-08T10:00:09.646520+00:00",
-        "source": "kystverket-api",
-        "location": "Nykvåg, nedre",
-        "norwegianchart": "76",
-        "fdv_objectid": 3665.0,
-        "message_no": "NYKVÅG, NEDRE OVERETT LANTERNE 68-46.72N 014-27.88E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "NAVCO 467/2026",
       "geometry": {
         "type": "Point",
@@ -2252,46 +2152,6 @@
     },
     {
       "type": "Feature",
-      "id": "NAVCO 469/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          4.746836,
-          60.820078
-        ]
-      },
-      "properties": {
-        "dtg": "2026-11-30T05:18:00",
-        "raw_dtg": "300518Z NOV 26",
-        "msg_id": "NAVCO 469/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "MIKKELSBOEN LIGHT 60-49.20N 004-44.81E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-11-30T05:18:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 863987,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-11-30T06:30:08.696906+00:00",
-        "source": "kystverket-api",
-        "location": "Mikkelsboen",
-        "norwegianchart": "120",
-        "fdv_objectid": 58714.0,
-        "message_no": "MIKKELSBOEN LYKT 60-49.20N 004-44.81E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "NAVCO 480/2026",
       "geometry": {
         "type": "Point",
@@ -2328,46 +2188,6 @@
         "norwegianchart": "30",
         "fdv_objectid": 1667.0,
         "message_no": "SVINØY FYR 62-19.66N 005-16.05E ER SLUKKET"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "NAVCO 482/2026",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          14.464456,
-          68.778234
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-08T08:52:00",
-        "raw_dtg": "080852Z DEC 26",
-        "msg_id": "NAVCO 482/2026",
-        "year": 2026,
-        "inforce_warnings": [],
-        "cancellations": [],
-        "hazard_type": "aid to navigation outage",
-        "category": "navigation",
-        "title": "Aid to Navigation Outage",
-        "geometry_kind": "point",
-        "radius_nm": null,
-        "body": "NYKVÅG, ØVRE LEADING LIGHT 68-46.69N 014-27.87E IS UNLIT.",
-        "cancel_date": null,
-        "valid_from": "2026-12-08T08:52:00+00:00",
-        "valid_until": null,
-        "cancelled_by": null,
-        "corrections": [],
-        "geometry_source": "api-wkt",
-        "eventid": 870615,
-        "status": "active",
-        "eventclass": "NAVCO",
-        "updated_at": "2026-12-08T10:00:09.646520+00:00",
-        "source": "kystverket-api",
-        "location": "Nykvåg, øvre",
-        "norwegianchart": "76",
-        "fdv_objectid": 3666.0,
-        "message_no": "NYKVÅG, ØVRE OVERETT LANTERNE 68-46.69N 014-27.87E ER SLUKKET"
       }
     },
     {
@@ -2528,6 +2348,86 @@
         "norwegianchart": "48",
         "fdv_objectid": 2611.0,
         "message_no": "GRINNA FYR 64-45.26N 010-58.57E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 492/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.940083,
+          62.55017
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-15T07:28:00",
+        "raw_dtg": "150728Z DEC 26",
+        "msg_id": "NAVCO 492/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "ERKNA BIFYR LIGHTHOUSE 62-33.01N 005-56.40E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-15T07:28:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871752,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-15T08:30:09.147372+00:00",
+        "source": "kystverket-api",
+        "location": "Erkna bifyr",
+        "norwegianchart": "31",
+        "fdv_objectid": 100001177.0,
+        "message_no": "ERKNA BIFYR FYR 62-33.01N 005-56.40E ER SLUKKET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAVCO 493/2026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.262755,
+          63.666034
+        ]
+      },
+      "properties": {
+        "dtg": "2026-12-15T07:33:00",
+        "raw_dtg": "150733Z DEC 26",
+        "msg_id": "NAVCO 493/2026",
+        "year": 2026,
+        "inforce_warnings": [],
+        "cancellations": [],
+        "hazard_type": "aid to navigation outage",
+        "category": "navigation",
+        "title": "Aid to Navigation Outage",
+        "geometry_kind": "point",
+        "radius_nm": null,
+        "body": "SLETTRINGEN BIFYR LIGHTHOUSE 63-39.96N 008-15.77E IS UNLIT.",
+        "cancel_date": null,
+        "valid_from": "2026-12-15T07:33:00+00:00",
+        "valid_until": null,
+        "cancelled_by": null,
+        "corrections": [],
+        "geometry_source": "api-wkt",
+        "eventid": 871754,
+        "status": "active",
+        "eventclass": "NAVCO",
+        "updated_at": "2026-12-15T08:45:10.144609+00:00",
+        "source": "kystverket-api",
+        "location": "Slettringen bifyr",
+        "norwegianchart": "40",
+        "fdv_objectid": 40277.0,
+        "message_no": "SLETTRINGEN BIFYR FYR 63-39.96N 008-15.77E ER SLUKKET"
       }
     },
     {
