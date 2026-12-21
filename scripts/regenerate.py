@@ -35,13 +35,13 @@ try:
     from . import build_archives  # type: ignore
     from .cleanup import recent_in_force, warning_id
     from .status_bulletins import published_features, recent_bulletin_refs
-    from .feature_json import feature_json
+    from .feature_json import dump_collection, feature_json
 except ImportError:  # running as a script
     import importlib.util
     import pathlib
     from status_bulletins import published_features, recent_bulletin_refs
     from cleanup import recent_in_force, warning_id
-    from feature_json import feature_json
+    from feature_json import dump_collection, feature_json
 
     this_dir = pathlib.Path(__file__).resolve().parent
     parser_path = this_dir / "parser.py"
@@ -199,7 +199,7 @@ def rebuild_current_geojson(*, dry_run: bool = False, now: Optional[datetime] = 
         CURRENT_DIR.mkdir(parents=True, exist_ok=True)
         tmp = CURRENT_GEOJSON_PATH.with_suffix(".geojson.tmp")
         with tmp.open("w", encoding="utf-8") as f:
-            json.dump(collection, f, ensure_ascii=False, indent=2)
+            dump_collection(collection, f)
         tmp.replace(CURRENT_GEOJSON_PATH)
         logging.info(
             "Wrote %s with %d features",

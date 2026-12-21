@@ -52,7 +52,10 @@ def test_merge_skips_unsupported_json_shapes(tmp_path: Path) -> None:
     navwarns.mkdir(parents=True)
     (tmp_path / "current/prips").mkdir()
     (tmp_path / "scripts").symlink_to(Path(__file__).parents[1] / "scripts")
-    valid = {"type": "Feature", "id": "valid", "properties": {"cancelled_by": None}}
+    valid = {
+        "type": "Feature", "id": "valid", "geometry": None,
+        "properties": {"cancelled_by": None, "corrections": [], "count": 0, "flag": False},
+    }
     payloads = [
         valid,
         {"type": "Feature", "id": "NAVAREA XIX 12/26",
@@ -90,8 +93,10 @@ def test_merge_skips_unsupported_json_shapes(tmp_path: Path) -> None:
     )
 
     assert result.returncode == 0, result.stderr
-    merged = json.loads((tmp_path / "current/navwarns.geojson").read_text())
-    assert merged["features"] == [valid]
+    raw = (tmp_path / "current/navwarns.geojson").read_text()
+    merged = json.loads(raw)
+    assert raw == json.dumps(merged, ensure_ascii=False, separators=(",", ":"))
+    assert merged["features"] == [{**valid, "properties": {"count": 0, "flag": False}}]
 
 
 @pytest.mark.parametrize("has_current", [False, True])

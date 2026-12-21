@@ -8,8 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
+    from .feature_json import dump_collection
     from .parser import activity_dates, refresh_topic_labels
 else:
+    from feature_json import dump_collection
     from parser import activity_dates, refresh_topic_labels
 
 REFERENCE = r"\d+(?:/(?:\d{4}|\d{2}))?"
@@ -171,5 +173,5 @@ def recent_bulletin_refs(feature: dict, cutoff: datetime, now: datetime) -> dict
 if __name__ == "__main__":
     collection = json.load(sys.stdin)
     collection["features"] = published_features(collection["features"])
-    json.dump(collection, sys.stdout, ensure_ascii=False, indent=2)
+    dump_collection(collection, sys.stdout)
     print()

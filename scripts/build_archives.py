@@ -28,7 +28,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from parser import FROM_TO_PERIOD_PATTERN, parse_cancellations  # noqa: E402
-from feature_json import feature_json  # noqa: E402
+from feature_json import dump_collection, feature_json  # noqa: E402
 from scraper import xml_canceller  # noqa: E402
 import scraper_navareai  # noqa: E402
 from status_bulletins import audit_bulletins, published_features  # noqa: E402
@@ -1292,7 +1292,7 @@ def build_archive(
     }
     out_path = output_dir / f"archive{year}.geojson"
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(collection, f, ensure_ascii=False)
+        dump_collection(collection, f)
     print(f"  {year}: {len(features)} features -> {out_path}")
     return len(features)
 

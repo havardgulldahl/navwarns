@@ -26,6 +26,10 @@ Certificate and hostname verification remain enabled.
 
 3. Collect all current Navwarns into a single map to show on https://havardgulldahl.github.io/navwarns
 
+Individual warning JSON files remain indented for readability. Published live
+and annual GeoJSON collections are minified and omit warning properties whose
+values are `null` or `[]`. Features without a location retain `geometry: null`.
+
 ## Warning dates
 
 The timeline shows warnings in force (`valid_from` / `valid_until`). The start

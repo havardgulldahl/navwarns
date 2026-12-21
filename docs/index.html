@@ -820,7 +820,7 @@
             if (id.startsWith('PRIP ') && p.dtg && /^ПРИП\s/u.test(p.raw_dtg || '')) {
                 rows.push(['First seen', formatHumanDate(p.dtg)]);
             } else if (!p.dtg && /^NAVAREA XXI? /.test(id) && /T00:00:00/.test(from)
-                       && !/-01-01T/.test(from) && from.slice(0, 10) !== p.active_from) {
+                && !/-01-01T/.test(from) && from.slice(0, 10) !== p.active_from) {
                 rows.push(['First seen', formatHumanDate(from, true)]);
             } else if (p.dtg && !id.startsWith('ANDOYA_') && !id.startsWith('PRIP ')) {
                 rows.push(['Issued', formatHumanDate(p.dtg)]);
@@ -1474,7 +1474,7 @@
         }
 
         function addLegend() {
-            const mainCategories = ['military', 'accident', 'Distress/SAR', 'navigation', 'cable', 'Marine Operations', 'Rig list', 'other'];
+            const mainCategories = ['Military', 'Accident', 'Distress/SAR', 'Navigation', 'Cable', 'Marine Operations', 'Rig list', 'Other'];
 
             const tsFiles = [
                 { file: 'scrape_timestamp_HYDROARC.txt', label: 'HYDRO/ARC' },
