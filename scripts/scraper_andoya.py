@@ -12,7 +12,8 @@ Greenwich (longitude).  Each route block defines a polygon
 
 Output: GeoJSON Feature files in current/navwarns/, one per
 danger zone, following the same conventions as the other
-scrapers.
+scrapers. A header-only "Ferdig forenklet" export updates the
+scrape timestamp without changing existing warning files.
 """
 
 from __future__ import annotations
@@ -95,10 +96,11 @@ def _month_num(name: str) -> int:
     return _MONTH_NUM[name.lower()[:3]]
 
 
-# Pattern 1: "is active DD.MM[-DD.MM].YYYY" / "er aktivt ..."
+# Pattern 1: "is active DD.MM-DD.MM.YYYY" or "from DD.MM.YYYY to DD.MM.YYYY"
 # Start date may carry its own year: DD.MM.YYYY-DD.MM.YYYY
 _ACTIVE_PERIOD_RE = re.compile(
-    r"(?:is active|er aktivt)\s+(\d{2}\.\d{2}(?:\.\d{4})?)-(\d{2}\.\d{2}\.\d{4})"
+    r"\b(?:is active|er aktivt|from)\s+(\d{2}\.\d{2}(?:\.\d{4})?)"
+    r"\s*(?:-|to)\s*(\d{2}\.\d{2}\.\d{4})\b", re.IGNORECASE
 )
 # Pattern 2: "is active on Month Dth" (single-day, no year in text)
 _ACTIVE_ON_RE = re.compile(
@@ -296,9 +298,11 @@ def parse_active_period(
                 start_year = int(start_parts[2])
             else:
                 start_year = end_year if start_month <= end_month else end_year - 1
-            return _dt(start_year, start_month, start_day), _dt(
-                end_year, end_month, end_day, 23, 59, 59
-            )
+            start = _dt(start_year, start_month, start_day)
+            end = _dt(end_year, end_month, end_day, 23, 59, 59)
+            if end >= start and not _ACTIVE_PERIOD_RE.search(text, m.end()):
+                return start, end
+            return None, None
         except (ValueError, TypeError):
             pass
 
@@ -375,6 +379,13 @@ def parse_active_period(
     return None, None
 
 
+def activity_days(start: Optional[datetime.datetime], end: Optional[datetime.datetime],
+                  body: str) -> dict:
+    if not start or not end or end < start or "backup day" in body.lower():
+        return {}
+    return {"active_from": start.date().isoformat(), "active_until": end.date().isoformat()}
+
+
 def route_to_geojson_feature(route: OlexRoute) -> dict:
     """Convert an OlexRoute to a GeoJSON Feature dict."""
     safe_name = re.sub(r"[^A-Za-z0-9]+", "_", route.area_name)
@@ -395,6 +406,7 @@ def route_to_geojson_feature(route: OlexRoute) -> dict:
     body_text = route.description_en or route.description_no
 
     valid_from, valid_until = parse_active_period(body_text)
+    activity = activity_days(valid_from, valid_until, body_text)
     if valid_from is None:
         valid_from = now
 
@@ -416,6 +428,7 @@ def route_to_geojson_feature(route: OlexRoute) -> dict:
             "cancelled_by": None,
             "valid_from": valid_from.isoformat(),
             "valid_until": valid_until.isoformat() if valid_until else None,
+            **activity,
             "source": "BarentsWatch/Andoya",
             "area_name": route.area_name,
             "name": route.name,
@@ -484,7 +497,7 @@ def main() -> None:
     routes = parse_olx(olx_text)
     logging.info("Parsed %d unique danger area(s)", len(routes))
 
-    if not routes:
+    if not routes and olx_text.strip() != "Ferdig forenklet":
         logging.warning("No danger areas found in OLX data")
         return
 
@@ -503,11 +516,12 @@ def main() -> None:
         logging.info("Wrote %s", filepath)
 
     # Move features no longer active to history
-    cleanup.cleanup(
-        active_filenames,
-        OUTPUT_DIR,
-        "ANDOYA_*.json",
-    )
+    if routes:
+        cleanup.cleanup(
+            active_filenames,
+            OUTPUT_DIR,
+            "ANDOYA_*.json",
+        )
 
     # Write scrape timestamp
     ts_file = CURRENT_DIR / ".scrape_timestamp_ANDOYA"

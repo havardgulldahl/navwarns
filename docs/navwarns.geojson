@@ -3,65 +3,6 @@
   "features": [
     {
       "type": "Feature",
-      "id": "ANDOYA_Nordmela",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              15.377,
-              68.999333
-            ],
-            [
-              15.839167,
-              69.238333
-            ],
-            [
-              15.5845,
-              69.28883300000001
-            ],
-            [
-              15.306333,
-              69.288333
-            ],
-            [
-              15.057500000000001,
-              69.163333
-            ],
-            [
-              15.183333000000001,
-              69.07
-            ],
-            [
-              15.377,
-              68.999333
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "dtg": "2026-12-09T17:32:57.020719+00:00",
-        "raw_dtg": "091732Z DEC 26",
-        "msg_id": "ANDOYA_Nordmela",
-        "year": 2026,
-        "cancellations": [],
-        "hazard_type": "firing_exercises",
-        "geometry_kind": "polygon",
-        "radius_nm": null,
-        "body": "27222: ''ANDOYASPACE SJO START'' for påmelding- ''ANDOYASPACE SJO STOPP'' for avmelding Name: Nordmela Description: Andøya Space is planning an operational activity on the sea west from Andøya, from 08.12.2026 to 12.12.2026. Activ launch window between 17:00 - 01:00 UTC. The danger area is indicated in yellow prior to activation and red when activated. Andøya Space requests that no vessels are present in the area during this period. The danger area is deactivated and goes back to yellow as soon as the activity is finished. Should there be a need for transit or use of the area, this can be coordinated with Andøya Space. The operations centre is staffed during the launch window 15:00 to 01:00 UTC. Contact us on phone 94 07 59 44, or on maritime channel 16/14 with call sign ''Andøya Space''. Outside the launch window, inquiries can be sent to mso@andoyaspace.no or call phone 94 07 59 44. For SMS-notification, send to 27222: ''ANDOYASPACE SJO START'' to subscribe. ''ANDOYASPACE SJO STOPP'' to unsubscribe.",
-        "cancel_date": null,
-        "cancelled_by": null,
-        "valid_from": "2026-12-09T17:32:57.020719+00:00",
-        "valid_until": null,
-        "source": "BarentsWatch/Andoya",
-        "area_name": "Nordmela",
-        "name": "Andoya Danger Area",
-        "category": "military",
-        "title": "Firing Exercises"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "BALTIC SEA NAV WARN 030/26",
       "geometry": null,
       "properties": {
@@ -1075,7 +1016,9 @@
         "valid_from": "2026-11-25T10:18:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -1137,7 +1080,9 @@
         "valid_from": "2026-11-25T10:25:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -1199,7 +1144,9 @@
         "valid_from": "2026-11-25T10:30:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -1249,7 +1196,9 @@
         "valid_from": "2026-11-25T10:35:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -1337,7 +1286,9 @@
         "valid_from": "2026-12-18T12:35:00+00:00",
         "valid_until": "2026-12-27T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-27",
+        "active_until": "2026-12-27"
       }
     },
     {
@@ -1932,7 +1883,9 @@
         "valid_from": "2026-12-17T00:00:00+00:00",
         "valid_until": "2026-12-30T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-28",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -1982,7 +1935,9 @@
         "valid_from": "2026-12-17T00:00:00+00:00",
         "valid_until": "2026-12-30T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-28",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -2462,7 +2417,9 @@
         "valid_from": "2026-11-25T10:39:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -2516,7 +2473,9 @@
         "valid_from": "2026-11-25T10:52:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -2566,7 +2525,9 @@
         "valid_from": "2026-11-25T10:55:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -2616,7 +2577,9 @@
         "valid_from": "2026-11-25T11:14:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -2666,7 +2629,9 @@
         "valid_from": "2026-11-25T11:16:00+00:00",
         "valid_until": "2026-12-31T21:00:00+00:00",
         "cancelled_by": null,
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-30",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -2696,7 +2661,9 @@
         "valid_from": "2026-12-21T07:00:00+00:00",
         "valid_until": "2026-12-23T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-21",
+        "active_until": "2026-12-23"
       }
     },
     {
@@ -3342,7 +3309,9 @@
         "valid_from": "2026-12-21T06:38:09.459215+00:00",
         "valid_until": "2026-12-30T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-21",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -5001,7 +4970,9 @@
         "valid_from": "2026-11-30T13:57:53.759348+00:00",
         "valid_until": "2027-01-01T00:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-09",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -5202,7 +5173,9 @@
         "valid_until": "2026-12-23T00:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-23",
+        "active_until": "2026-12-22"
       }
     },
     {
@@ -5261,7 +5234,9 @@
         "valid_until": "2026-12-23T00:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-23",
+        "active_until": "2026-12-22"
       }
     },
     {
@@ -5316,7 +5291,9 @@
         "valid_until": "2026-12-23T00:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-23",
+        "active_until": "2026-12-22"
       }
     },
     {
@@ -5351,7 +5328,9 @@
         "valid_until": "2026-12-23T00:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-23",
+        "active_until": "2026-12-22"
       }
     },
     {
@@ -5401,7 +5380,9 @@
         "valid_from": "2026-11-30T13:57:53.751050+00:00",
         "valid_until": "2026-12-30T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-11-28",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -5481,7 +5462,9 @@
         "valid_from": "2026-11-30T13:57:53.746688+00:00",
         "valid_until": "2027-01-01T00:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-01",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -5529,7 +5512,9 @@
         "valid_from": "2026-11-30T13:57:53.744648+00:00",
         "valid_until": "2027-01-01T00:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-01",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -5579,7 +5564,9 @@
         "valid_from": "2026-12-02T22:15:05.008033+00:00",
         "valid_until": "2026-12-31T19:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-03",
+        "active_until": "2026-12-31"
       }
     },
     {
@@ -5697,7 +5684,9 @@
         "valid_from": "2026-12-10T14:57:42.943919+00:00",
         "valid_until": "2027-01-11T00:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-11",
+        "active_until": "2027-01-10"
       }
     },
     {
@@ -5877,7 +5866,9 @@
         "valid_from": "2026-12-19T05:50:02.285006+00:00",
         "valid_until": "2026-12-25T11:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-24",
+        "active_until": "2026-12-25"
       }
     },
     {
@@ -5927,7 +5918,9 @@
         "valid_from": "2026-12-19T05:50:02.284607+00:00",
         "valid_until": "2026-12-30T22:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-19",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -5980,7 +5973,9 @@
         "valid_until": "2026-12-30T22:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-19",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -6029,7 +6024,9 @@
         "valid_until": "2026-12-30T22:00:00+00:00",
         "cancelled_by": "self",
         "cancellations": [],
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-19",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -6091,7 +6088,9 @@
         "valid_from": "2026-12-19T05:50:02.283685+00:00",
         "valid_until": "2026-12-30T15:00:00+00:00",
         "cancelled_by": "self",
-        "corrections": []
+        "corrections": [],
+        "active_from": "2026-12-21",
+        "active_until": "2026-12-30"
       }
     },
     {
@@ -24019,5 +24018,169 @@
         "corrections": []
       }
     }
-  ]
+  ],
+  "confirmed_on": {
+    "BALTIC SEA NAV WARN 030/26": "2026-12-21",
+    "BALTIC SEA NAV WARN 042/26": "2026-12-21",
+    "DANISH NAV WARN 477/26": "2026-12-21",
+    "FINNISH NAV WARN 572/26": "2026-12-21",
+    "GERMAN NAV WARN 580/26": "2026-12-21",
+    "GERMAN NAV WARN 663/26": "2026-12-21",
+    "HYDROARC 226/26": "2026-10-23",
+    "HYDROARC 236/26": "2026-10-23",
+    "HYDROARC 237/26": "2026-10-23",
+    "HYDROARC 238/26": "2026-10-23",
+    "HYDROARC 242/26": "2026-10-23",
+    "HYDROARC 250/26": "2026-10-23",
+    "HYDROARC 252/26": "2026-10-23",
+    "HYDROARC 253/26": "2026-10-23",
+    "HYDROARC 256/26": "2026-10-23",
+    "HYDROARC 258/26": "2026-10-23",
+    "HYDROARC 265/26": "2026-10-23",
+    "HYDROARC 266/26": "2026-10-23",
+    "HYDROARC 267/26": "2026-10-23",
+    "HYDROARC 268/26": "2026-10-23",
+    "HYDROARC 295/26": "2026-10-23",
+    "LITHUANIAN NAV WARN 092/26": "2026-12-21",
+    "NAVAREA I 247/26": "2026-12-21",
+    "NAVAREA I 248/26": "2026-12-21",
+    "NAVAREA I 265/26": "2026-12-21",
+    "NAVAREA XIX 114/26": "2026-12-21",
+    "NAVAREA XIX 142/26": "2026-12-21",
+    "NAVAREA XIX 147/26": "2026-12-21",
+    "NAVCO 467/2026": "2026-12-21",
+    "NAVCO 468/2026": "2026-12-21",
+    "NAVCO 480/2026": "2026-12-21",
+    "NAVCO 483/2026": "2026-12-21",
+    "NAVCO 488/2026": "2026-12-21",
+    "NAVCO 489/2026": "2026-12-21",
+    "NAVCO 491/2026": "2026-12-21",
+    "NAVCO 502/2026": "2026-12-21",
+    "NAVCO 503/2026": "2026-12-21",
+    "NAVCO 504/2026": "2026-12-21",
+    "POLISH NAV WARN 345/26": "2026-12-21",
+    "PRIP ARKHANGELSK 11/26": "2026-12-21",
+    "PRIP ARKHANGELSK 124/26": "2026-12-21",
+    "PRIP ARKHANGELSK 130/26": "2026-12-21",
+    "PRIP ARKHANGELSK 134/26": "2026-12-21",
+    "PRIP ARKHANGELSK 141/26": "2026-12-21",
+    "PRIP ARKHANGELSK 145/26": "2026-12-21",
+    "PRIP ARKHANGELSK 148/26": "2026-12-21",
+    "PRIP ARKHANGELSK 150/26": "2026-12-21",
+    "PRIP ARKHANGELSK 155/26": "2026-12-21",
+    "PRIP ARKHANGELSK 157/26": "2026-12-21",
+    "PRIP ARKHANGELSK 158/26": "2026-12-21",
+    "PRIP ARKHANGELSK 3/26": "2026-12-21",
+    "PRIP ARKHANGELSK 4/26": "2026-12-21",
+    "PRIP ARKHANGELSK 91/26": "2026-12-21",
+    "PRIP MURMANSK 112/26": "2026-12-20",
+    "PRIP MURMANSK 147/26": "2026-12-20",
+    "PRIP MURMANSK 153/26": "2026-12-20",
+    "PRIP MURMANSK 16/22": "2026-12-20",
+    "PRIP MURMANSK 207/26": "2026-12-20",
+    "PRIP MURMANSK 223/26": "2026-12-20",
+    "PRIP MURMANSK 225/26": "2026-12-20",
+    "PRIP MURMANSK 227/26": "2026-12-20",
+    "PRIP MURMANSK 233/26": "2026-12-20",
+    "PRIP MURMANSK 234/26": "2026-12-20",
+    "PRIP MURMANSK 235/26": "2026-12-20",
+    "PRIP MURMANSK 236/26": "2026-12-20",
+    "PRIP MURMANSK 237/26": "2026-12-20",
+    "PRIP MURMANSK 242/26": "2026-12-20",
+    "PRIP MURMANSK 280/26": "2026-12-20",
+    "PRIP MURMANSK 32/26": "2026-12-20",
+    "PRIP MURMANSK 350/26": "2026-12-20",
+    "PRIP MURMANSK 359/26": "2026-12-20",
+    "PRIP MURMANSK 389/26": "2026-12-20",
+    "PRIP MURMANSK 39/26": "2026-12-20",
+    "PRIP MURMANSK 40/26": "2026-12-20",
+    "PRIP MURMANSK 424/26": "2026-12-20",
+    "PRIP MURMANSK 427/26": "2026-12-20",
+    "PRIP MURMANSK 428/26": "2026-12-20",
+    "PRIP MURMANSK 430/26": "2026-12-20",
+    "PRIP MURMANSK 445/26": "2026-12-20",
+    "PRIP MURMANSK 471/26": "2026-12-20",
+    "PRIP MURMANSK 472/26": "2026-12-20",
+    "PRIP MURMANSK 474/26": "2026-12-20",
+    "PRIP MURMANSK 484/26": "2026-12-20",
+    "PRIP MURMANSK 96/22": "2026-12-20",
+    "PRIP WEST 1/26": "2026-12-13",
+    "PRIP WEST 101/25": "2026-12-13",
+    "PRIP WEST 108/25": "2026-12-13",
+    "PRIP WEST 109/26": "2026-12-13",
+    "PRIP WEST 113/26": "2026-12-13",
+    "PRIP WEST 115/24": "2026-12-13",
+    "PRIP WEST 116/26": "2026-12-13",
+    "PRIP WEST 118/26": "2026-12-13",
+    "PRIP WEST 119/26": "2026-12-13",
+    "PRIP WEST 124/26": "2026-12-13",
+    "PRIP WEST 126/26": "2026-12-13",
+    "PRIP WEST 127/22": "2026-12-13",
+    "PRIP WEST 127/26": "2026-12-13",
+    "PRIP WEST 134/26": "2026-12-13",
+    "PRIP WEST 135/26": "2026-12-13",
+    "PRIP WEST 136/26": "2026-12-13",
+    "PRIP WEST 137/26": "2026-12-13",
+    "PRIP WEST 138/26": "2026-12-13",
+    "PRIP WEST 142/26": "2026-12-13",
+    "PRIP WEST 144/20": "2026-12-13",
+    "PRIP WEST 144/26": "2026-12-13",
+    "PRIP WEST 152/26": "2026-12-13",
+    "PRIP WEST 160/26": "2026-12-13",
+    "PRIP WEST 18/24": "2026-12-13",
+    "PRIP WEST 2/25": "2026-12-13",
+    "PRIP WEST 202/24": "2026-12-13",
+    "PRIP WEST 206/24": "2026-12-13",
+    "PRIP WEST 208/24": "2026-12-13",
+    "PRIP WEST 209/24": "2026-12-13",
+    "PRIP WEST 21/26": "2026-12-13",
+    "PRIP WEST 210/26": "2026-12-13",
+    "PRIP WEST 211/26": "2026-12-13",
+    "PRIP WEST 218/26": "2026-12-13",
+    "PRIP WEST 223/26": "2026-12-13",
+    "PRIP WEST 224/26": "2026-12-13",
+    "PRIP WEST 225/26": "2026-12-13",
+    "PRIP WEST 226/26": "2026-12-13",
+    "PRIP WEST 227/26": "2026-12-13",
+    "PRIP WEST 228/26": "2026-12-13",
+    "PRIP WEST 229/25": "2026-12-13",
+    "PRIP WEST 23/25": "2026-12-13",
+    "PRIP WEST 232/25": "2026-12-13",
+    "PRIP WEST 233/25": "2026-12-13",
+    "PRIP WEST 234/25": "2026-12-13",
+    "PRIP WEST 24/25": "2026-12-13",
+    "PRIP WEST 249/25": "2026-12-13",
+    "PRIP WEST 250/25": "2026-12-13",
+    "PRIP WEST 254/25": "2026-12-13",
+    "PRIP WEST 255/25": "2026-12-13",
+    "PRIP WEST 3/18": "2026-12-13",
+    "PRIP WEST 30/26": "2026-12-13",
+    "PRIP WEST 33/26": "2026-12-13",
+    "PRIP WEST 34/26": "2026-12-13",
+    "PRIP WEST 35/26": "2026-12-13",
+    "PRIP WEST 36/26": "2026-12-13",
+    "PRIP WEST 37/26": "2026-12-13",
+    "PRIP WEST 38/26": "2026-12-13",
+    "PRIP WEST 4/17": "2026-12-13",
+    "PRIP WEST 41/25": "2026-12-13",
+    "PRIP WEST 49/26": "2026-12-13",
+    "PRIP WEST 51/24": "2026-12-13",
+    "PRIP WEST 52/24": "2026-12-13",
+    "PRIP WEST 53/24": "2026-12-13",
+    "PRIP WEST 53/25": "2026-12-13",
+    "PRIP WEST 53/26": "2026-12-13",
+    "PRIP WEST 58/25": "2026-12-13",
+    "PRIP WEST 59/25": "2026-12-13",
+    "PRIP WEST 74/23": "2026-12-13",
+    "PRIP WEST 77/23": "2026-12-13",
+    "PRIP WEST 8/23": "2026-12-13",
+    "PRIP WEST 87/20": "2026-12-13",
+    "PRIP WEST 90/21": "2026-12-13",
+    "PRIP WEST 95/25": "2026-12-13",
+    "SWEDISH NAV WARN 210/26": "2026-12-21",
+    "SWEDISH NAV WARN 219/26": "2026-12-21",
+    "SWEDISH NAV WARN 223/26": "2026-12-21",
+    "SWEDISH NAV WARN 227/26": "2026-12-21",
+    "SWEDISH NAV WARN 229/26": "2026-12-21"
+  }
 }

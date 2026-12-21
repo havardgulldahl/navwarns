@@ -33,6 +33,7 @@ from scraper import xml_canceller  # noqa: E402
 import scraper_navareai  # noqa: E402
 from status_bulletins import audit_bulletins, published_features  # noqa: E402
 from scraper_andoya import (
+    activity_days as andoya_activity_days,
     parse_active_period as parse_andoya_active_period,
 )  # noqa: E402
 
@@ -347,6 +348,7 @@ def _apply_andoya_active_period(props: Dict[str, Any]) -> bool:
     if start_dt is None:
         return False
 
+    props.update(andoya_activity_days(start_dt, end_dt, body))
     changed = False
     start_iso = start_dt.isoformat()
     end_iso = end_dt.isoformat() if end_dt is not None else None

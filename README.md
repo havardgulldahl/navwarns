@@ -26,6 +26,26 @@ Certificate and hostname verification remain enabled.
 
 3. Collect all current Navwarns into a single map to show on https://havardgulldahl.github.io/navwarns
 
+## Warning dates
+
+The timeline shows warnings in force (`valid_from` / `valid_until`). The start
+can be a fallback such as first observation, not necessarily the issue date.
+Optional `active_from` and `active_until` describe the activity itself, as
+inclusive UTC dates (`YYYY-MM-DD`). The map counts the whole day; check the
+original message for hours. A warning can be upcoming or its activity can
+have ended while the warning is still in force.
+
+When a single interval cannot be established (including separate periods),
+both activity dates are omitted. **Unknown** warnings remain visible unless
+**Active only** is selected. Cancellation alone never establishes activity.
+
+The popup distinguishes issue times from local observations. **Expiry: Not
+specified** means there is no known end, not that a warning is permanent.
+Recent in-force rosters and bulletins provide a dated confirmation for some
+open-ended warnings. The live collection stores these UTC dates once per
+warning ID in `confirmed_on`, shared by all its geometries. The map hides
+confirmations later than the selected day. Archives omit this live index.
+
 ## Polar basemap
 
 The map projects locally bundled [Natural Earth 1:10m land and bathymetry](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)

@@ -82,7 +82,11 @@ def test_positive_evidence_protects_only_recently_confirmed_unexpired_ids(tmp_pa
     for i, f in enumerate([listed, bulletin]):
         (nav / f"XX_{i}_25.json").write_text(json.dumps(f))
     features += [listed, bulletin]
-    assert regenerate._live_features(features, now) == [group, listed]
+    collection = regenerate._live_collection(features, now)
+    assert collection["features"] == [group, listed]
+    assert collection["confirmed_on"] == {
+        "A 1/25": now.date().isoformat(), "NAVAREA XX 1/25": now.date().isoformat()
+    }
     moved = remove_stale_no_expiry([nav], history_dir_base=tmp_path / "history")
     assert moved == [*paths[2:], nav / "XX_1_25.json"]
     assert group["properties"]["valid_from"] == old

@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from datetime import timezone
+from datetime import datetime, timezone
 
+from scripts import scraper_andoya
 from scripts.scraper_andoya import (
     OlexRoute,
     feature_filename,
@@ -20,6 +21,48 @@ from scripts.rebuild_andoya_history import restore_missing_geometries
 
 TEST_DATA = Path(__file__).parent / "test_data"
 OLX_GZ_PATH = TEST_DATA / "andoya_danger_zones.olx.gz"
+
+
+@pytest.mark.parametrize("text", ["Ferdig forenklet", "Ferdig forenklet\n\n"])
+def test_header_only_fetch_updates_timestamp(tmp_path, monkeypatch, caplog, text):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["scraper_andoya.py"])
+    monkeypatch.setattr(
+        scraper_andoya, "fetch_olx_gz", lambda: gzip.compress(text.encode("latin-1"))
+    )
+    output_dir = tmp_path / "current" / "navwarns"
+    output_dir.mkdir(parents=True)
+    existing = output_dir / "ANDOYA_existing.json"
+    existing.write_text('{"existing": true}', encoding="utf-8")
+    timestamp = output_dir.parent / ".scrape_timestamp_ANDOYA"
+    timestamp.write_text("2026-01-01T00:00:00+00:00\n", encoding="utf-8")
+
+    before = datetime.now(timezone.utc)
+    scraper_andoya.main()
+    after = datetime.now(timezone.utc)
+
+    assert before <= datetime.fromisoformat(timestamp.read_text().strip()) <= after
+    assert existing.read_text(encoding="utf-8") == '{"existing": true}'
+    assert "No danger areas found" not in caplog.text
+
+
+@pytest.mark.parametrize("text", ["", "Unexpected response", "Rute ukjent\nFerdig forenklet\n"])
+def test_unrecognized_empty_fetch_preserves_timestamp(tmp_path, monkeypatch, caplog, text):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["scraper_andoya.py"])
+    monkeypatch.setattr(
+        scraper_andoya, "fetch_olx_gz", lambda: gzip.compress(text.encode("latin-1"))
+    )
+    current_dir = tmp_path / "current"
+    current_dir.mkdir()
+    timestamp = current_dir / ".scrape_timestamp_ANDOYA"
+    previous = "2026-01-01T00:00:00+00:00\n"
+    timestamp.write_text(previous, encoding="utf-8")
+
+    scraper_andoya.main()
+
+    assert timestamp.read_text(encoding="utf-8") == previous
+    assert "No danger areas found" in caplog.text
 
 
 def test_restore_missing_geometry_requires_unambiguous_matching_source(tmp_path, routes, caplog):
@@ -280,6 +323,8 @@ class TestGeoJsonFeature:
         outer = next(r for r in routes if r.area_name == "Danger Area Sea Outer")
         feat = route_to_geojson_feature(outer)
         assert feat["properties"]["valid_from"].startswith("2026-03-19")
+        assert feat["properties"]["active_from"] == "2026-03-19"
+        assert feat["properties"]["active_until"] == "2026-03-29"
 
     def test_valid_until_matches_active_period_end(self, routes: list[OlexRoute]):
         outer = next(r for r in routes if r.area_name == "Danger Area Sea Outer")
@@ -300,6 +345,16 @@ class TestGeoJsonFeature:
 
 
 # ---- Active period parsing ----
+
+
+def test_nordmela_numeric_period():
+    start, end = parse_active_period(
+        "Operational activity west from Andøya, from 08.12.2026 to 12.12.2026. "
+        "Activ launch window between 17:00 - 01:00 UTC."
+    )
+    assert start == datetime(2026, 12, 8, tzinfo=timezone.utc)
+    assert end == datetime(2026, 12, 12, 23, 59, 59, tzinfo=timezone.utc)
+    assert parse_active_period("from 12.12.2026 to 08.12.2026") == (None, None)
 
 
 class TestParseActivePeriod:

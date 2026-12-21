@@ -29,6 +29,73 @@ def _msg(**kwargs) -> NavwarnMessage:
 # ------------------------------------------------------------------
 
 
+@pytest.mark.parametrize("body, start, end", [
+    ("0930 TO 1100 AND 1230 TO 1400 UTC DAILY 28 NOV TO 30 DEC IN AREA.\n"
+     "2. CANCEL THIS MSG 301500 UTC DEC 26.", "2026-11-28", "2026-12-30"),
+    ("SHIPS EXERCISES 302100 UTC NOV THRU 312100 UTC DEC CANCEL MESSAGE 312200 UTC DEC",
+     "2026-11-30", "2026-12-31"),
+    ("260600Z TO 261400Z NOV\n  36-15.0N 004-52.0W", "2026-11-26", "2026-11-26"),
+    ("MILITARY EXERCISES 27 DEC 0800–1400 UTC", "2026-12-27", "2026-12-27"),
+    ("20 TO 22 DEC 0700 TO 1300 UTC DAILY", "2026-12-20", "2026-12-22"),
+    ("FROM 30DEC26 TO 02JAN27", "2026-12-30", "2027-01-02"),
+    ("302100Z DEC TO 012100Z JAN", "2026-12-30", "2027-01-01"),
+    ("ПУСКИ РАКЕТНЫЕ 28 НОЯБ ПО 30 ДЕК 0930 ДО 1100 И 1230 ДО 1400 "
+     "2. ОТМ ЭТОТ НР 301500 ДЕК=", "2026-11-28", "2026-12-30"),
+    ("СТРЕЛЬБЫ 24 ПО 25 ДЕК 0700 ДО 1000", "2026-12-24", "2026-12-25"),
+    ("РАБОТЫ 031800 ПО 311800 ДЕК", "2026-12-03", "2026-12-31"),
+    ("11 ДЕК ПО 10 ЯНВ 2027 КРУГЛОСУТОЧНО", "2026-12-11", "2027-01-10"),
+    ("ON 2026-12-21+22+23 FROM 07:00 TO 15:00 TIME IN UTC", "2026-12-21", "2026-12-23"),
+    ("FROM 2026-03-30 TO 2026-04-01 05:00 - 12:00", "2026-03-30", "2026-04-01"),
+    ("FROM 07. JUN 0600 TIL 10. JUN 1800", "2026-06-07", "2026-06-10"),
+    ("11 MAY 0600 UTC TO 17 MAY 2200 UTC 2026", "2026-05-11", "2026-05-17"),
+    ("020600–051200 UTC JUN", "2026-06-02", "2026-06-05"),
+    ("1100–1400 UTC DAILY 18 AND 19 MAR", "2026-03-18", "2026-03-19"),
+    ("DAILY 05 THRU 07 JUL", "2026-07-05", "2026-07-07"),
+    ("FROM 04 TO 19 DEC 2018.", "2018-12-04", "2018-12-19"),
+])
+def test_activity_is_independent_of_notice_dates(body, start, end):
+    dtg = datetime(2026, 12, 17, tzinfo=timezone.utc)
+    props = _msg(body=body, dtg=dtg)._validity_properties()
+    assert props["valid_from"] == dtg.isoformat()
+    assert (props["active_from"], props["active_until"]) == (start, end)
+
+
+def test_navarea_xix_118_scheduled_days_survive_early_cancellation():
+    msg = _msg(body="0700 - 1500 UTC DAILY FROM 21 TO 25 SEPT 26.\n"
+                    "2. CANCEL THIS MSG 251500UTC SEPT 26.",
+               dtg=datetime(2026, 9, 19, 10, 41), cancel_date="2026-09-24T16:35:00",
+               cancelled_by="NAVAREA XIX 119/26")
+    props = msg._validity_properties()
+    assert props["active_from"] == "2026-09-21"
+    assert props["active_until"] == "2026-09-25"
+    assert props["valid_until"] == "2026-09-24T16:35:00"
+    assert props["cancelled_by"] == "NAVAREA XIX 119/26"
+
+
+@pytest.mark.parametrize("body", [
+    "DAILY FROM 21 TO 25 SEPT 26 EXCEPT 23 SEPT",
+    "DAILY FROM 21 TO 25 SEPT 26 AND 27 TO 29 SEPT 26",
+    "DAILY FROM 25 TO 21 SEPT 26",
+    "CANCEL THIS MSG 301500 UTC DEC 26.",
+    "DAILY 31 NOV TO 30 DEC",
+    "DAILY 30 NOV TO 28 NOV",
+    "DAILY 10 DEC TO 20 DEC EXCEPT SUNDAYS",
+    "FROM 01DEC TO 02DEC AND FROM 08DEC TO 09DEC",
+    "142100Z TO 182100Z AND 192100Z TO 232100Z JUL",
+    "27 AND 29 DEC 0800-1400 UTC",
+    "ON 2026-12-21+23 FROM 07:00 TO 15:00",
+    "ON 2026-02-28+29 FROM 07:00 TO 15:00",
+    "ON 2026-04-07 FROM 06:00 TO 14:00 ON 2026-04-10 FROM 06:00 TO 14:00",
+    "1100–1400 UTC DAILY 18 AND 20 MAR",
+    "01 ПО 05 ДЕК И 12 ПО 14 ДЕК",
+    "ОТМ ЭТОТ НР 301500 ДЕК=",
+    "01 ПО 31 ДЕК КРОМЕ ВЫХОДНЫХ",
+])
+def test_unknown_activity_is_omitted(body):
+    props = _msg(body=body, year=2026)._validity_properties()
+    assert "active_from" not in props and "active_until" not in props
+
+
 class TestNavwarnValidFrom:
     """Parser-level valid_from computation."""
 

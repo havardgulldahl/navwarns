@@ -253,7 +253,7 @@
             overflow-y: auto;
         }
 
-        .general-warnings > p {
+        .general-warnings>p {
             margin: 4px 0;
             color: #555;
             font-size: 11px;
@@ -395,9 +395,7 @@
             color: #777;
             display: block;
             margin-top: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
         }
 
         .picker-arrow {
@@ -714,19 +712,20 @@
 
         // ============ Colors ============
         const categoryColors = {
-            military: '#d73027',
-            accident: '#4575b4',
-            navigation: '#fc8d59',
-            cable: '#8c510a',
+            'Military': '#d73027',
+            'Accident': '#4575b4',
+            'Navigation': '#fc8d59',
+            'Cable': '#8c510a',
             'Rig list': '#007c83',
             'Distress/SAR': '#b21871',
             'Marine Operations': '#5363a5',
-            other: '#1a9850',
+            'Other': '#1a9850',
             default: '#6a3d9a'
         };
         function getCategoryColor(c) { return categoryColors[c] || categoryColors.default; }
 
         const hiddenCategories = new Set();
+        let activeOnly = false;
 
         let popupFeatureCounter = 0;
         const popupFeatureCache = new Map();
@@ -750,7 +749,7 @@
             return dtg + 'Z';
         }
 
-        function formatHumanDate(dtg) {
+        function formatHumanDate(dtg, dateOnly = false) {
             if (!dtg) return '';
             try {
                 const d = new Date(ensureDateHasTimezone(dtg));
@@ -759,6 +758,7 @@
                 const day = String(d.getUTCDate()).padStart(2, '0');
                 const month = monthNames[d.getUTCMonth()];
                 const year = d.getUTCFullYear();
+                if (dateOnly) return `${day} ${month} ${year}`;
                 const hh = String(d.getUTCHours()).padStart(2, '0');
                 const mm = String(d.getUTCMinutes()).padStart(2, '0');
                 return `${day} ${month} ${year} ${hh}:${mm} UTC`;
@@ -792,32 +792,43 @@
             return 'Unknown source';
         }
 
-        function getTimespanText(props, short = false) {
-            const from = props.valid_from || props.dtg || null;
-            const until = props.valid_until || null;
-            if (short) {
-                // return dates as "Aug 12 - Aug 15" or "Aug 12" or "Unknown"
-                let ret = '';
-                const d_from = new Date(ensureDateHasTimezone(from));
-                const d_until = new Date(ensureDateHasTimezone(until));
+        function activityStatus(props, day) {
+            if (!props.active_from || !props.active_until) return 'Unknown';
+            if (day < props.active_from) return 'Upcoming';
+            if (day > props.active_until) return 'Activity ended';
+            return 'Active';
+        }
 
-                if (!isNaN(d_from.getTime())) {
-                    ret += d_from.toUTCString().slice(5, 11); // "12 Aug"
-                }
-                if (!isNaN(d_until.getTime())) {
-                    if (ret) ret += '–';
-                    ret += d_until.toUTCString().slice(5, 11);
-                }
-                return ret || 'Unknown';
+        function activityText(props) {
+            const status = activityStatus(props, viewDate.toISOString().slice(0, 10));
+            if (status === 'Unknown') return status;
+            const start = formatHumanDate(props.active_from + 'T00:00:00Z', true);
+            const end = formatHumanDate(props.active_until + 'T00:00:00Z', true);
+            return `${status} · ${start === end ? start : start + ' – ' + end} (UTC)`;
+        }
 
-
+        function noticeDates(feature) {
+            const p = feature.properties || {};
+            const id = p.parent_id || p.msg_id || feature.id || '';
+            const from = p.valid_from || p.dtg;
+            const rows = [];
+            const confirmed = currentData?.confirmed_on?.[id];
+            if (!p.valid_until && confirmed && confirmed <= viewDate.toISOString().slice(0, 10)) {
+                rows.push(['In force', `Confirmed ${formatHumanDate(confirmed + 'T00:00:00Z', true)}`]);
             }
-            const fromLabel = formatHumanDate(from);
-            const untilLabel = formatHumanDate(until);
-            if (fromLabel && untilLabel) return `Valid ${fromLabel} to ${untilLabel}`;
-            if (fromLabel) return `Valid from ${fromLabel}`;
-            if (untilLabel) return `Valid until ${untilLabel}`;
-            return 'Validity unknown';
+            // PRIP stores the scrape time as DTG. Rosatom substitutes a scrape day at midnight.
+            if (id.startsWith('PRIP ') && p.dtg && /^ПРИП\s/u.test(p.raw_dtg || '')) {
+                rows.push(['First seen', formatHumanDate(p.dtg)]);
+            } else if (!p.dtg && /^NAVAREA XXI? /.test(id) && /T00:00:00/.test(from)
+                       && !/-01-01T/.test(from) && from.slice(0, 10) !== p.active_from) {
+                rows.push(['First seen', formatHumanDate(from, true)]);
+            } else if (p.dtg && !id.startsWith('ANDOYA_') && !id.startsWith('PRIP ')) {
+                rows.push(['Issued', formatHumanDate(p.dtg)]);
+            } else if (from) {
+                rows.push(['Recorded start', formatHumanDate(from)]);
+            }
+            rows.push(['Expiry', formatHumanDate(p.valid_until) || 'Not specified']);
+            return rows;
         }
 
         function cachePopupFeature(feature) {
@@ -1004,7 +1015,7 @@
             const title = p.title || p.msg_id || 'NavWarn';
             const navwarnId = feature.id || p.msg_id || 'N/A';
             const source = getSourceLabel(feature);
-            const timespan = getTimespanText(p);
+            const dates = noticeDates(feature);
             const cancellations = (p.cancellations || []).filter(Boolean);
             const parseIssues = Array.isArray(p.parse_issues) ? p.parse_issues : [];
             const corrections = Array.isArray(p.corrections) ? p.corrections : [];
@@ -1021,7 +1032,8 @@
                         ${hasIssues ? '<span class="inline-badge" style="background:#c0392b;color:#fff;">Parse Issue</span>' : ''}
                         ${hasCorrections ? '<span class="inline-badge" style="background:#d35400;color:#fff;">Auto-corrected</span>' : ''}
                         <strong>NavWarn ID:</strong> ${escapeHtml(navwarnId)}<br/>
-                        <strong>Timespan:</strong> ${escapeHtml(timespan)}<br/>
+                        <strong>Activity:</strong> ${escapeHtml(activityText(p))}<br/>
+                        ${dates.map(([label, value]) => `<strong>${label}:</strong> ${escapeHtml(value)}<br/>`).join('')}
                         ${p.cancelled_by ? `<strong>Cancelled by: ${escapeHtml(p.cancelled_by)}</strong><br/>` : ''}
                         <strong>Source:</strong> ${escapeHtml(source)}
                         ${cancellations.length ? `<br/><strong>Cancel:</strong> ${escapeHtml(cancellations.join('; '))}` : ''}
@@ -1042,8 +1054,8 @@
                 const p = f.properties || {};
                 const title = p.title || p.msg_id || 'NavWarn';
                 const navwarnId = f.id || p.msg_id || 'N/A';
-                const timespan = getTimespanText(p, true);
-                const subtitle = `${navwarnId} - ${timespan}`;
+                const dates = noticeDates(f).map(([label, value]) => `${label}: ${value}`).join(' · ');
+                const subtitle = `${navwarnId} · Activity: ${activityText(p)} · ${dates}`;
                 const category = p.category || 'N/A';
                 const color = getCategoryColor(category);
                 return `<li data-index="${i}" title="Click to view details">
@@ -1271,7 +1283,10 @@
                     const allFeatures = getAllLoadedFeatures();
                     const dateFiltered = allFeatures.filter(f =>
                         (isGeneralWarning(f) || isInArcticRegion(f)) && isFeatureValidAt(f, viewDate));
-                    lastFiltered = dateFiltered.filter(f => !hiddenCategories.has(f.properties?.category || 'default'));
+                    const day = viewDate.toISOString().slice(0, 10);
+                    lastFiltered = dateFiltered.filter(f =>
+                        !hiddenCategories.has(f.properties?.category || 'default') &&
+                        (!activeOnly || activityStatus(f.properties || {}, day) === 'Active'));
                     lastFilterDate = viewDate.getTime();
                     renderFeatures(lastFiltered.filter(f => !isGeneralWarning(f)));
                     renderGeneralWarnings(lastFiltered.filter(isGeneralWarning));
@@ -1388,6 +1403,7 @@
         }
 
         function setViewDate(date) {
+            map.closePopup();
             viewDate = normalizeToUtcDay(date);
             const sliderValue = Math.max(0, Math.min(totalDays, dateToSlider(viewDate)));
             dateSlider.value = sliderValue;
@@ -1525,12 +1541,18 @@
                     div.innerHTML =
                         '<h4>NavWarns for the Arctic</h4>' + tsSection +
                         '<div id="navwarn-count" style="font-size:11px;margin:4px 0;color:#666;"></div>' +
+                        '<label><input type="checkbox" id="active-only"> Active only (excludes unknown)</label>' +
                         mainCategories.map(c => {
                             const col = getCategoryColor(c);
                             return `<button class="category-toggle" data-category="${c}" title="Click to show/hide"><span class="swatch" style="background:${col}"></span><span>${c}</span></button>`;
                         }).join('') +
                         '<a href="#" onclick="downloadCurrentGeoJSON()">Download current GeoJSON</a>';
 
+                    div.querySelector('#active-only').addEventListener('change', event => {
+                        activeOnly = event.target.checked;
+                        map.closePopup();
+                        updateMapDisplay();
+                    });
                     div.querySelectorAll('.category-toggle').forEach(btn => {
                         L.DomEvent.on(btn, 'click', function (e) {
                             L.DomEvent.stopPropagation(e);

@@ -4,7 +4,7 @@ import argparse
 import json
 from dataclasses import dataclass, field
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from dateutil import parser as dtparser  # still used as fallback
 from typing import Any, List, Tuple, Optional, Dict
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, mapping
@@ -118,6 +118,143 @@ DTG_RANGE_PATTERN = re.compile(
     r"(\d{2})(\d{2})(\d{2})(?:Z| ?UTC)\s+([A-Z]{3})(?:\s+(\d{2}))?\b"
 )
 
+_MONTHS = {name: i for i, name in enumerate(
+    "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1
+)}
+_MONTH = "(?:" + "|".join(_MONTHS) + ")"
+_CLOCK = r"(?:[01]\d|2[0-3])[0-5]\d"
+_ACTIVITY_DTG = re.compile(
+    rf"\b(\d{{2}})({_CLOCK})(?:Z| ?UTC)(?: ({_MONTH})(?: (\d{{2}}))?)?"
+    rf" (?:TO|THRU) (\d{{2}})({_CLOCK})(?:Z| ?UTC) ({_MONTH})(?: (\d{{2}})(?![-./]\d))?\b"
+)
+_ACTIVITY_DAYS = re.compile(
+    rf"\b(?:DAILY(?: FROM)?|FROM) (\d{{1,2}})(?: *({_MONTH})(?: *(\d{{2}}))?)?"
+    rf" (?:TO|THRU) (\d{{1,2}}) *({_MONTH})(?: *(?:20)?(\d{{2}})(?![-./]\d))?\b"
+)
+_ACTIVITY_DAY = re.compile(
+    rf"\b(?:(\d{{1,2}}) (?:TO|THRU) )?(\d{{1,2}}) ({_MONTH}) "
+    rf"({_CLOCK}) *(?:-|–|TO) *({_CLOCK}) UTC\b"
+)
+_ACTIVITY_EUROPE = re.compile(
+    rf"\b(\d{{1,2}})\.? ({_MONTH}) ({_CLOCK})(?: UTC)? (?:TO|TIL) "
+    rf"(\d{{1,2}})\.? ({_MONTH}) ({_CLOCK})(?: UTC)?(?: 20(\d{{2}}))?\b"
+)
+_ACTIVITY_COMPACT = re.compile(
+    rf"\b(\d{{2}})({_CLOCK}) *[-–] *(\d{{2}})({_CLOCK}) UTC ({_MONTH})\b"
+)
+_ACTIVITY_DAILY = re.compile(rf"\bDAILY (\d{{1,2}}) *(-|–|AND) *(\d{{1,2}}) ({_MONTH})\b")
+_ISO_DAY = r"20\d{2}-\d{2}-\d{2}"
+_ACTIVITY_ISO = re.compile(
+    rf"\b({_ISO_DAY})(?:(?: \d{{2}}:\d{{2}})? TO ({_ISO_DAY})|((?:\+\d{{2}})+)"
+    rf"|(?= FROM \d{{2}}:\d{{2}}))\b(?!\+)"
+)
+_OTHER_DATE = re.compile(rf"\b(?:{_ISO_DAY}|\d{{6}}(?:Z| ?UTC)|\d{{1,2}}\.? *{_MONTH})\b")
+
+
+def _iso_activity(match: re.Match) -> dict:
+    first, last, extra_days = match.groups()
+    try:
+        start = date.fromisoformat(first)
+        end = date.fromisoformat(last) if last else start
+        for day in (extra_days or "").split("+")[1:]:
+            following = start.replace(day=int(day))
+            if following - end != timedelta(days=1):
+                return {}
+            end = following
+    except ValueError:
+        return {}
+    if end < start:
+        return {}
+    return {"active_from": first, "active_until": end.isoformat()}
+
+
+def activity_dates(body: str, year: Optional[int], dtg: Optional[datetime]) -> dict:
+    """Only publish a single unambiguous interval, inclusive by UTC day."""
+    text = " ".join((body or "").upper().split())
+    text = re.sub(r"\bSEPT(?:EMBER)?\b", "SEP", text)
+    text = re.split(r"\b(?:CANCEL (?:THIS )?(?:MSG|MESSAGE)|ОТМ ЭТОТ (?:НР|НОМЕР))\b",
+                    text, maxsplit=1)[0]
+    patterns = (_ACTIVITY_RU, _ACTIVITY_ISO, _ACTIVITY_EUROPE, _ACTIVITY_COMPACT,
+                _ACTIVITY_DAILY, _ACTIVITY_DTG, _ACTIVITY_DAYS, _ACTIVITY_DAY)
+    for pattern in patterns:
+        match = pattern.search(text)
+        if match:
+            break
+    else:
+        return {}
+
+    # Do not turn disjoint periods, exceptions or lists of days into one span.
+    before, after = text[:match.start()], text[match.end():]
+    remaining = before + " " + after
+    if (
+        _OTHER_DATE.search(remaining) or _OTHER_RU_DATE.search(remaining)
+        or re.search(r"\b(?:КРОМЕ|ПО БУДНЯМ|ИСКЛЮЧАЯ \d+|RESERVE DAY|BACKUP DAY|ALTERNATE DAYS)\b", text)
+        or re.search(r"\b(?:EXCEPT\w*|EXCLUDING|WEEKDAYS|MONDAYS|TUESDAYS|WEDNESDAYS|"
+                     r"THURSDAYS|FRIDAYS|SATURDAYS|SUNDAYS)\b", text)
+        or re.search(r"\b\d{1,2} *(?:AND|TO|THRU|И|ПО|,|/|-|–) *$", before)
+        or re.match(r" (?:20\d{2}\b(?! ДО \d{4})|(?:AND|TO|THRU) \d)", after)
+    ):
+        return {}
+    if pattern is _ACTIVITY_ISO:
+        return _iso_activity(match)
+
+    start_time = end_time = None
+    if pattern is _ACTIVITY_RU:
+        d1, start_time, m1, d2, end_time, m2, y2 = match.groups()
+        if bool(start_time) != bool(end_time):
+            return {}
+        m1, m2, y1 = _RU_MONTH_MAP[m1 or m2], _RU_MONTH_MAP[m2], None
+        # PRIP timestamps are often scrape dates, not the year of the notice.
+        if year and dtg and dtg.year != year:
+            dtg = None
+    elif pattern is _ACTIVITY_EUROPE:
+        d1, m1, start_time, d2, m2, end_time, y2 = match.groups()
+        y1 = None
+    elif pattern is _ACTIVITY_COMPACT:
+        d1, start_time, d2, end_time, m2 = match.groups()
+        m1, y1, y2 = m2, None, None
+    elif pattern is _ACTIVITY_DAILY:
+        d1, separator, d2, m2 = match.groups()
+        if separator == "AND" and int(d2) != int(d1) + 1:
+            return {}
+        m1, y1, y2 = m2, None, None
+    elif pattern is _ACTIVITY_DTG:
+        d1, start_time, m1, y1, d2, end_time, m2, y2 = match.groups()
+        m1 = m1 or m2
+    elif pattern is _ACTIVITY_DAYS:
+        d1, m1, y1, d2, m2, y2 = match.groups()
+        m1 = m1 or m2
+    else:
+        first_day, d2, m2, start_time, end_time = match.groups()
+        d1, m1, y1, y2 = first_day or d2, m2, None, None
+    rollover = int(_MONTHS[m2] < _MONTHS[m1])
+    if y1:
+        first_year = 2000 + int(y1)
+    elif y2:
+        first_year = 2000 + int(y2) - rollover
+    elif dtg:
+        first_year = dtg.year
+        if dtg.month == 12 and m1 == "JAN":
+            first_year += 1
+        elif dtg.month == 1 and m1 == "DEC":
+            first_year -= 1
+    elif isinstance(year, int) and 1000 <= year <= 9999:
+        first_year = year
+    else:
+        return {}
+    last_year = 2000 + int(y2) if y2 else first_year + rollover
+    if last_year != first_year + rollover:
+        return {}
+    try:
+        start = date(first_year, _MONTHS[m1], int(d1))
+        end = date(last_year, _MONTHS[m2], int(d2))
+    except ValueError:
+        return {}
+    if end < start or (start == end and start_time and end_time <= start_time):
+        return {}
+    return {"active_from": start.isoformat(), "active_until": end.isoformat()}
+
+
 CANCEL_PATTERN = re.compile(
     r"CANCEL ("  # capture the target only
     r"HYDROARC \d+/\d+"  # structured HYDROARC
@@ -230,6 +367,14 @@ _RU_MONTH_MAP: Dict[str, str] = {
     "ДЕК": "DEC",
     "ДЕКА": "DEC",
 }
+
+
+_RU_MONTH = "(?:" + "|".join(_RU_MONTH_MAP) + ")"
+_ACTIVITY_RU = re.compile(
+    rf"\b(\d{{1,2}})({_CLOCK})?(?: ({_RU_MONTH}))? (?:ПО|ДО) "
+    rf"(\d{{1,2}})({_CLOCK})? ({_RU_MONTH})(?: 20(\d{{2}})(?! ДО \d{{4}}))?\b"
+)
+_OTHER_RU_DATE = re.compile(rf"\b\d{{1,2}}(?:{_CLOCK})? {_RU_MONTH}\b")
 
 
 def _ru_month_to_en(ru: str) -> Optional[str]:
@@ -749,6 +894,7 @@ class NavwarnMessage:
             "valid_from": self._compute_valid_from(),
             "valid_until": end,
             "cancelled_by": self.cancelled_by or ("self" if self_end and self_end == end else None),
+            **activity_dates(self.body, self.year, self.dtg),
         }
 
     def geojson_geometry(self, circle_segments: int = 72) -> Optional[dict]:

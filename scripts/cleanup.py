@@ -24,14 +24,17 @@ def record_in_force(current: Path, source: str, ids: Iterable[str],
     tmp.replace(path)
 
 
-def recent_in_force(current: Path, cutoff: datetime.datetime, now: datetime.datetime) -> set[str]:
-    confirmed: set[str] = set()
+def recent_in_force(current: Path, cutoff: datetime.datetime, now: datetime.datetime) -> dict[str, str]:
+    confirmed: dict[str, str] = {}
     for path in current.glob(".in_force_*"):
         if path.suffix == ".tmp":
             continue
         record = json.loads(path.read_bytes())
-        if cutoff < datetime.datetime.fromisoformat(record["observed"]) <= now:
-            confirmed.update(record["ids"])
+        observed = datetime.datetime.fromisoformat(record["observed"])
+        if cutoff < observed <= now:
+            day = observed.astimezone(datetime.timezone.utc).date().isoformat()
+            for identity in record["ids"]:
+                confirmed[identity] = max(day, confirmed.get(identity, ""))
     return confirmed
 
 
@@ -162,7 +165,7 @@ def remove_stale_no_expiry(
     for current_dir in current_dirs:
         if not current_dir.exists():
             continue
-        confirmed = recent_in_force(current_dir.parent, cutoff, now)
+        confirmed = set(recent_in_force(current_dir.parent, cutoff, now))
         candidates: dict[Path, set[str]] = {}
         for file_path in sorted(current_dir.glob("*.json")):
             features = _read_features(file_path)

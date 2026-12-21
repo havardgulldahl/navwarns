@@ -5,6 +5,18 @@ from scripts.build_archives import build_archive
 from scripts.status_bulletins import parse_status_bulletin, published_features
 
 
+def test_stored_navarea_activity_predates_first_observation():
+    props = {"msg_id": "NAVAREA XX 175/26", "year": 2026, "dtg": None,
+             "valid_from": "2026-12-17", "valid_until": "2026-12-30T15:00:00Z",
+             "body": "ROCKET LAUNCHING 0930 TO 1100 AND 1230 TO 1400 UTC DAILY "
+                     "28 NOV TO 30 DEC IN AREA. CANCEL THIS MSG 301500 UTC DEC 26."}
+    published_features([{"properties": props}])
+    assert props["active_from"] == "2026-11-28"
+    assert props["active_until"] == "2026-12-30"
+    assert props["valid_from"] == "2026-12-17"
+    assert props["valid_until"] == "2026-12-30T15:00:00Z"
+
+
 def test_published_labels_for_stored_features():
     features = [{"properties": {"body": body, "category": category, "hazard_type": hazard}}
                 for body, category, hazard in (

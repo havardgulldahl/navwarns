@@ -8,9 +8,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
-    from .parser import refresh_topic_labels
+    from .parser import activity_dates, refresh_topic_labels
 else:
-    from parser import refresh_topic_labels
+    from parser import activity_dates, refresh_topic_labels
 
 REFERENCE = r"\d+(?:/(?:\d{4}|\d{2}))?"
 LIST = rf"{REFERENCE}(?:(?:,\s*(?:AND )?| AND ){REFERENCE})*"
@@ -137,25 +137,35 @@ def audit_bulletins(features: list, year: int, archives: Path) -> None:
 def published_features(features: list) -> list:
     published = [f for f in features if parse_status_bulletin(f) is None]
     for feature in published:
-        refresh_topic_labels(feature.get("properties") or {})
+        props = feature.get("properties") or {}
+        refresh_topic_labels(props)
+        if not str(props.get("msg_id")).startswith("ANDOYA_"):
+            stamp = props.get("dtg")
+            try:
+                dtg = datetime.fromisoformat(stamp) if isinstance(stamp, str) else None
+            except ValueError:
+                dtg = None
+            props.pop("active_from", None)
+            props.pop("active_until", None)
+            props.update(activity_dates(props.get("body") or "", props.get("year"), dtg))
     return published
 
 
-def recent_bulletin_refs(feature: dict, cutoff: datetime, now: datetime) -> set[str]:
+def recent_bulletin_refs(feature: dict, cutoff: datetime, now: datetime) -> dict[str, str]:
     """A dated in-force list is positive evidence even if it is not published."""
     props = feature.get("properties") or {}
     stamp = props.get("dtg") or props.get("valid_from")
     if not isinstance(stamp, str):
-        return set()
+        return {}
     try:
         issued = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     except ValueError:
-        return set()
+        return {}
     if issued.tzinfo is None:
         issued = issued.replace(tzinfo=timezone.utc)
     if cutoff < issued <= now and (refs := parse_status_bulletin(feature)):
-        return refs["active"]
-    return set()
+        return dict.fromkeys(refs["active"], issued.astimezone(timezone.utc).date().isoformat())
+    return {}
 
 
 if __name__ == "__main__":

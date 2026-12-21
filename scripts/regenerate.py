@@ -121,7 +121,7 @@ def _preserve_cancellation(feature: dict, original: dict) -> None:
             props.update(cancelled_by=source, valid_until=original["valid_until"])
 
 
-def _live_features(features: List[dict], now: datetime) -> List[dict]:
+def _live_collection(features: List[dict], now: datetime) -> dict:
     unique = {}
     for feat in features:
         props = feat.get("properties") or {}
@@ -132,9 +132,12 @@ def _live_features(features: List[dict], now: datetime) -> List[dict]:
     cutoff = now - timedelta(days=90)
     confirmed = recent_in_force(CURRENT_DIR, cutoff, now)
     for feat in unique.values():
-        confirmed.update(recent_bulletin_refs(feat, cutoff, now))
+        for identity, day in recent_bulletin_refs(feat, cutoff, now).items():
+            confirmed[identity] = max(day, confirmed.get(identity, ""))
     for feat in unique.values():
         props = feat.get("properties") or {}
+        if warning_id(feat).startswith("ANDOYA_"):
+            build_archives._apply_andoya_active_period(props)
         field = "valid_until" if props.get("valid_until") is not None else "valid_from"
         if props.get(field) is not None:
             stamp = build_archives._parse_iso_datetime(props[field])
@@ -146,7 +149,13 @@ def _live_features(features: List[dict], now: datetime) -> List[dict]:
             if field == "valid_from" and stamp <= cutoff and warning_id(feat) not in confirmed:
                 continue
         live.append(feat)
-    return published_features(live)
+    published = published_features(live)
+    ids = {warning_id(f) for f in published if not (f.get("properties") or {}).get("valid_until")}
+    return {
+        "type": "FeatureCollection",
+        "features": published,
+        "confirmed_on": {key: confirmed[key] for key in sorted(ids & confirmed.keys())},
+    }
 
 
 def rebuild_current_geojson(*, dry_run: bool = False, now: Optional[datetime] = None) -> int:
@@ -177,11 +186,8 @@ def rebuild_current_geojson(*, dry_run: bool = False, now: Optional[datetime] = 
                             and (f.get("properties") is None or isinstance(f["properties"], dict)))
 
     build_archives._resolve_cross_cancellations([f for f in features if isinstance(f.get("properties"), dict)])
-    features = _live_features(features, now if now is not None else datetime.now(timezone.utc))
-    collection = {
-        "type": "FeatureCollection",
-        "features": features,
-    }
+    collection = _live_collection(features, now if now is not None else datetime.now(timezone.utc))
+    features = collection["features"]
 
     if dry_run:
         logging.info(
