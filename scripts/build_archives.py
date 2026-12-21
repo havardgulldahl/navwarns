@@ -6,7 +6,8 @@ individual Feature JSON files into per-year FeatureCollections
 written to ``docs/archive<year>.geojson``.
 
 Also writes ``docs/manifest.json`` listing available years with
-feature counts so the frontend can discover them dynamically.
+feature counts and ``docs/carryover.json`` for dated warnings that
+remain in force beyond their archive year.
 
 Usage::
 
@@ -1309,7 +1310,8 @@ def build_manifest(
     """
     # Discover all archiveYYYY.geojson files already on disk
     existing: Dict[int, int] = {}
-    for archive_path in output_dir.glob("archive*.geojson"):
+    carryover = {}
+    for archive_path in sorted(output_dir.glob("archive*.geojson")):
         m = re.search(r"archive(\d{4})\.geojson$", archive_path.name)
         if not m:
             continue
@@ -1323,6 +1325,10 @@ def build_manifest(
             if not isinstance(features, list):
                 continue
             cnt = len(features)
+            for feature in features:
+                end = _parse_iso_datetime(feature.get("properties", {}).get("valid_until"))
+                if end and end.astimezone(timezone.utc).year > yr:
+                    carryover.setdefault(yr, []).append(feature)
         except (json.JSONDecodeError, OSError):
             cnt = 0
         if cnt > 0:
@@ -1336,6 +1342,8 @@ def build_manifest(
             {"year": yr, "count": cnt} for yr, cnt in sorted(merged.items()) if cnt > 0
         ],
     }
+    with (output_dir / "carryover.json").open("w", encoding="utf-8") as f:
+        json.dump(carryover, f, ensure_ascii=False, separators=(",", ":"))
     out_path = output_dir / "manifest.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)

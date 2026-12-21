@@ -32,6 +32,12 @@ values are `null` or `[]`. Features without a location retain `geometry: null`.
 
 ## Warning dates
 
+Drag the timeline or select a year to jump to January 1. Use the date field
+or the previous/next day buttons for exact UTC dates. **Today** returns to
+the live feed. Historical views combine the selected year's archive with
+live warnings and earlier warnings with a known expiry in or after that
+year. The archive builder writes these earlier warnings to `docs/carryover.json`.
+
 The timeline shows warnings in force (`valid_from` / `valid_until`). The start
 can be a fallback such as first observation, not necessarily the issue date.
 Optional `active_from` and `active_until` describe the activity itself, as

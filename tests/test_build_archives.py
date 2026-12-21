@@ -609,6 +609,16 @@ class TestBuildArchive:
 class TestBuildManifest:
     """Tests for build_manifest."""
 
+    def test_carryover_uses_utc_expiry_from_existing_archives(self, tmp_path: Path) -> None:
+        def warning(end):
+            return {"type": "Feature", "properties": {"valid_until": end}}
+
+        crossing = warning("2024-12-31T23:00:00-01:00")
+        features = [crossing, warning("2025-01-01T00:00:00+01:00"), warning(None)]
+        (tmp_path / "archive2024.geojson").write_text(json.dumps({"features": features}))
+        build_manifest({2025: 1}, tmp_path)
+        assert json.loads((tmp_path / "carryover.json").read_text()) == {"2024": [crossing]}
+
     @pytest.mark.parametrize(
         "payload", [[], None, {"features": 123}, {"features": "invalid"}]
     )
