@@ -461,16 +461,24 @@
             maxZoom: 10
         });
 
-        const ArcticSDILayer = L.TileLayer.extend({
-            getTileUrl: function (coords) {
-                return `https://basemap.arctic-sdi.org/mapcache/wmts/1.0.0/arctic_cascading/default/3575/${coords.z}/${coords.y}/${coords.x}.png`;
-            }
-        });
+        async function loadNaturalEarth() {
+            const response = await fetch('natural_earth.geojson');
+            if (!response.ok) throw new Error(`Natural Earth: HTTP ${response.status}`);
+            const land = await response.json();
+            map.getContainer().style.background = '#c5dfeb';
+            L.geoJSON(land, {
+                pane: 'tilePane',
+                renderer: L.canvas({ pane: 'tilePane' }),
+                interactive: false,
+                style: { stroke: false, fillColor: '#f6f4e9', fillOpacity: 1 },
+                attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
+            }).addTo(map);
+        }
 
-        new ArcticSDILayer('', {
-            tileSize: 256,
-            attribution: '<a href="https://arctic-sdi.org/">Map by Arctic SDI</a>'
-        }).addTo(map);
+        loadNaturalEarth().catch(error => {
+            console.error(error);
+            map.attributionControl.addAttribution('Natural Earth basemap failed to load');
+        });
 
         // ============ Timeline Config ============
         const DAY_MS = 86400000;

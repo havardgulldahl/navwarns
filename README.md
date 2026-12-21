@@ -26,6 +26,14 @@ Certificate and hostname verification remain enabled.
 
 3. Collect all current Navwarns into a single map to show on https://havardgulldahl.github.io/navwarns
 
+## Polar basemap
+
+The map projects locally bundled [Natural Earth 1:10m land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
+into EPSG:3575. It shows generalized coastlines, not navigational detail.
+To run locally, use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
+and open [the map](http://127.0.0.1:8000/).
+To rebuild the bundled geometry after installing dependencies, run `python3 scripts/build_natural_earth.py`.
+
 ## Nightly scrape schedule
 
 | Time (UTC) | Sources |
