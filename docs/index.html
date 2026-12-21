@@ -20,6 +20,19 @@
             height: calc(100% - 94px);
         }
 
+        .depth-key {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            margin: 4px 0 6px 22px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .depth-key span {
+            border-top: 9px solid;
+            padding: 0 3px;
+        }
+
         .geo-label {
             pointer-events: none;
             white-space: nowrap;
@@ -498,24 +511,41 @@
             maxZoom: 10
         });
 
-        async function loadNaturalEarth() {
-            const response = await fetch('natural_earth.geojson');
-            if (!response.ok) throw new Error(`Natural Earth: HTTP ${response.status}`);
-            const land = await response.json();
-            map.getContainer().style.background = '#c5dfeb';
-            L.geoJSON(land, {
-                pane: 'tilePane',
-                renderer: L.canvas({ pane: 'tilePane' }),
-                interactive: false,
-                style: { stroke: false, fillColor: '#f6f4e9', fillOpacity: 1 },
-                attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
-            }).addTo(map);
+        const depthColors = {
+            0: '#c5dfeb', 200: '#b8d6e6', 1000: '#abcee1',
+            2000: '#9ec5dc', 3000: '#91bcd6', 4000: '#84b3d0'
+        };
+        map.getContainer().style.background = depthColors[0];
+        map.createPane('bathymetry').style.zIndex = 150;
+        const bathymetry = L.geoJSON(null, {
+            pane: 'bathymetry',
+            renderer: L.canvas({ pane: 'bathymetry' }),
+            interactive: false,
+            style: feature => ({
+                stroke: false, fillColor: depthColors[feature.properties.depth], fillOpacity: 1
+            })
+        }).addTo(map);
+        const land = L.geoJSON(null, {
+            pane: 'tilePane',
+            renderer: L.canvas({ pane: 'tilePane' }),
+            interactive: false,
+            style: { stroke: false, fillColor: '#f6f4e9', fillOpacity: 1 },
+            attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
+        }).addTo(map);
+
+        async function loadBasemapLayer(layer, file, name) {
+            try {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+                layer.addData(await response.json());
+            } catch (error) {
+                console.error(error);
+                map.attributionControl.addAttribution(`${name} failed to load`);
+            }
         }
 
-        loadNaturalEarth().catch(error => {
-            console.error(error);
-            map.attributionControl.addAttribution('Natural Earth basemap failed to load');
-        });
+        loadBasemapLayer(land, 'natural_earth.geojson', 'Natural Earth basemap');
+        loadBasemapLayer(bathymetry, 'bathymetry.geojson', 'Bathymetry');
 
         // Keep the reference layers above land but below warning geometry.
         map.createPane('graticule').style.zIndex = 250;
@@ -1651,7 +1681,11 @@
             }
 
             // Layer control for optional overlays
+            const depthKey = Object.entries(depthColors)
+                .map(([depth, color]) => `<span style="border-color:${color}">${depth}+</span>`)
+                .join('');
             const overlays = {
+                [`Bathymetry (m)<span class="depth-key">${depthKey}</span>`]: bathymetry,
                 'Geographic Labels': geographicLabels,
                 'Latitude / Longitude Grid': graticule,
                 'Maritime Boundaries': boundaryLayer

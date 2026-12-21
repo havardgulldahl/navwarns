@@ -28,10 +28,11 @@ Certificate and hostname verification remain enabled.
 
 ## Polar basemap
 
-The map projects locally bundled [Natural Earth 1:10m land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
-into EPSG:3575. It shows generalized coastlines, not navigational detail.
-The Layers menu toggles geographic labels and the latitude/longitude grid independently.
-Both are drawn locally and adjust to the zoom level.
+The map projects locally bundled [Natural Earth 1:10m land and bathymetry](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
+into EPSG:3575. Darker blues indicate deeper water, with bands starting at
+200, 1,000, 2,000, 3,000 and 4,000 metres. These generalized depths and coastlines
+are not for navigation. The Layers menu shows the depth key and toggles
+bathymetry, geographic labels and the latitude/longitude grid independently.
 To run locally, use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
 and open [the map](http://127.0.0.1:8000/).
 To rebuild the bundled geometry after installing dependencies, run `python3 scripts/build_natural_earth.py`.
