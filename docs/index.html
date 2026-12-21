@@ -316,6 +316,27 @@
             max-width: 260px;
         }
 
+        .share-menu summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .share-menu button {
+            display: block;
+            margin-top: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #link-status {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1100;
+            pointer-events: none;
+        }
+
         .legend h4 {
             margin: 0 0 4px 0;
             font-size: 13px;
@@ -548,6 +569,7 @@
         <button type="button" aria-label="Dismiss" onclick="this.parentElement.style.display='none'">&times;</button>
     </div>
 
+    <div id="link-status" class="legend" role="status" hidden></div>
     <div id="timeline-container">
         <div id="timeline-controls">
             <label id="timeline-label" for="date-slider">NavWarns as of:</label>
@@ -1143,19 +1165,27 @@
                     ${hasIssues ? `<details><summary>Parse issues (${parseIssues.length})</summary><ul>${parseIssues.map(issue => `<li>${escapeHtml(String(issue.message || issue.type || 'Unknown parse issue'))}${issue.token ? ` (${escapeHtml(String(issue.token))})` : ''}</li>`).join('')}</ul></details>` : ''}
                     ${hasCorrections ? `<details><summary>Auto-corrections (${corrections.length})</summary><ul>${corrections.map(c => `<li>${escapeHtml(String(c.before || ''))} → ${escapeHtml(String(c.after || ''))} (${escapeHtml(String(c.reason || c.rule_id || 'rule'))})</li>`).join('')}</ul></details>` : ''}
                     <div class="popup-actions">
+                        ${feature.id || p.msg_id ? `<a href="${escapeHtml(shareUrl('warning', navwarnId))}" onclick="copyLink(this.href); return false;">Copy link</a> · ` : ''}
                         ${translateUrl ? `<a href="${escapeHtml(translateUrl)}" target="_blank" rel="noopener noreferrer">Translate to English</a> · ` : ''}
                         <a href="#" onclick="downloadPopupFeature('${featureKey}'); return false;">GeoJSON</a>
                     </div>
         </div>`;
         }
 
-        function openWarningPopup(feature, latlng) {
+        function openWarningPopup(feature, latlng, restore = false) {
+            const id = warningId(feature);
+            if (!restore) selectWarning(id);
+            highlightWarning(id);
             const content = document.createElement('div');
             content.innerHTML = buildPopup(feature);
-            const popup = L.popup({ minWidth: 294, maxWidth: 300, maxHeight: 460 })
+            const popup = L.popup({ minWidth: 294, maxWidth: 300, maxHeight: 460,
+                autoPan: !restore || !new URLSearchParams(location.search).has('map') })
                 .setLatLng(latlng)
                 .setContent(content)
                 .openOn(map);
+            popup.once('remove', () => {
+                if (selectedId === id) clearSelection();
+            });
             content.addEventListener('toggle', () => popup.update(), true);
         }
 
@@ -1271,6 +1301,7 @@
         }
 
         const generalWarningsControl = L.control({ position: 'bottomright' });
+        let selectedGeneral = false;
         generalWarningsControl.onAdd = function () {
             const div = L.DomUtil.create('section', 'legend general-warnings');
             div.id = 'general-warnings';
@@ -1282,15 +1313,13 @@
         generalWarningsControl.addTo(map);
         const countryZoom = 5;
         function updateGeneralWarningsVisibility() {
-            generalWarningsControl.getContainer().hidden = map.getZoom() >= countryZoom;
+            generalWarningsControl.getContainer().hidden = map.getZoom() >= countryZoom && !selectedGeneral;
         }
         map.on('zoomend', updateGeneralWarningsVisibility);
         updateGeneralWarningsVisibility();
 
         function renderGeneralWarnings(features) {
             const div = document.getElementById('general-warnings');
-            const expanded = new Set(Array.from(div.querySelectorAll('details[data-warning-id][open]'))
-                .map(item => item.dataset.warningId));
             div.innerHTML = `<h4>General warnings (${features.length})</h4>`;
             if (!features.length) {
                 div.insertAdjacentHTML('beforeend', '<p>No general warnings for this date and category selection.</p>');
@@ -1305,12 +1334,21 @@
                 const content = document.createElement('div');
                 details.append(summary, content);
                 details.addEventListener('toggle', () => {
-                    if (details.open && !content.hasChildNodes()) {
-                        content.innerHTML = buildPopup(feature);
+                    if (!details.isConnected) return;
+                    if (details.open) {
+                        if (!content.hasChildNodes()) content.innerHTML = buildPopup(feature);
+                        if (selectedId !== id) selectWarning(id, true);
+                    } else if (!details.open && selectedId === id) {
+                        clearSelection();
                     }
                 });
-                details.open = expanded.has(id);
+                details.open = selectedId === id;
                 div.appendChild(details);
+                if (details.open) {
+                    selectedGeneral = true;
+                    updateGeneralWarningsVisibility();
+                    div.scrollTop = details.getBoundingClientRect().top - div.getBoundingClientRect().top;
+                }
             });
         }
 
@@ -1323,6 +1361,7 @@
 
         function renderFeatures(features) {
             activeFeatureGroup.clearLayers();
+            warningLayers.clear();
 
             const day = viewDate.toISOString().slice(0, 10);
             const active = [];
@@ -1363,6 +1402,7 @@
                         }
                     }
                     stylePath(layer);
+                    warningLayers.set(feature, layer);
                     layer.on('click', function (e) {
                         L.DomEvent.stopPropagation(e);
                         const overlapping = findFeaturesAtPoint(e.latlng);
@@ -1400,6 +1440,15 @@
             clearTimeout(renderTimer);
             renderTimer = setTimeout(() => {
                 try {
+                    if (dateToSlider(viewDate) < totalDays && loadingYears.has(viewDate.getUTCFullYear())) {
+                        activeFeatureGroup.clearLayers();
+                        warningLayers.clear();
+                        generalWarningsControl.getContainer().replaceChildren();
+                        lastFiltered = [];
+                        lastDateCount = 0;
+                        updateLegendCount();
+                        return;
+                    }
                     const allFeatures = getViewFeatures();
                     const dateFiltered = allFeatures.filter(f =>
                         (isGeneralWarning(f) || isInArcticRegion(f)) && isFeatureValidAt(f, viewDate));
@@ -1410,6 +1459,7 @@
                     lastDateCount = dateFiltered.length;
                     renderFeatures(lastFiltered.filter(f => !isGeneralWarning(f)));
                     renderGeneralWarnings(lastFiltered.filter(isGeneralWarning));
+                    if (selectedId && !selectedGeneral) restoreWarning();
                     updateLegendCount();
                 } catch (err) {
                     console.warn('[NavWarns] render error:', err);
@@ -1455,11 +1505,12 @@
                 yearData[year] = features;
             } catch (e) {
                 console.error(`Failed to load archive for ${year}:`, e);
+                if (viewDate.getUTCFullYear() === year) notify(`Could not load the ${year} archive.`);
             } finally {
                 loadingYears.delete(year);
                 if (loadingYears.size === 0) loadingIndicator.style.display = 'none';
                 updateYearBar();
-                updateMapDisplay();
+                if (viewDate.getUTCFullYear() === year && dateToSlider(viewDate) < totalDays) updateMapDisplay();
             }
         }
 
@@ -1542,8 +1593,11 @@
             return Math.floor((normalizeToUtcDay(date) - TIMELINE_START) / DAY_MS);
         }
 
-        function setViewDate(date) {
-            map.closePopup();
+        function setViewDate(date, mode = 'push') {
+            if (mode !== 'restore') {
+                clearSelection(false);
+                fixedDate = mode !== 'live' && (mode !== 'slide' || dateToSlider(date) < totalDays);
+            }
             const sliderValue = Math.max(0, Math.min(totalDays, dateToSlider(date)));
             viewDate = sliderToDate(sliderValue);
             dateSlider.value = sliderValue;
@@ -1551,7 +1605,8 @@
             dateSlider.setAttribute('aria-valuetext', datePicker.value + ' UTC');
             previousDay.disabled = sliderValue === 0;
             nextDay.disabled = sliderValue === totalDays;
-            todayButton.disabled = sliderValue === totalDays;
+            todayButton.disabled = sliderValue === totalDays && !fixedDate;
+            if (mode !== 'restore') writeUrl(mode !== 'slide');
 
             if (sliderValue < totalDays) ensureYearLoaded(viewDate.getUTCFullYear());
             updateYearBar();
@@ -1559,12 +1614,12 @@
         }
 
         dateSlider.addEventListener('input', (e) => {
-            setViewDate(sliderToDate(parseInt(e.target.value, 10)));
+            setViewDate(sliderToDate(parseInt(e.target.value, 10)), 'slide');
         });
 
         previousDay.addEventListener('click', () => setViewDate(sliderToDate(dateSlider.valueAsNumber - 1)));
         nextDay.addEventListener('click', () => setViewDate(sliderToDate(dateSlider.valueAsNumber + 1)));
-        todayButton.addEventListener('click', () => setViewDate(TIMELINE_END));
+        todayButton.addEventListener('click', () => setViewDate(TIMELINE_END, 'live'));
         datePicker.addEventListener('change', () => {
             if (datePicker.reportValidity()) setViewDate(datePicker.valueAsDate);
         });
@@ -1588,18 +1643,18 @@
             }
         }
 
-        function addLegend() {
-            const mainCategories = [
-                { value: 'military', label: 'Military' },
-                { value: 'accident', label: 'Accident' },
-                { value: 'Distress/SAR', label: 'Distress/SAR' },
-                { value: 'navigation', label: 'Navigation' },
-                { value: 'cable', label: 'Cable' },
-                { value: 'Marine Operations', label: 'Marine Operations' },
-                { value: 'Rig list', label: 'Rig List' },
-                { value: 'other', label: 'Other' }
-            ];
+        const mainCategories = [
+            { value: 'military', label: 'Military' },
+            { value: 'accident', label: 'Accident' },
+            { value: 'Distress/SAR', label: 'Distress/SAR' },
+            { value: 'navigation', label: 'Navigation' },
+            { value: 'cable', label: 'Cable' },
+            { value: 'Marine Operations', label: 'Marine Operations' },
+            { value: 'Rig list', label: 'Rig List' },
+            { value: 'other', label: 'Other' }
+        ];
 
+        function addLegend() {
             const tsFiles = [
                 { file: 'scrape_timestamp_HYDROARC.txt', label: 'HYDRO/ARC' },
                 { file: 'scrape_timestamp_NAVAREAXX.txt', label: 'NAVAREA XX' },
@@ -1670,11 +1725,11 @@
                             const col = getCategoryColor(category.value);
                             return `<button class="category-toggle" data-category="${category.value}" title="Click to show/hide"><span class="swatch" style="background:${col}"></span><span>${category.label}</span></button>`;
                         }).join('') +
-                        '<a href="#" onclick="downloadCurrentGeoJSON()">Download current GeoJSON</a>';
+                        '<a href="#" onclick="downloadCurrentGeoJSON(); return false;">Download current GeoJSON</a>';
 
                     div.querySelector('#active-only').addEventListener('change', event => {
                         activeOnly = event.target.checked;
-                        map.closePopup();
+                        clearSelection();
                         updateMapDisplay();
                     });
                     div.querySelectorAll('.category-toggle').forEach(btn => {
@@ -1688,6 +1743,7 @@
                                 hiddenCategories.add(cat);
                                 btn.classList.add('hidden');
                             }
+                            clearSelection();
                             updateMapDisplay();
                         });
                     });
@@ -1695,6 +1751,7 @@
                     return div;
                 };
                 legend.addTo(map);
+                syncFilters();
                 updateLegendCount();
             });
         }
@@ -1819,6 +1876,197 @@
         }
 
         // ============ Init ============
+        // ============ Shareable views ============
+        const defaultCenter = map.getCenter();
+        const defaultZoom = map.getZoom();
+        const viewLayers = { bathymetry, labels: geographicLabels, grid: graticule };
+        for (const [key, boundary] of Object.entries(boundaries)) viewLayers[key] = boundary.overlay;
+        const enabledLayers = () => Object.keys(viewLayers).filter(key => map.hasLayer(viewLayers[key])).join(',');
+        const defaultLayers = enabledLayers();
+        const warningLayers = new Map();
+        const highlighted = new Map();
+        let selectedId = null;
+        let fixedDate = false;
+        let restoring = false;
+        let moveTimer, statusTimer;
+
+        function notify(message) {
+            const status = document.getElementById('link-status');
+            status.textContent = message;
+            status.hidden = false;
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(() => { status.hidden = true; }, 5000);
+        }
+
+        function shareUrl(kind, id = selectedId) {
+            const url = new URL(location.href);
+            const params = url.searchParams;
+            for (const key of ['date', 'warning', 'active', 'category', 'layers', 'map']) params.delete(key);
+            if (kind === 'live') return url.href;
+            if (kind !== 'address' || fixedDate || id) params.set('date', viewDate.toISOString().slice(0, 10));
+            if (kind === 'date') return url.href;
+            if (id) params.set('warning', id);
+            if (kind === 'warning') return url.href;
+            if (activeOnly) params.set('active', '1');
+            if (hiddenCategories.size) {
+                params.set('category', mainCategories.map(c => c.value).filter(c => !hiddenCategories.has(c)).join(','));
+            }
+            const layers = enabledLayers();
+            if (layers !== defaultLayers) params.set('layers', layers);
+            const center = map.getCenter();
+            if (kind === 'view' || !center.equals(defaultCenter) || map.getZoom() !== defaultZoom) {
+                params.set('map', [+center.lat.toFixed(5), +center.lng.toFixed(5), map.getZoom()].join(','));
+            }
+            return url.href;
+        }
+
+        function writeUrl(push = false) {
+            if (restoring) return;
+            clearTimeout(moveTimer);
+            const url = shareUrl('address');
+            if (url !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
+        }
+
+        function highlightWarning(id) {
+            function highlight(layer) {
+                if (layer instanceof L.LayerGroup) {
+                    layer.eachLayer(highlight);
+                } else if (layer instanceof L.Path) {
+                    const { weight, color } = layer.options;
+                    highlighted.set(layer, { weight, color });
+                    layer.setStyle({ weight: weight + 2, color: '#172b48' }).bringToFront();
+                }
+            }
+            for (const [feature, layer] of warningLayers) {
+                if (id && warningId(feature) === id) highlight(layer);
+            }
+        }
+
+        function clearSelection(update = true, keepGeneral = false) {
+            selectedId = null;
+            selectedGeneral = false;
+            map.closePopup();
+            if (!keepGeneral) {
+                document.querySelectorAll('#general-warnings > details[open]').forEach(item => { item.open = false; });
+            }
+            updateGeneralWarningsVisibility();
+            highlighted.forEach((style, layer) => layer.setStyle(style));
+            highlighted.clear();
+            if (update) writeUrl();
+        }
+
+        function selectWarning(id, general = false) {
+            clearSelection(false, general);
+            selectedId = id;
+            selectedGeneral = general;
+            writeUrl(true);
+        }
+
+        function restoreWarning() {
+            const matches = [...warningLayers].filter(([feature]) => warningId(feature) === selectedId);
+            if (!matches.length) {
+                notify('Warning not found for this date and filter selection.');
+                return;
+            }
+            const bounds = L.latLngBounds([]);
+            for (const [, layer] of matches) {
+                bounds.extend(layer.getLatLng ? layer.getLatLng() : layer.getBounds());
+            }
+            if (!new URLSearchParams(location.search).has('map')) {
+                map.fitBounds(bounds, { maxZoom: 7, padding: [40, 40], animate: false });
+            }
+            openWarningPopup(matches[0][0], bounds.getCenter(), true);
+        }
+
+        function syncFilters() {
+            const checkbox = document.getElementById('active-only');
+            if (checkbox) checkbox.checked = activeOnly;
+            document.querySelectorAll('.category-toggle').forEach(btn => {
+                btn.classList.toggle('hidden', hiddenCategories.has(btn.dataset.category));
+            });
+        }
+
+        function restoreUrl() {
+            restoring = true;
+            clearTimeout(moveTimer);
+            clearSelection(false);
+            const params = new URLSearchParams(location.search);
+            const day = params.get('date');
+            const date = new Date(day);
+            fixedDate = !!day && day >= datePicker.min && day <= datePicker.max &&
+                Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
+            if (params.has('date') && !fixedDate) notify('Invalid or unavailable date. Showing today.');
+            else selectedId = params.get('warning');
+            activeOnly = params.get('active') === '1';
+            hiddenCategories.clear();
+            if (params.has('category')) {
+                const visible = params.get('category').split(',');
+                for (const { value } of mainCategories) {
+                    if (!visible.includes(value)) hiddenCategories.add(value);
+                }
+            }
+            syncFilters();
+            const layers = (params.get('layers') ?? defaultLayers).split(',');
+            for (const [key, layer] of Object.entries(viewLayers)) {
+                if (layers.includes(key)) map.addLayer(layer);
+                else map.removeLayer(layer);
+            }
+            const parts = params.get('map')?.split(',') || [];
+            const [lat, lng, zoom] = parts.map(Number);
+            if (parts.length === 3 && parts.every(part => part.trim()) && lat > -90 && lat <= 90 &&
+                Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= map.getMinZoom() && zoom <= map.getMaxZoom()) {
+                map.setView([lat, lng], zoom, { animate: false });
+            } else {
+                if (params.has('map')) notify('Invalid map position. Showing the default view.');
+                map.setView(defaultCenter, defaultZoom, { animate: false });
+            }
+            setViewDate(fixedDate ? date : TIMELINE_END, 'restore');
+            restoring = false;
+        }
+
+        async function copyLink(url) {
+            try {
+                await navigator.clipboard.writeText(url);
+                notify('Link copied');
+            } catch (error) {
+                window.prompt('Clipboard unavailable. Copy this link:', url);
+            }
+        }
+
+        function addShareControl() {
+            const control = L.control({ position: 'topleft' });
+            control.onAdd = () => {
+                const menu = L.DomUtil.create('details', 'legend share-menu');
+                L.DomEvent.disableClickPropagation(menu);
+                menu.innerHTML = '<summary>Share</summary>';
+                for (const kind of ['view', 'date', 'live']) {
+                    const button = document.createElement('button');
+                    button.textContent = `Copy ${kind} link`;
+                    button.onclick = () => {
+                        menu.open = false;
+                        copyLink(shareUrl(kind));
+                    };
+                    menu.appendChild(button);
+                }
+                if (navigator.share) {
+                    const button = document.createElement('button');
+                    button.textContent = 'Share view…';
+                    button.onclick = async () => {
+                        menu.open = false;
+                        const url = shareUrl('view');
+                        try {
+                            await navigator.share({ url });
+                        } catch (error) {
+                            if (error.name !== 'AbortError') window.prompt('Sharing unavailable. Copy this link:', url);
+                        }
+                    };
+                    menu.appendChild(button);
+                }
+                return menu;
+            };
+            control.addTo(map);
+        }
+
         async function init() {
             // Double-tap to zoom in on mobile
             let lastTap = 0;
@@ -1877,14 +2125,15 @@
             addLegend();
             window.addEventListener('resize', alignYearBar);
 
-            // Initial render: show current data at today
-            setViewDate(viewDate);
-
-            // Fit bounds to current data
-            if (currentData && currentData.features && currentData.features.length > 0) {
-                const b = activeFeatureGroup.getBounds();
-                if (b.isValid()) map.fitBounds(b, { maxZoom: 4, padding: [20, 20] });
-            }
+            addShareControl();
+            restoreUrl();
+            window.addEventListener('popstate', restoreUrl);
+            map.on('overlayadd overlayremove', () => writeUrl());
+            map.on('moveend', () => {
+                if (restoring) return;
+                clearTimeout(moveTimer);
+                moveTimer = setTimeout(() => writeUrl(), 200);
+            });
         }
 
         init();

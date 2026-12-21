@@ -30,6 +30,25 @@ Individual warning JSON files remain indented for readability. Published live
 and annual GeoJSON collections are minified and omit warning properties whose
 values are `null` or `[]`. Features without a location retain `geometry: null`.
 
+## Sharing the map
+
+Bookmark the address bar or use **Share** to copy a link. **Copy view link**
+pins the UTC date, map position, filters, overlays and selected warning.
+**Copy date link** opens that day with default settings. **Copy live link**
+always opens the latest feed. A warning's **Copy link** includes its date
+and ID, so it opens directly without depending on the sender's filters.
+
+- [July 17, 2025](https://havardgulldahl.github.io/navwarns/?date=2025-07-17)
+- [A mapped warning](https://havardgulldahl.github.io/navwarns/?date=2025-07-17&warning=NAVAREA+XIX+63%2F25)
+- [A general warning](https://havardgulldahl.github.io/navwarns/?date=2025-07-17&warning=HYDROARC+103%2F25)
+
+Combine `date=YYYY-MM-DD`, `warning=ID`, `map=latitude,longitude,zoom`,
+`active=1`, `category=military,navigation` and `layers=eez,navarea` as query
+parameters. Category and layer lists specify what is **visible**; omit them
+for defaults or leave them empty to deselect all. Layer names are `bathymetry`,
+`labels`, `grid`, `eez`, `territorial`, `baselines`, `shelf` and `navarea`.
+Links query the available archive, not a frozen snapshot.
+
 ## Warning dates
 
 Drag the timeline or select a year to jump to January 1. Use the date field

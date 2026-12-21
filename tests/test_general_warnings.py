@@ -8,6 +8,34 @@ import pytest
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is unavailable")
+def test_shareable_warning_and_map_links() -> None:
+    html = (Path(__file__).parents[1] / "docs/index.html").read_text()
+    script = html[html.index("function shareUrl("):html.index("function writeUrl(")] + """
+        const assert = require('node:assert/strict');
+        const location = {href: 'https://example.org/navwarns/?date=2020-01-01&layers=grid&other=1'};
+        const viewDate = new Date('2025-07-17T23:59:59Z');
+        const selectedId = 'HYDROARC 178/25(15)#grp1';
+        const fixedDate = false;
+        const activeOnly = true;
+        const mainCategories = [{value:'military'}, {value:'Marine Operations'}];
+        const hiddenCategories = new Set(['military']);
+        const enabledLayers = () => '';
+        const defaultLayers = 'grid';
+        const map = {getCenter: () => ({lat:74.5, lng:32.1}), getZoom: () => 5};
+        const link = kind => Object.fromEntries(new URL(shareUrl(kind)).searchParams);
+        const live = {other:'1'};
+        const day = {...live, date:'2025-07-17'};
+        const warning = {...day, warning:selectedId};
+        assert.deepEqual(link('live'), live);
+        assert.deepEqual(link('date'), day);
+        assert.deepEqual(link('warning'), warning);
+        assert.deepEqual(link('view'), {...warning, active:'1', category:'Marine Operations',
+            layers:'', map:'74.5,32.1,5'});
+    """
+    subprocess.run(["node", "-e", script], check=True)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is unavailable")
 def test_popup_cancellation_attribution() -> None:
     html = (Path(__file__).parents[1] / "docs/index.html").read_text()
     script = (
