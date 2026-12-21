@@ -39,6 +39,12 @@ inclusive UTC dates (`YYYY-MM-DD`). The map counts the whole day; check the
 original message for hours. A warning can be upcoming or its activity can
 have ended while the warning is still in force.
 
+Area colours indicate category. Active areas have a thick solid outline
+and stronger fill; upcoming areas are dashed, ended activities dotted,
+and unknown activity has a thin solid outline. **Active today** refers to
+the UTC day, not the current moment. Popups can show explicit daily UTC
+hours separately; expand **Original message** for the full schedule.
+
 When a single interval cannot be established (including separate periods),
 both activity dates are omitted. **Unknown** warnings remain visible unless
 **Active only** is selected. Cancellation alone never establishes activity.

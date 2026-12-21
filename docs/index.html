@@ -191,20 +191,81 @@
         }
 
         .popup-content {
-            max-width: 260px;
-            word-wrap: break-word;
+            width: 294px;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            color: #243849;
+            font-size: 12px;
         }
 
         .popup-content h3 {
             margin: 0 0 4px 0;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         .popup-content .meta {
             font-size: 11px;
             color: #555;
-            margin-bottom: 6px;
-            line-height: 1.3;
+            line-height: 1.6;
+        }
+
+        .popup-content .category {
+            border-left: 4px solid;
+            padding-left: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .warning-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 10px 0 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .warning-status .inline-badge {
+            margin: 0;
+            padding: 4px 6px;
+        }
+
+        .warning-status .in-force {
+            color: #125a41;
+            background: #def4e9;
+        }
+
+        .warning-status [data-activity="Active"] {
+            color: #803c00;
+            background: #ffe5bf;
+        }
+
+        .warning-status [data-activity="Upcoming"] {
+            color: #204d80;
+            background: #deedff;
+        }
+
+        .popup-content dl {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 4px 10px;
+            margin: 9px 0;
+            border-top: 1px solid #dae2e8;
+            padding-top: 8px;
+        }
+
+        .popup-content dt {
+            color: #526573;
+        }
+
+        .popup-content dd {
+            margin: 0;
+        }
+
+        .popup-content summary {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 4px 0;
         }
 
         .popup-content pre {
@@ -799,12 +860,25 @@
             return 'Active';
         }
 
-        function activityText(props) {
-            const status = activityStatus(props, viewDate.toISOString().slice(0, 10));
-            if (status === 'Unknown') return status;
+        function activityPeriod(props) {
+            if (!props.active_from || !props.active_until) return '';
             const start = formatHumanDate(props.active_from + 'T00:00:00Z', true);
             const end = formatHumanDate(props.active_until + 'T00:00:00Z', true);
-            return `${status} · ${start === end ? start : start + ' – ' + end} (UTC)`;
+            return `${start === end ? start : start + ' – ' + end} (UTC)`;
+        }
+
+        function activityLabel(status) {
+            if (status === 'Active') return dateToSlider(viewDate) === totalDays ? 'Active today' : 'Active on this date';
+            if (status === 'Unknown') return 'Activity unknown';
+            return status;
+        }
+
+        function dailyHours(body) {
+            // Only display explicitly daily UTC ranges; they do not determine activity status.
+            const schedule = body.match(/\b(?:\d{4}\s+TO\s+\d{4}\s+AND\s+)*\d{4}\s+TO\s+\d{4}\s+UTC\s+DAILY\b/i);
+            if (!schedule) return '';
+            return schedule[0].replace(/\s+UTC\s+DAILY$/i, '').replace(/(\d{2})(\d{2})/g, '$1:$2')
+                .replace(/\s+TO\s+/gi, '–').replace(/\s+AND\s+/gi, ' · ');
         }
 
         function noticeDates(feature) {
@@ -1010,13 +1084,27 @@
             const translateUrl = /\p{Script=Cyrillic}/u.test(body)
                 ? `https://translate.google.com/?${new URLSearchParams({ sl: 'auto', tl: 'en', text: body, op: 'translate' })}`
                 : '';
-            const hazard = p.hazard_type || 'N/A';
+            const hazard = p.hazard_type;
             const category = p.category || 'N/A';
             const title = p.title || p.msg_id || 'NavWarn';
             const navwarnId = feature.id || p.msg_id || 'N/A';
-            const source = getSourceLabel(feature);
+            const status = activityStatus(p, viewDate.toISOString().slice(0, 10));
+            const period = activityPeriod(p);
+            const hours = dailyHours(body);
             const dates = noticeDates(feature);
+            if (p.cancelled_by === 'self') {
+                const reference = dateToSlider(viewDate) === totalDays ? Date.now() : viewDate.getTime() + DAY_MS - 1;
+                const scheduled = p.valid_until && Date.parse(ensureDateHasTimezone(p.valid_until)) > reference;
+                dates.push(['Cancellation', scheduled ? 'Scheduled self-cancellation' : 'Self-cancellation']);
+            } else if (p.cancelled_by) {
+                dates.push(['Cancelled by', p.cancelled_by]);
+            }
+            dates.push(['Source', getSourceLabel(feature)]);
             const cancellations = (p.cancellations || []).filter(Boolean);
+            if (cancellations.length) dates.push(['Cancel', cancellations.join('; ')]);
+            if (Number.isFinite(p.coordinates_extracted) || Number.isFinite(p.coordinates_validated)) {
+                dates.push(['Coordinates', `${p.coordinates_validated ?? 'N/A'}/${p.coordinates_extracted ?? 'N/A'} valid`]);
+            }
             const parseIssues = Array.isArray(p.parse_issues) ? p.parse_issues : [];
             const corrections = Array.isArray(p.corrections) ? p.corrections : [];
             const hasIssues = parseIssues.length > 0;
@@ -1026,20 +1114,20 @@
             return `
         <div class="popup-content">
                     <h3>${escapeHtml(title)}</h3>
-          <div class="meta">
-                        <span class="inline-badge">${escapeHtml(hazard)}</span>
-                        <span class="inline-badge" style="background:${color};color:#fff;">${escapeHtml(category)}</span><br/>
+                    <div class="meta">
+                        <span class="category" style="border-color:${color}">${escapeHtml(category)}</span> · ${escapeHtml(navwarnId)}
+                        ${hazard && hazard.toLowerCase() !== title.toLowerCase() ? `<br/>${escapeHtml(hazard)}` : ''}
                         ${hasIssues ? '<span class="inline-badge" style="background:#c0392b;color:#fff;">Parse Issue</span>' : ''}
                         ${hasCorrections ? '<span class="inline-badge" style="background:#d35400;color:#fff;">Auto-corrected</span>' : ''}
-                        <strong>NavWarn ID:</strong> ${escapeHtml(navwarnId)}<br/>
-                        <strong>Activity:</strong> ${escapeHtml(activityText(p))}<br/>
-                        ${dates.map(([label, value]) => `<strong>${label}:</strong> ${escapeHtml(value)}<br/>`).join('')}
-                        ${p.cancelled_by ? `<strong>Cancelled by: ${escapeHtml(p.cancelled_by)}</strong><br/>` : ''}
-                        <strong>Source:</strong> ${escapeHtml(source)}
-                        ${cancellations.length ? `<br/><strong>Cancel:</strong> ${escapeHtml(cancellations.join('; '))}` : ''}
-                        ${(Number.isFinite(p.coordinates_extracted) || Number.isFinite(p.coordinates_validated)) ? `<br/><strong>Coordinates:</strong> ${escapeHtml(String(p.coordinates_validated ?? 'N/A'))}/${escapeHtml(String(p.coordinates_extracted ?? 'N/A'))} valid` : ''}
-          </div>
-                    <pre>${escapeHtml(body)}</pre>
+                    </div>
+                    <div class="warning-status">
+                        <span class="inline-badge in-force">Warning in force</span>
+                        <span class="inline-badge" data-activity="${status}">${activityLabel(status)}</span>
+                    </div>
+                    ${period ? `<div><strong>Activity period</strong><br/>${escapeHtml(period)}</div>` : ''}
+                    ${hours ? `<div><strong>Daily hours (UTC)</strong><br/>${escapeHtml(hours)}</div>` : ''}
+                    <dl>${dates.map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>
+                    ${body ? `<details><summary>Original message</summary><pre>${escapeHtml(body)}</pre></details>` : ''}
                     ${hasIssues ? `<details><summary>Parse issues (${parseIssues.length})</summary><ul>${parseIssues.map(issue => `<li>${escapeHtml(String(issue.message || issue.type || 'Unknown parse issue'))}${issue.token ? ` (${escapeHtml(String(issue.token))})` : ''}</li>`).join('')}</ul></details>` : ''}
                     ${hasCorrections ? `<details><summary>Auto-corrections (${corrections.length})</summary><ul>${corrections.map(c => `<li>${escapeHtml(String(c.before || ''))} → ${escapeHtml(String(c.after || ''))} (${escapeHtml(String(c.reason || c.rule_id || 'rule'))})</li>`).join('')}</ul></details>` : ''}
                     <div class="popup-actions">
@@ -1049,13 +1137,24 @@
         </div>`;
         }
 
+        function openWarningPopup(feature, latlng) {
+            const content = document.createElement('div');
+            content.innerHTML = buildPopup(feature);
+            const popup = L.popup({ minWidth: 294, maxWidth: 300, maxHeight: 460 })
+                .setLatLng(latlng)
+                .setContent(content)
+                .openOn(map);
+            content.addEventListener('toggle', () => popup.update(), true);
+        }
+
         function buildPickerPopup(features, latlng) {
             const items = features.map((f, i) => {
                 const p = f.properties || {};
                 const title = p.title || p.msg_id || 'NavWarn';
                 const navwarnId = f.id || p.msg_id || 'N/A';
                 const dates = noticeDates(f).map(([label, value]) => `${label}: ${value}`).join(' · ');
-                const subtitle = `${navwarnId} · Activity: ${activityText(p)} · ${dates}`;
+                const status = activityStatus(p, viewDate.toISOString().slice(0, 10));
+                const subtitle = [navwarnId, activityLabel(status), activityPeriod(p), dates].filter(Boolean).join(' · ');
                 const category = p.category || 'N/A';
                 const color = getCategoryColor(category);
                 return `<li data-index="${i}" title="Click to view details">
@@ -1084,10 +1183,7 @@
                     li.addEventListener('click', () => {
                         const idx = parseInt(li.getAttribute('data-index'));
                         const feature = features[idx];
-                        L.popup({ maxWidth: 300 })
-                            .setLatLng(latlng)
-                            .setContent(buildPopup(feature))
-                            .openOn(map);
+                        openWarningPopup(feature, latlng);
                     });
                 });
             }, 50);
@@ -1181,7 +1277,7 @@
 
         function renderGeneralWarnings(features) {
             const div = document.getElementById('general-warnings');
-            const expanded = new Set(Array.from(div.querySelectorAll('details[open]'))
+            const expanded = new Set(Array.from(div.querySelectorAll('details[data-warning-id][open]'))
                 .map(item => item.dataset.warningId));
             div.innerHTML = `<h4>General warnings (${features.length})</h4>
                 <p>Not plotted: no specific mapped location.</p>`;
@@ -1207,17 +1303,32 @@
             });
         }
 
+        const activityStyles = {
+            Active: { weight: 3, fillOpacity: 0.35 },
+            Upcoming: { weight: 2, dashArray: '8 5', fillOpacity: 0.10 },
+            'Activity ended': { weight: 1, dashArray: '1 4', fillOpacity: 0.05 },
+            Unknown: { weight: 1, fillOpacity: 0.15 }
+        };
+
         function renderFeatures(features) {
             activeFeatureGroup.clearLayers();
 
-            const validFeatures = features.filter(f => {
-                if (hasValidGeometry(f)) return true;
-                const id = f.properties?.title || f.properties?.msg_id || 'unknown';
-                console.warn(`[NavWarns] Skipping feature "${id}": missing or invalid geometry`, f.geometry);
-                return false;
-            });
+            const day = viewDate.toISOString().slice(0, 10);
+            const active = [];
+            const other = [];
+            for (const feature of features) {
+                if (!hasValidGeometry(feature)) {
+                    const id = feature.properties?.title || feature.properties?.msg_id || 'unknown';
+                    console.warn(`[NavWarns] Skipping feature "${id}": missing or invalid geometry`, feature.geometry);
+                    continue;
+                }
+                const status = activityStatus(feature.properties || {}, day);
+                if (status === 'Active') active.push(feature);
+                else other.push(feature);
+            }
 
-            L.geoJSON({ type: 'FeatureCollection', features: validFeatures }, {
+            // Leaflet paints later paths above earlier ones.
+            L.geoJSON({ type: 'FeatureCollection', features: other.concat(active) }, {
                 pointToLayer: (feature, latlng) => {
                     const color = getCategoryColor(feature.properties?.category);
                     return L.circleMarker(latlng, {
@@ -1232,24 +1343,22 @@
                 },
                 onEachFeature: (feature, layer) => {
                     const color = getCategoryColor(feature.properties?.category);
-                    function stylePolygon(part) {
-                        if (part instanceof L.Polygon) {
-                            part.setStyle({ color, fillColor: color });
+                    const status = activityStatus(feature.properties || {}, day);
+                    function stylePath(part) {
+                        if (part instanceof L.Polyline) {
+                            part.setStyle({ color, fillColor: color, ...activityStyles[status] });
                         } else if (part instanceof L.LayerGroup) {
-                            part.eachLayer(stylePolygon);
+                            part.eachLayer(stylePath);
                         }
                     }
-                    stylePolygon(layer);
+                    stylePath(layer);
                     layer.on('click', function (e) {
                         L.DomEvent.stopPropagation(e);
                         const overlapping = findFeaturesAtPoint(e.latlng);
                         if (overlapping.length > 1) {
                             buildPickerPopup(overlapping, e.latlng);
                         } else {
-                            L.popup({ maxWidth: 300 })
-                                .setLatLng(e.latlng)
-                                .setContent(buildPopup(feature))
-                                .openOn(map);
+                            openWarningPopup(feature, e.latlng);
                         }
                     });
 
