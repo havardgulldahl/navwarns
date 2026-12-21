@@ -20,6 +20,43 @@
             height: calc(100% - 94px);
         }
 
+        .geo-label {
+            pointer-events: none;
+            white-space: nowrap;
+            color: #495753;
+            font: 600 12px/18px Arial, sans-serif;
+            text-shadow: 0 0 3px white, 0 0 3px white;
+        }
+
+        .geo-label span {
+            display: inline-block;
+            transform: translate(-50%, -50%);
+        }
+
+        .geo-label.sea {
+            color: #376781;
+            font-style: italic;
+            letter-spacing: 0.6px;
+        }
+
+        .geo-label.country {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .geo-label.city::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: #485961;
+            border: 1px solid white;
+            border-radius: 50%;
+        }
+
+        .geo-label.city span {
+            transform: translate(6px, -50%);
+        }
+
         #timeline-container {
             position: fixed;
             bottom: 0;
@@ -479,6 +516,104 @@
             console.error(error);
             map.attributionControl.addAttribution('Natural Earth basemap failed to load');
         });
+
+        // Keep the reference layers above land but below warning geometry.
+        map.createPane('graticule').style.zIndex = 250;
+        map.createPane('geography').style.zIndex = 300;
+        const graticule = L.layerGroup().addTo(map);
+        const geographicLabels = L.layerGroup().addTo(map);
+        const gridStyle = {
+            renderer: L.canvas({ pane: 'graticule' }),
+            interactive: false, color: '#47758b', weight: 1, opacity: 0.12, fill: false
+        };
+
+        function drawGraticule() {
+            graticule.clearLayers();
+            const zoom = map.getZoom();
+            const latStep = [20, 10, 10, 5, 5, 2, 1, 0.5, 0.25, 0.2, 0.1][zoom];
+            const lonStep = [45, 30, 30, 15, 10, 5, 5, 2, 1, 1, 1][zoom];
+            // In polar LAEA, parallels are circles and meridians are straight radii.
+            const pole = map.project([90, 0]);
+            for (let i = 1; i * latStep <= 70; i++) {
+                const radius = pole.distanceTo(map.project([90 - i * latStep, 0]));
+                L.circleMarker([90, 0], { ...gridStyle, radius }).addTo(graticule);
+            }
+            for (let lon = -180; lon < 0; lon += lonStep) {
+                L.polyline([[20, lon], [20, lon + 180]], gridStyle).addTo(graticule);
+            }
+        }
+
+        const labelGroups = [
+            // Style, first zoom, last zoom, and geographic anchors in priority order.
+            ['sea', 1, 5, [
+                ['Arctic Ocean', 88, -150], ['Barents Sea', 74, 39],
+                ['Norwegian Sea', 66, 0], ['Greenland Sea', 75, -6],
+                ['Kara Sea', 75, 73], ['Laptev Sea', 76, 125],
+                ['East Siberian Sea', 74, 160], ['Chukchi Sea', 70, -171],
+                ['Beaufort Sea', 73, -139], ['Baffin Bay', 73, -65],
+                ['North Atlantic', 54, -33], ['North Sea', 56, 3],
+                ['Bering Sea', 58, -176], ['Labrador Sea', 58, -54]
+            ]],
+            ['country', 1, 4, [
+                ['Greenland', 72, -42], ['Canada', 60, -105], ['Russia', 63, 95],
+                ['Alaska', 65, -152], ['Norway', 61, 9], ['Iceland', 65, -19],
+                ['Sweden', 63, 16], ['Finland', 65, 26]
+            ]],
+            ['island', 2, 6, [
+                ['Svalbard', 78.8, 17], ['Jan Mayen', 70.98, -8.5],
+                ['Novaya Zemlya', 74, 56], ['Franz Josef Land', 80.6, 55],
+                ['Severnaya Zemlya', 79.5, 97], ['Wrangel Island', 71.2, -179],
+                ['Ellesmere Island', 79, -80], ['Baffin Island', 67, -70],
+                ['Bjørnøya', 74.45, 19], ['Faroe Islands', 62, -7]
+            ]],
+            ['city', 4, 10, [
+                ['Tromsø', 69.65, 18.96], ['Longyearbyen', 78.22, 15.65],
+                ['Murmansk', 68.97, 33.08], ['Reykjavík', 64.15, -21.94],
+                ['Nuuk', 64.18, -51.72], ['Iqaluit', 63.75, -68.52],
+                ['Nome', 64.5, -165.41], ['Utqiaġvik', 71.29, -156.79],
+                ['Dikson', 73.51, 80.55], ['Tiksi', 71.64, 128.87],
+                ['Pevek', 69.7, 170.31], ['Arkhangelsk', 64.54, 40.52],
+                ['Bodø', 67.28, 14.4], ['Trondheim', 63.43, 10.4],
+                ['Bergen', 60.39, 5.32], ['Oslo', 59.91, 10.75],
+                ['Helsinki', 60.17, 24.94], ['Stockholm', 59.33, 18.07]
+            ]],
+            ['city', 5, 10, [
+                ['Hammerfest', 70.66, 23.68], ['Kirkenes', 69.73, 30.04],
+                ['Vardø', 70.37, 31.11], ['Honningsvåg', 70.98, 25.97],
+                ['Narvik', 68.44, 17.43], ['Andenes', 69.31, 16.12],
+                ['Ny-Ålesund', 78.92, 11.93], ['Barentsburg', 78.06, 14.22],
+                ['Stavanger', 58.97, 5.73], ['Ålesund', 62.47, 6.15]
+            ]]
+        ];
+
+        function drawGeographicLabels() {
+            geographicLabels.clearLayers();
+            const zoom = map.getZoom();
+            const occupied = [];
+            for (const [style, min, max, places] of labelGroups) {
+                if (zoom < min || zoom > max) continue;
+                for (const [name, lat, lon] of places) {
+                    const point = map.project([lat, lon]);
+                    const width = name.length * 9 + 12;
+                    const left = point.x - (style === 'city' ? 5 : width / 2);
+                    const bounds = L.bounds([left, point.y - 11], [left + width, point.y + 11]);
+                    if (occupied.some(other => other.intersects(bounds))) continue;
+                    occupied.push(bounds);
+                    const icon = L.divIcon({
+                        className: `geo-label ${style}`, iconSize: [0, 0],
+                        html: `<span>${name}</span>`
+                    });
+                    L.marker([lat, lon], {
+                        icon, pane: 'geography', interactive: false, keyboard: false
+                    }).addTo(geographicLabels);
+                }
+            }
+        }
+
+        drawGraticule();
+        drawGeographicLabels();
+        map.on('zoomend', drawGraticule);
+        map.on('zoomend', drawGeographicLabels);
 
         // ============ Timeline Config ============
         const DAY_MS = 86400000;
@@ -1517,6 +1652,8 @@
 
             // Layer control for optional overlays
             const overlays = {
+                'Geographic Labels': geographicLabels,
+                'Latitude / Longitude Grid': graticule,
                 'Maritime Boundaries': boundaryLayer
             };
             L.control.layers(null, overlays, { position: 'topright', collapsed: true }).addTo(map);
