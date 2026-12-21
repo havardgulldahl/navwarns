@@ -420,6 +420,13 @@
             border: 1px solid #999;
         }
 
+        .layer-heading {
+            margin: 6px 0 3px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #526573;
+        }
+
         #stale-banner {
             display: none;
             position: absolute;
@@ -533,19 +540,19 @@
             attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
         }).addTo(map);
 
-        async function loadBasemapLayer(layer, file, name) {
+        async function loadBasemapLayer(file, name, addData) {
             try {
                 const response = await fetch(file);
                 if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
-                layer.addData(await response.json());
+                addData(await response.json());
             } catch (error) {
                 console.error(error);
                 map.attributionControl.addAttribution(`${name} failed to load`);
             }
         }
 
-        loadBasemapLayer(land, 'natural_earth.geojson', 'Natural Earth basemap');
-        loadBasemapLayer(bathymetry, 'bathymetry.geojson', 'Bathymetry');
+        loadBasemapLayer('natural_earth.geojson', 'Natural Earth basemap', data => land.addData(data));
+        loadBasemapLayer('bathymetry.geojson', 'Bathymetry', data => bathymetry.addData(data));
 
         // Keep the reference layers above land but below warning geometry.
         map.createPane('graticule').style.zIndex = 250;
@@ -1545,31 +1552,57 @@
             });
         }
 
-        // ============ Maritime Boundaries Layer ============
-        const boundaryLayer = L.layerGroup();
-
-        function loadBoundaries(geojson) {
-            if (!geojson || !geojson.features) return;
-            geojson.features.forEach(f => {
-                const style = f.properties.style || {};
-                L.geoJSON(f, {
-                    style: {
-                        color: style.color || '#756bb1',
-                        weight: style.weight || 2,
-                        dashArray: style.dashArray || '',
-                        opacity: 0.7,
-                        interactive: true
-                    },
-                    onEachFeature: (feature, layer) => {
-                        const p = feature.properties || {};
-                        layer.bindTooltip(p.name || 'Boundary', {
-                            sticky: true,
-                            className: 'boundary-tooltip'
-                        });
-                    }
-                }).addTo(boundaryLayer);
-            });
+        // ============ Maritime boundaries ============
+        function boundaryStyle({ properties: { layer, kind } }) {
+            if (layer === 'navarea') return { color: '#16766e', dashArray: '10 4 2 4' };
+            if (layer === 'shelf') return {
+                color: '#794697', dashArray: kind === 'ECS Treaty' ? null : '6 4'
+            };
+            if (layer === 'territorial') return { color: '#32669b', dashArray: '2 3' };
+            if (layer === 'baselines') return { color: '#526265', weight: 1 };
+            if (kind.startsWith('Unsettled')) return { color: '#b86b08', dashArray: '5 4' };
+            if (kind === '200 NM') return { color: '#445d80', dashArray: '10 5' };
+            if (kind === 'Treaty' || kind === 'Court ruling') return { color: '#445d80' };
+            return { color: '#445d80', dashArray: '4 4' };
         }
+
+        function boundaryOverlay(source, minZoom = 0) {
+            const overlay = L.layerGroup([], { attribution: source });
+            const lines = L.geoJSON(null, {
+                renderer: canvasRenderer,
+                style: feature => ({ weight: 1.5, opacity: 0.8, ...boundaryStyle(feature) }),
+                onEachFeature({ properties }, line) {
+                    const { name, kind, date } = properties;
+                    const detail = date ? `${kind} · ${date}` : kind;
+                    line.bindTooltip(`<b>${escapeHtml(name)}</b><br>${escapeHtml(detail)}<br>${source}`, {
+                        sticky: true, className: 'boundary-tooltip'
+                    });
+                    line.on('add', () => line.bringToBack());
+                }
+            });
+            function updateVisibility() {
+                if (map.getZoom() >= minZoom) overlay.addLayer(lines);
+                else overlay.removeLayer(lines);
+            }
+            updateVisibility();
+            if (minZoom) map.on('zoomend', updateVisibility);
+            return { overlay, lines };
+        }
+
+        const marineRegions = '<a href="https://www.marineregions.org/">Marine Regions (VLIZ)</a>';
+        const boundaries = {
+            eez: boundaryOverlay(marineRegions),
+            territorial: boundaryOverlay(marineRegions, 5),
+            baselines: boundaryOverlay(marineRegions),
+            shelf: boundaryOverlay(marineRegions),
+            navarea: boundaryOverlay('<a href="https://www.arcgis.com/home/item.html?id=161e115920164289af6d70130b3e8a1f">United States Coast Guard</a>')
+        };
+        boundaries.eez.overlay.addTo(map);
+        loadBasemapLayer('maritime_boundaries.geojson?v=2', 'Maritime boundaries', data => {
+            for (const feature of data.features) {
+                boundaries[feature.properties.layer].lines.addData(feature);
+            }
+        });
 
         function downloadCurrentGeoJSON() {
             const features = lastFiltered;
@@ -1667,18 +1700,13 @@
                     tapTimeout = setTimeout(() => { lastTap = 0; }, 500);
                 }
             });
-            const [manifestData, currentResp, boundaryResp] = await Promise.all([
+            const [manifestData, currentResp] = await Promise.all([
                 fetch('manifest.json').then(r => r.ok ? r.json() : { years: [] }).catch(() => ({ years: [] })),
-                fetch('navwarns.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
-                fetch('maritime_boundaries.geojson').then(r => r.ok ? r.json() : null).catch(() => null)
+                fetch('navwarns.geojson').then(r => r.ok ? r.json() : null).catch(() => null)
             ]);
 
             Object.assign(manifest, manifestData);
             currentData = currentResp;
-
-            if (boundaryResp) {
-                loadBoundaries(boundaryResp);
-            }
 
             // Layer control for optional overlays
             const depthKey = Object.entries(depthColors)
@@ -1688,9 +1716,16 @@
                 [`Bathymetry (m)<span class="depth-key">${depthKey}</span>`]: bathymetry,
                 'Geographic Labels': geographicLabels,
                 'Latitude / Longitude Grid': graticule,
-                'Maritime Boundaries': boundaryLayer
+                'Exclusive economic zones': boundaries.eez.overlay,
+                'Territorial waters (12 NM, zoom 5+)': boundaries.territorial.overlay,
+                'National baselines': boundaries.baselines.overlay,
+                'Extended continental shelves': boundaries.shelf.overlay,
+                'NAVAREA regions': boundaries.navarea.overlay
             };
-            L.control.layers(null, overlays, { position: 'topright', collapsed: true }).addTo(map);
+            const layers = L.control.layers(null, overlays, { position: 'topright', collapsed: true }).addTo(map);
+            const labels = layers.getContainer().querySelectorAll('.leaflet-control-layers-overlays label');
+            labels[0].insertAdjacentHTML('beforebegin', '<h4 class="layer-heading">Map details</h4>');
+            labels[3].insertAdjacentHTML('beforebegin', '<h4 class="layer-heading">Maritime boundaries</h4>');
 
             buildYearBar();
             addLegend();

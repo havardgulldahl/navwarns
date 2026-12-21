@@ -37,6 +37,34 @@ To run locally, use `python3 -m http.server 8000 --bind 127.0.0.1 --directory do
 and open [the map](http://127.0.0.1:8000/).
 To rebuild the bundled geometry after installing dependencies, run `python3 scripts/build_natural_earth.py`.
 
+### Maritime boundaries
+
+The Layers menu shows exclusive economic zone (EEZ) boundaries by default.
+Territorial sea outlines (zoom 5+), national baselines, extended continental
+shelves and NAVAREA warning regions can be toggled separately. Hover over
+a line for its type, source and, where available, document date.
+
+- Solid slate lines indicate treaties or court rulings; long dashes mark 200 NM
+  limits. Amber dashes indicate unsettled boundaries. Other dashed slate lines
+  include median lines, joint regimes and unilateral claims.
+- Purple lines concern the seabed, not sovereignty over the water. Treaties are
+  solid; submissions, recommendations, deposits and other claims are dashed.
+- Teal NAVAREA lines indicate warning coordination, not national jurisdiction.
+
+The overlays are generalized snapshots north of 40°N, not historical reconstructions
+or navigational products. They do not change with the warning timeline.
+Run `python3 scripts/convert_boundaries.py` to rebuild [the local GeoJSON](docs/maritime_boundaries.geojson)
+using the bundled Natural Earth land mask and the following sources:
+
+- Flanders Marine Institute (VLIZ), [Marine Regions](https://www.marineregions.org/):
+  [EEZ v12](https://doi.org/10.14284/632), [Territorial Seas v4](https://doi.org/10.14284/633)
+  (2023) and [Extended Continental Shelves v2](https://doi.org/10.14284/697)
+  (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lines are
+  filtered, clipped and simplified; territorial outlines include landward edges.
+- United States Coast Guard, [Global Navigation Warning Areas](https://www.arcgis.com/home/item.html?id=161e115920164289af6d70130b3e8a1f).
+  Arctic sector edges are extended from the display cutoff at 89°N to the pole,
+  and land crossings and artificial date-line seams are removed.
+
 ## Nightly scrape schedule
 
 | Time (UTC) | Sources |
