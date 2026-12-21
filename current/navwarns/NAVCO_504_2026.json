@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 504/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      5.609234,
+      62.354649
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-21T09:04:00",
+    "raw_dtg": "210904Z DEC 26",
+    "msg_id": "NAVCO 504/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "PEISBOEN LIGHT 62-21.28N 005-36.55E IS UNLIT.",
+    "cancel_date": null,
+    "valid_from": "2026-12-21T09:04:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871901,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-21T10:15:03.849631+00:00",
+    "source": "kystverket-api",
+    "location": "Peisboen",
+    "norwegianchart": "30",
+    "fdv_objectid": 25895.0,
+    "message_no": "PEISBOEN LANTERNE 62-21.28N 005-36.55E ER SLUKKET"
+  }
+}
