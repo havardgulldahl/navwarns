@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 148/26",
+  "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+      [
+        6.850667,
+        65.174333
+      ],
+      [
+        7.354667,
+        65.369333
+      ],
+      [
+        7.541,
+        65.933167
+      ],
+      [
+        20.126833,
+        72.3905
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-23T18:30:00",
+    "raw_dtg": "231830Z DEC 26",
+    "msg_id": "NAVAREA XIX 148/26",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [
+      "NAVAREA XIX 142/26"
+    ],
+    "hazard_type": "rig list",
+    "category": "Rig list",
+    "title": "Rig list",
+    "geometry_kind": "multipoint",
+    "radius_nm": null,
+    "body": "Navarea XIX 148/26\n1. Rig list. Correct at 231623 UTC Dec 26\nNorwegian Sea: North of 65N, east of 5W.\n\n72-23.43N 020-07.61E - Transocean Enabler\n65-55.99N 007-32.46E - Deepsea Yantai\n65-22.16N 007-21.28E - Transocean Encourage\n65-10.46N 006-51.04E - Island Innovator\n\nNotes:\nA. Rigs are protected by a 500 metre safety zone.\nB. For rigs located south of 65N, refer to Navarea I warnings or visit www.ukho.gov.uk/rnw\n2. Cancel Navarea XIX 142/26",
+    "cancel_date": null,
+    "valid_from": "2026-12-23T18:30:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871956,
+    "status": "active",
+    "eventclass": "NA19",
+    "updated_at": "2026-12-23T17:30:07.261030+00:00",
+    "source": "kystverket-api"
+  }
+}
