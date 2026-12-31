@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 509/2026",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      4.858052,
+      62.054757
+    ]
+  },
+  "properties": {
+    "dtg": "2026-12-30T11:22:00",
+    "raw_dtg": "301122Z DEC 26",
+    "msg_id": "NAVCO 509/2026",
+    "year": 2026,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "aid to navigation outage",
+    "category": "navigation",
+    "title": "Aid to Navigation Outage",
+    "geometry_kind": "point",
+    "radius_nm": null,
+    "body": "HAVFRUSKALLEN LIGHTBUOY 62-03.29N 004-51.48E IS MISSING.",
+    "cancel_date": null,
+    "valid_from": "2026-12-30T11:22:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871980,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2026-12-30T12:30:06.250073+00:00",
+    "source": "kystverket-api",
+    "location": "Havfruskallen",
+    "norwegianchart": "29",
+    "fdv_objectid": 1631.0,
+    "message_no": "HAVFRUSKALLEN LYSBOEYE 62-03.29N 004-51.48E ER HAVARERT."
+  }
+}
