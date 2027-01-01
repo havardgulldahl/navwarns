@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "id": "NAVCO 1/2027",
+  "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+      [
+        12.134667,
+        66.507
+      ],
+      [
+        12.139333,
+        66.506167
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2027-01-01T03:13:00",
+    "raw_dtg": "010313Z JAN 27",
+    "msg_id": "NAVCO 1/2027",
+    "year": 2027,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "cable",
+    "category": "cable",
+    "title": "Underwater Cable",
+    "geometry_kind": "multipoint",
+    "radius_nm": null,
+    "body": "WATER PIPELINE OPERATIONS FROM 010800 UTC JAN 27 TO 07 JAN 27.\n\nBETWEEN POSITIONS:\n\n66-30.37N 012-08.36E\n\n66-30.42N 012-08.08E\n\nDIVERS AND ROV IN WATER. NAVIGATE WITH CAUTION AND REDUCE SPEED.\n\nFDA MIMMI JXPK, VHF CH 16, TEL. +47 90780907",
+    "cancel_date": null,
+    "valid_from": "2027-01-01T03:13:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871987,
+    "status": "active",
+    "eventclass": "NAVCO",
+    "updated_at": "2027-01-01T04:30:10.041424+00:00",
+    "source": "kystverket-api",
+    "location": "VANNLEDNING",
+    "norwegianchart": "61",
+    "fdv_objectid": null,
+    "message_no": "HEVING AV VANNLEDNING I PERIODEN 010800 UTC JAN 27 TIL 07 JAN 27\n\nMELLOM POSISJONER:\n\n66-30.37N 012-08.36E\n\n66-30.42N 012-08.08E\n\nDYKKERE OG ROV I SJØEN. VIS AKTSOMHET OG REDUSER FARTEN.\n\nFDA MIMMI JXPK VHF 16, TLF. 90780907"
+  }
+}

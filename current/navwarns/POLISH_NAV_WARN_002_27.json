@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "POLISH NAV WARN 002/27",
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        17.284833333333335,
+        55.040333333333336
+      ],
+      [
+        17.506166666666665,
+        55.0
+      ],
+      [
+        17.303,
+        54.948166666666665
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2027-12-31T23:00:00",
+    "raw_dtg": "312300Z DEC 27",
+    "msg_id": "POLISH NAV WARN 002/27",
+    "year": 2027,
+    "inforce_warnings": [],
+    "cancellations": [],
+    "hazard_type": "general",
+    "category": "other",
+    "title": "General Warning",
+    "geometry_kind": "linestring",
+    "radius_nm": null,
+    "body": "[Southern Baltic] POLISH NAV WARN 002/27\nSOUTHERN BALTIC. NE OF USTKA\nBUOYS:\nBK3 C1 55-02.42N 017-17.09E\nBK3 C2 55-00.00N 017-30.37E\nBK3 C3 54-56.89N 017-18.18E\nUNLITC1 & C3 NO AIS TRANSMISSION.\nCAUTION ADVISED",
+    "cancel_date": null,
+    "valid_from": "2027-12-31T23:00:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": []
+  }
+}
