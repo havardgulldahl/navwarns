@@ -1,0 +1,82 @@
+{
+  "type": "Feature",
+  "id": "NAVAREA XIX 1/27",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.0,
+          65.0
+        ],
+        [
+          -5.0,
+          75.0
+        ],
+        [
+          -35.0,
+          75.0
+        ],
+        [
+          -35.0,
+          90.0
+        ],
+        [
+          30.0,
+          90.0
+        ],
+        [
+          30.0,
+          71.0
+        ],
+        [
+          31.7167,
+          70.3667
+        ],
+        [
+          31.1033,
+          69.9744
+        ],
+        [
+          30.8211,
+          69.7947
+        ],
+        [
+          30.0,
+          65.0
+        ],
+        [
+          -5.0,
+          65.0
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "dtg": "2027-01-01T18:30:00",
+    "raw_dtg": "011830Z JAN 27",
+    "msg_id": "NAVAREA XIX 1/27",
+    "year": 2027,
+    "inforce_warnings": [],
+    "cancellations": [
+      "NAVAREA XIX 149/26"
+    ],
+    "hazard_type": "general",
+    "category": "other",
+    "title": "General Warning",
+    "geometry_kind": "polygon",
+    "radius_nm": null,
+    "body": "NAVAREA XIX 1/27\n\nEffective as of 011830 UTC on January 27, the following NAVAREA XIX warnings are in force:\n\n2026 series: 114, 148\n2027 series: 1\n\nCancel NAVAREA XIX 149/26.",
+    "cancel_date": null,
+    "valid_from": "2027-01-01T18:30:00+00:00",
+    "valid_until": null,
+    "cancelled_by": null,
+    "corrections": [],
+    "geometry_source": "api-wkt",
+    "eventid": 871989,
+    "status": "active",
+    "eventclass": "NA19",
+    "updated_at": "2027-01-01T16:15:08.370542+00:00",
+    "source": "kystverket-api"
+  }
+}
